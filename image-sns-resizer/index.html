@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>이미지 크기·자르기 (블로그·SNS)</title>
+<style>
+:root{
+  --bg:#14181b; --panel:#1b2126; --panel2:#222a30; --ink:#eef3f6; --ink2:#c3ced6; --muted:#87949d;
+  --line:#2b343b; --line2:#3b4650; --acc:#57c7d4; --acc2:#a6e8ef; --ok:#5ad18d; --bad:#f2776a;
+  --check1:#20272c; --check2:#171d21;
+  --f-body:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme: light){
+  :root{ --bg:#eef1f3; --panel:#ffffff; --panel2:#f3f6f8; --ink:#141a1e; --ink2:#33404a; --muted:#6c7b86;
+    --line:#dbe2e8; --line2:#c2ccd5; --acc:#0f7c8a; --acc2:#5cbfc9; --ok:#1d7a4d; --bad:#b23f34;
+    --check1:#e7ebee; --check2:#dde3e8; }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5;
+  padding:0 0 calc(34px + env(safe-area-inset-bottom))}
+.wrap{max-width:960px;margin:0 auto;padding:0 14px}
+header{padding:20px 0 12px;display:flex;align-items:flex-start;gap:12px}
+header .mark{width:34px;height:34px;border-radius:8px;flex:none;margin-top:3px;
+  background:linear-gradient(135deg,var(--acc),var(--acc2));position:relative}
+header .mark::after{content:"";position:absolute;inset:9px 9px 9px 9px;border:2px solid rgba(0,0,0,.35);border-radius:2px}
+h1{margin:0;font-size:21px;letter-spacing:-.01em}
+.sub{margin:3px 0 0;font-size:12px;color:var(--muted)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:12px;align-items:start}
+@media (max-width:860px){ .layout{grid-template-columns:minmax(0,1fr)} }
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.card-h{display:flex;align-items:center;gap:8px;padding:10px 13px;border-bottom:1px solid var(--line);
+  font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.card-h b{font-size:12.5px;letter-spacing:0;text-transform:none;color:var(--ink2);font-weight:600}
+.card-h .r{margin-left:auto;font-family:var(--f-mono);font-size:10.5px;text-transform:none;letter-spacing:0}
+.card-b{padding:13px}
+.drop{border:1.5px dashed var(--line2);border-radius:10px;padding:16px;text-align:center;background:var(--panel2)}
+.drop p{margin:0 0 9px;font-size:12.5px;color:var(--ink2)}
+input[type=file]{display:none}
+.filebtn{display:inline-block;padding:9px 14px;border-radius:9px;background:var(--acc);color:#06272b;
+  font-size:13px;font-weight:700;cursor:pointer}
+.filebtn:active{transform:translateY(1px)}
+.name{margin:8px 0 0;font-family:var(--f-mono);font-size:10.5px;color:var(--muted);word-break:break-all}
+.stage{margin-top:11px;border:1px solid var(--line);border-radius:10px;overflow:hidden;
+  background:repeating-conic-gradient(var(--check1) 0 25%,var(--check2) 0 50%) 0 0/18px 18px;
+  display:flex;align-items:center;justify-content:center;min-height:220px;padding:10px}
+canvas{max-width:100%;height:auto;display:block;box-shadow:0 6px 18px -12px #000}
+.presets{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:2px}
+.presets button{text-align:left;padding:8px 9px;border-radius:8px;border:1px solid var(--line2);
+  background:var(--panel2);color:var(--ink2);font-family:inherit;font-size:11.5px;cursor:pointer;line-height:1.35}
+.presets button b{display:block;color:var(--ink);font-size:12px}
+.presets button small{font-family:var(--f-mono);font-size:10px;color:var(--muted)}
+.presets button.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,var(--panel2))}
+.presets button.on b{color:var(--acc)}
+.row{display:flex;gap:8px;margin-top:9px;flex-wrap:wrap}
+.row>div{flex:1 1 90px;min-width:0}
+label{display:block;font-size:11px;color:var(--muted);margin:0 0 3px}
+input[type=number]{width:100%;padding:7px 8px;border-radius:7px;border:1px solid var(--line2);
+  background:var(--panel2);color:var(--ink);font-family:var(--f-mono);font-size:13px}
+.seg{display:flex;border:1px solid var(--line2);border-radius:8px;overflow:hidden;margin-top:9px}
+.seg button{flex:1;padding:8px 6px;border:0;background:var(--panel2);color:var(--muted);
+  font-family:inherit;font-size:12px;cursor:pointer}
+.seg button.on{background:var(--acc);color:#06272b;font-weight:700}
+.out{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border-top:1px solid var(--line)}
+.out div{background:var(--panel2);padding:8px 10px}
+.out em{display:block;font-style:normal;font-size:10px;letter-spacing:.05em;color:var(--muted);text-transform:uppercase}
+.out b{font-family:var(--f-mono);font-size:14px;font-variant-numeric:tabular-nums}
+.btns{display:flex;gap:8px;margin-top:11px;flex-wrap:wrap}
+button.act{padding:10px 14px;border-radius:9px;border:1px solid var(--line2);background:var(--panel2);
+  color:var(--ink);font-family:inherit;font-size:13px;cursor:pointer}
+button.act.pri{background:var(--acc);border-color:var(--acc);color:#06272b;font-weight:700}
+button.act:disabled{opacity:.45;cursor:not-allowed}
+button:active{transform:translateY(1px)}
+.hint{font-size:11px;color:var(--muted);line-height:1.55;margin:9px 0 0}
+footer{margin:20px 0 0;padding-top:11px;border-top:1px solid var(--line);font-size:11px;color:var(--muted);line-height:1.6}
+footer b{color:var(--ink2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <span class="mark"></span>
+  <div>
+    <h1>이미지 크기·자르기</h1>
+    <p class="sub">사진 한 장을 블로그·인스타·썸네일 규격에 맞춰 자르고 줄여서 바로 저장합니다. 서버로 올리지 않습니다.</p>
+  </div>
+</header>
+
+<div class="layout">
+  <section class="card">
+    <div class="card-h"><b>1. 사진</b><span class="r" id="srcTag">아직 없음</span></div>
+    <div class="card-b">
+      <div class="drop">
+        <p>사진을 고르면 바로 규격에 맞춰 보여 드립니다.</p>
+        <label class="filebtn" for="file">사진 고르기</label>
+        <input type="file" id="file" accept="image/*">
+        <p class="name" id="fname">-</p>
+      </div>
+      <div class="stage"><canvas id="cv" width="600" height="400"></canvas></div>
+      <div class="out">
+        <div><em>원본</em><b id="oSize">-</b></div>
+        <div><em>결과</em><b id="oOut">-</b></div>
+      </div>
+    </div>
+  </section>
+
+  <div>
+    <section class="card">
+      <div class="card-h"><b>2. 규격</b><span class="r" id="ratioTag"></span></div>
+      <div class="card-b">
+        <div class="presets" id="presets"></div>
+        <div class="row">
+          <div><label for="w">가로(px)</label><input type="number" id="w" value="1000" min="50" max="4000" step="10"></div>
+          <div><label for="h">세로(px)</label><input type="number" id="h" value="1000" min="50" max="4000" step="10"></div>
+        </div>
+        <label style="margin-top:10px">맞추는 방법</label>
+        <div class="seg" id="modeSeg">
+          <button type="button" data-mode="cover" class="on">채우기 (잘라냄)</button>
+          <button type="button" data-mode="contain">맞추기 (여백)</button>
+        </div>
+        <div class="row">
+          <div><label for="q">JPG 품질</label><input type="number" id="q" value="88" min="40" max="100" step="1"></div>
+          <div><label for="fill">여백 색</label>
+            <input type="text" id="fill" value="#ffffff" style="width:100%;padding:6px 8px;border-radius:7px;border:1px solid var(--line2);background:var(--panel2);color:var(--ink);font-family:var(--f-mono);font-size:13px"></div>
+        </div>
+        <div class="btns">
+          <button class="act pri" type="button" id="btnJpg" disabled>JPG로 저장</button>
+          <button class="act" type="button" id="btnPng" disabled>PNG로 저장</button>
+        </div>
+        <p class="hint">휴대폰에서는 저장 버튼을 누르면 공유 화면이 열립니다. 거기서 <b>사진에 저장</b> 또는 <b>파일로 저장</b>을 고르세요.</p>
+      </div>
+    </section>
+    <p class="hint">규격은 2026년 기준 각 서비스가 안내하는 권장 크기입니다. 업로드 화면이 요구하는 크기가 다르면 가로·세로를 직접 고쳐 쓰세요.</p>
+  </div>
+</div>
+
+<footer>
+  <b>이미지 크기·자르기</b> — 사진은 브라우저 메모리에서만 처리되고 어디로도 전송·저장되지 않습니다. 창을 닫으면 사진도 사라집니다.
+</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ===== CALC:START ===== */
+  var CALC = (function(){
+    /* 원본 비율을 유지하며 목표 상자에 배치할 사각형을 계산 */
+    function fitRect(sw, sh, tw, th, mode){
+      sw = Math.max(1, +sw); sh = Math.max(1, +sh);
+      tw = Math.max(1, +tw); th = Math.max(1, +th);
+      var s = (mode === "contain")
+        ? Math.min(tw / sw, th / sh)
+        : Math.max(tw / sw, th / sh);
+      var dw = Math.round(sw * s), dh = Math.round(sh * s);
+      return {
+        dw: dw, dh: dh,
+        dx: Math.round((tw - dw) / 2),
+        dy: Math.round((th - dh) / 2),
+        scale: Math.round(s * 1000) / 1000
+      };
+    }
+    /* 저장 파일 크기 어림값 (JPG: 픽셀수 × 품질계수) */
+    function estSize(w, h, q, png){
+      var px = w * h;
+      var bytes = png ? px * 0.9 : px * (0.028 + (q / 100) * 0.085);
+      return Math.round(bytes);
+    }
+    function human(n){
+      if (n >= 1048576) return (Math.round(n / 1048576 * 10) / 10) + "MB";
+      if (n >= 1024) return Math.round(n / 1024) + "KB";
+      return Math.round(n) + "B";
+    }
+    return { fitRect: fitRect, estSize: estSize, human: human };
+  })();
+  /* ===== CALC:END ===== */
+
+  var PRESETS = [
+    { k:"blog",  t:"블로그 본문",   s:"1000 × 1000", w:1000, h:1000, m:"cover" },
+    { k:"thumb", t:"공유 썸네일",   s:"1200 × 630",  w:1200, h:630,  m:"cover" },
+    { k:"sq",    t:"인스타 정방",   s:"1080 × 1080", w:1080, h:1080, m:"cover" },
+    { k:"story", t:"스토리·릴스",   s:"1080 × 1920", w:1080, h:1920, m:"contain" },
+    { k:"talk",  t:"카톡 프로필",   s:"720 × 720",   w:720,  h:720,  m:"cover" },
+    { k:"wide",  t:"가로 배너",     s:"1600 × 500",  w:1600, h:500,  m:"cover" }
+  ];
+
+  var $ = function(id){ return document.getElementById(id); };
+  var cv = $("cv"), ctx = cv.getContext("2d");
+  var img = null, mode = "cover", curKey = "blog";
+
+  function presetHtml(){
+    var h = "";
+    for (var i = 0; i < PRESETS.length; i++){
+      var p = PRESETS[i];
+      h += '<button type="button" data-k="' + p.k + '" class="' + (p.k === curKey ? "on" : "") + '">' +
+           '<b>' + p.t + '</b><small>' + p.s + '</small></button>';
+    }
+    $("presets").innerHTML = h;
+  }
+
+  function syncPreset(){
+    var w = +$("w").value, h = +$("h").value, k = null;
+    for (var i = 0; i < PRESETS.length; i++) if (PRESETS[i].w === w && PRESETS[i].h === h) k = PRESETS[i].k;
+    curKey = k;
+    var btns = $("presets").getElementsByTagName("button");
+    for (var j = 0; j < btns.length; j++) btns[j].className = (btns[j].getAttribute("data-k") === k) ? "on" : "";
+    var g = (function(a, b){ function gcd(x, y){ return y ? gcd(y, x % y) : x; } var d = gcd(a, b) || 1; return (a / d) + ":" + (b / d); })(w, h);
+    $("ratioTag").textContent = w + "×" + h + " · " + g;
+  }
+
+  function draw(){
+    var tw = Math.max(50, Math.min(4000, +$("w").value || 1000));
+    var th = Math.max(50, Math.min(4000, +$("h").value || 1000));
+    var q = Math.max(40, Math.min(100, +$("q").value || 88));
+    cv.width = tw; cv.height = th;
+    ctx.clearRect(0, 0, tw, th);
+    ctx.fillStyle = $("fill").value || "#ffffff";
+    ctx.fillRect(0, 0, tw, th);
+    if (img){
+      var r = CALC.fitRect(img.width, img.height, tw, th, mode);
+      ctx.imageSmoothingQuality = "high";
+      ctx.drawImage(img, 0, 0, img.width, img.height, r.dx, r.dy, r.dw, r.dh);
+      $("oOut").textContent = tw + "×" + th;
+    } else {
+      /* 사진이 없을 때: 규격 안내판 */
+      ctx.fillStyle = "rgba(120,140,150,.8)";
+      ctx.font = "700 " + Math.round(tw / 18) + "px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(tw + " × " + th, tw / 2, th / 2);
+      ctx.font = Math.round(tw / 34) + "px sans-serif";
+      ctx.fillText("사진을 고르면 여기에 보입니다", tw / 2, th / 2 + tw / 16);
+      $("oOut").textContent = tw + "×" + th;
+    }
+    $("btnJpg").disabled = !img;
+    $("btnPng").disabled = !img;
+    $("srcTag").textContent = img ? (img.width + "×" + img.height) : "아직 없음";
+    $("oSize").textContent = img ? (img.width + "×" + img.height) : "-";
+    syncPreset();
+    return q;
+  }
+
+  $("file").addEventListener("change", function(e){
+    var f = e.target.files && e.target.files[0];
+    if (!f) return;
+    $("fname").textContent = f.name + " · " + CALC.human(f.size);
+    var url = URL.createObjectURL(f);
+    var im = new Image();
+    im.onload = function(){
+      img = im;
+      URL.revokeObjectURL(url);
+      draw();
+    };
+    im.onerror = function(){ $("fname").textContent = "이 파일은 열 수 없습니다 (JPG·PNG·WEBP만)"; };
+    im.src = url;
+  });
+
+  $("presets").addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest("button") : null;
+    if (!b) return;
+    var k = b.getAttribute("data-k"), p = null;
+    for (var i = 0; i < PRESETS.length; i++) if (PRESETS[i].k === k) p = PRESETS[i];
+    if (!p) return;
+    $("w").value = p.w; $("h").value = p.h; mode = p.m;
+    var btns = $("modeSeg").getElementsByTagName("button");
+    for (var j = 0; j < btns.length; j++) btns[j].className = btns[j].getAttribute("data-mode") === mode ? "on" : "";
+    draw();
+  });
+
+  $("modeSeg").addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest("button") : null;
+    if (!b) return;
+    mode = b.getAttribute("data-mode");
+    var btns = $("modeSeg").getElementsByTagName("button");
+    for (var i = 0; i < btns.length; i++) btns[i].className = btns[i].getAttribute("data-mode") === mode ? "on" : "";
+    draw();
+  });
+
+  ["w", "h", "q", "fill"].forEach(function(id){ $(id).addEventListener("input", draw); });
+
+  function save(type, okName){
+    if (!img) return;
+    var q = Math.max(40, Math.min(100, +$("q").value || 88)) / 100;
+    var name = okName + "_" + cv.width + "x" + cv.height + (type === "image/png" ? ".png" : ".jpg");
+    var go = function(blobOrUrl){
+      var a = document.createElement("a");
+      a.download = name;
+      a.href = (typeof blobOrUrl === "string") ? blobOrUrl : URL.createObjectURL(blobOrUrl);
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      var btn = type === "image/png" ? $("btnPng") : $("btnJpg");
+      var was = btn.textContent;
+      btn.textContent = "저장했어요";
+      setTimeout(function(){ btn.textContent = was; }, 1800);
+    };
+    if (cv.toBlob){ cv.toBlob(function(b){ if (b) go(b); }, type, q); }
+    else { go(cv.toDataURL(type, q)); }
+  }
+
+  $("btnJpg").addEventListener("click", function(){ draw(); save("image/jpeg", "sns"); });
+  $("btnPng").addEventListener("click", function(){ draw(); save("image/png", "sns"); });
+
+  presetHtml();
+  draw();
+})();
+</script>
+</body>
+</html>

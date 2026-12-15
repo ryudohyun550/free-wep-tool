@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>평수·평당가 계산기</title>
+<style>
+:root{
+  --bg:#f5f4ef; --grid:rgba(40,70,110,.07); --panel:#ffffff; --panel2:#f1f2ee; --ink:#16202b;
+  --ink2:#3a4854; --muted:#78848f; --line:#dbdcd6; --line2:#c3c6bf; --acc:#1f5fa8; --acc2:#6fa3dd;
+  --warm:#c2610f; --ok:#1f7a4f; --bad:#b1342b;
+  --f-body:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --f-num:"Barlow Condensed","JetBrains Mono",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0f161d; --grid:rgba(150,190,230,.06); --panel:#161f28; --panel2:#1d2833; --ink:#eaf1f7;
+    --ink2:#c2cfdb; --muted:#8b9aa8; --line:#26323d; --line2:#35434f; --acc:#6aa8ea; --acc2:#a9cef5;
+    --warm:#e39a54; --ok:#5fca94; --bad:#f0837a; }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:
+    linear-gradient(var(--grid) 1px, transparent 1px) 0 0/22px 22px,
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0/22px 22px,
+    var(--bg);
+  color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5;
+  padding:0 0 calc(32px + env(safe-area-inset-bottom))}
+.wrap{max-width:900px;margin:0 auto;padding:0 14px}
+header{padding:22px 0 14px}
+.tag{display:inline-flex;align-items:center;gap:7px;font-family:var(--f-mono);font-size:10px;
+  letter-spacing:.16em;color:var(--acc);text-transform:uppercase}
+.tag s{display:block;width:26px;height:2px;background:var(--acc);text-decoration:none}
+h1{margin:8px 0 2px;font-size:24px;letter-spacing:-.015em}
+.sub{margin:0;color:var(--muted);font-size:12.5px}
+.panels{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start}
+@media (max-width:780px){ .panels{grid-template-columns:minmax(0,1fr)} }
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:4px;position:relative}
+.panel::before{content:attr(data-no);position:absolute;top:-9px;left:12px;background:var(--bg);
+  padding:0 6px;font-family:var(--f-mono);font-size:9.5px;letter-spacing:.14em;color:var(--muted)}
+.panel-b{padding:16px 14px 14px}
+h2{margin:0 0 10px;font-size:13.5px;letter-spacing:.01em;display:flex;align-items:center;gap:7px}
+h2 em{font-style:normal;font-family:var(--f-mono);font-size:9.5px;letter-spacing:.1em;color:var(--muted);
+  text-transform:uppercase;font-weight:400}
+.field{display:grid;grid-template-columns:84px minmax(0,1fr) 46px;gap:7px;align-items:center;margin-bottom:8px}
+.field label{font-size:11.5px;color:var(--muted)}
+.field .u{font-family:var(--f-mono);font-size:10.5px;color:var(--muted);text-align:left}
+input[type=number]{width:100%;padding:8px 9px;border:1px solid var(--line2);border-radius:3px;
+  background:var(--panel2);color:var(--ink);font-family:var(--f-mono);font-size:15px;text-align:right;
+  font-variant-numeric:tabular-nums}
+input[type=number]:focus{outline:2px solid var(--acc2);outline-offset:0;border-color:var(--acc)}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.brk{border:0;border-top:1px dashed var(--line2);margin:13px 0 11px}
+.readout{display:grid;gap:6px;margin-top:12px}
+.readout .r{display:flex;align-items:baseline;gap:8px;padding:7px 0;border-bottom:1px dotted var(--line2)}
+.readout .r:last-child{border-bottom:0}
+.readout .r span{font-size:11.5px;color:var(--muted);flex:1}
+.readout .r b{font-family:var(--f-num);font-size:23px;font-weight:700;letter-spacing:0;font-variant-numeric:tabular-nums}
+.readout .r b small{font-family:var(--f-body);font-size:11px;color:var(--muted);font-weight:400;margin-left:3px}
+.readout .r.hi b{color:var(--acc)}
+.readout .r.warm b{color:var(--warm)}
+.big{text-align:center;padding:6px 0 2px}
+.big .v{font-family:var(--f-num);font-size:40px;font-weight:700;line-height:1;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.big .v small{font-size:14px;font-family:var(--f-body);color:var(--muted);font-weight:400;margin-left:3px}
+.big .k{font-family:var(--f-mono);font-size:10px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;margin-top:4px}
+.hint{font-size:10.5px;color:var(--muted);line-height:1.55;margin:8px 0 0}
+.btns{display:flex;gap:7px;margin-top:11px;flex-wrap:wrap}
+button{font-family:inherit;font-size:12px;padding:8px 11px;border-radius:3px;border:1px solid var(--line2);
+  background:var(--panel2);color:var(--ink);cursor:pointer}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+button:active{transform:translateY(1px)}
+table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:2px}
+th,td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left;color:var(--muted)}
+th{font-size:10px;letter-spacing:.06em;color:var(--muted);font-weight:600;text-transform:uppercase}
+td{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+footer{margin:20px 0 0;padding-top:11px;border-top:1px solid var(--line);
+  font-size:11px;color:var(--muted);line-height:1.6}
+footer b{color:var(--ink2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <span class="tag"><s></s>면적 · 가격 · 전월세</span>
+  <h1>평수·평당가 계산기</h1>
+  <p class="sub">㎡와 평, 평당가, 전세↔월세 전환을 한 화면에서. 부동산 앱 없이 숫자만 확인할 때 씁니다.</p>
+</header>
+
+<div class="panels">
+  <section class="panel" data-no="01 면적">
+    <div class="panel-b">
+      <h2>면적 <em>㎡ ↔ 평</em></h2>
+      <div class="field"><label for="m2">전용면적</label><input type="number" id="m2" value="84.97" step="0.01" min="0"><span class="u">㎡</span></div>
+      <div class="field"><label for="py">평</label><input type="number" id="py" value="25.7" step="0.1" min="0"><span class="u">평</span></div>
+      <div class="big">
+        <div class="v" id="pyBig">25.7<small>평</small></div>
+        <div class="k">1평 = 3.3058㎡</div>
+      </div>
+      <hr class="brk">
+      <h2>가격 <em>매매</em></h2>
+      <div class="field"><label for="price">매매가</label><input type="number" id="price" value="82000" step="100" min="0"><span class="u">만원</span></div>
+      <div class="readout">
+        <div class="r hi"><span>평당가</span><b id="rPerPy">0<small>만원</small></b></div>
+        <div class="r"><span>㎡당가</span><b id="rPerM2">0<small>만원</small></b></div>
+        <div class="r"><span>같은 평당가로 59㎡</span><b id="r59">0<small>만원</small></b></div>
+      </div>
+      <p class="hint">전용면적 기준입니다. 계약면적(공용 포함)으로 계산하면 평당가가 낮게 보입니다.</p>
+    </div>
+  </section>
+
+  <section class="panel" data-no="02 전월세">
+    <div class="panel-b">
+      <h2>전세 → 월세 <em>보증금 일부 전환</em></h2>
+      <div class="field"><label for="jDep">전세보증금</label><input type="number" id="jDep" value="30000" step="100" min="0"><span class="u">만원</span></div>
+      <div class="field"><label for="nDep">바꿀 보증금</label><input type="number" id="nDep" value="5000" step="100" min="0"><span class="u">만원</span></div>
+      <div class="field"><label for="rate">전환율</label><input type="number" id="rate" value="4.75" step="0.05" min="0.5" max="10"><span class="u">%</span></div>
+      <div class="readout">
+        <div class="r warm"><span>예상 월세</span><b id="rMonth">0<small>만원</small></b></div>
+        <div class="r"><span>연 이자 상당액</span><b id="rYear">0<small>만원</small></b></div>
+      </div>
+      <div class="btns"><button class="pri" type="button" id="btnRent">값 복사</button></div>
+      <hr class="brk">
+      <h2>월세 → 전세 <em>역산</em></h2>
+      <div class="field"><label for="mDep">보증금</label><input type="number" id="mDep" value="1000" step="100" min="0"><span class="u">만원</span></div>
+      <div class="field"><label for="mWon">월세</label><input type="number" id="mWon" value="70" step="5" min="0"><span class="u">만원</span></div>
+      <div class="readout">
+        <div class="r hi"><span>환산 전세금</span><b id="rJeon">0<small>만원</small></b></div>
+      </div>
+      <p class="hint">법정 전환율 상한은 기준금리 + 2%p(최대 5%)이고, 실제 계약에서는 5~6%도 쓰입니다. 은행·앱의 계산 결과와 1~2% 차이가 날 수 있으니 참고용으로만 쓰세요.</p>
+    </div>
+  </section>
+</div>
+
+<section class="panel" data-no="03 참고표" style="margin-top:14px">
+  <div class="panel-b">
+    <h2>자주 쓰는 면적 <em>84㎡ 주변</em></h2>
+    <table>
+      <thead><tr><th>전용면적</th><th>평</th><th>평당가 2,500만 기준</th><th>3,200만 기준</th></tr></thead>
+      <tbody id="tbl"></tbody>
+    </table>
+    <p class="hint">시세 비교할 때 같은 평당가로 환산해 보면 면적이 다른 집도 나란히 놓을 수 있습니다.</p>
+  </div>
+</section>
+
+<footer>
+  <b>평수·평당가 계산기</b> — 모든 계산은 이 브라우저에서만 합니다. 1평 = 3.305785㎡(정확값), 표시는 소수 첫째 자리에서 반올림.
+</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ===== CALC:START ===== */
+  var CALC = (function(){
+    var PY = 3.305785;
+    function m2ToPy(m2){ return (Math.round((+m2 / PY) * 10) / 10); }
+    function pyToM2(py){ return (Math.round((+py * PY) * 100) / 100); }
+    function perPyeong(totalMan, py){ return py > 0 ? Math.round(totalMan / py) : 0; }
+    function perM2(totalMan, m2){ return m2 > 0 ? Math.round(totalMan / m2 * 10) / 10 : 0; }
+    function totalFor(totalMan, baseM2, targetM2){
+      if (!(baseM2 > 0)) return 0;
+      return Math.round(totalMan / baseM2 * targetM2);
+    }
+    /* 전세 → 월세: (전세 - 새 보증금) × 전환율 / 12 */
+    function toMonthly(jeonseMan, newDepMan, ratePct){
+      var gap = Math.max(0, (+jeonseMan || 0) - (+newDepMan || 0));
+      return Math.round(gap * (+ratePct / 100) / 12);
+    }
+    function yearlyInterest(jeonseMan, newDepMan, ratePct){
+      var gap = Math.max(0, (+jeonseMan || 0) - (+newDepMan || 0));
+      return Math.round(gap * (+ratePct / 100));
+    }
+    /* 월세 → 전세: 보증금 + (월세 × 12 / 전환율) */
+    function toJeonse(depMan, monthlyMan, ratePct){
+      if (!(ratePct > 0)) return 0;
+      return Math.round((+depMan || 0) + (+monthlyMan || 0) * 12 / (+ratePct / 100));
+    }
+    function won(n){ return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+    return { PY: PY, m2ToPy: m2ToPy, pyToM2: pyToM2, perPyeong: perPyeong, perM2: perM2,
+             totalFor: totalFor, toMonthly: toMonthly, yearlyInterest: yearlyInterest,
+             toJeonse: toJeonse, won: won };
+  })();
+  /* ===== CALC:END ===== */
+
+  var $ = function(id){ return document.getElementById(id); };
+  var syncing = false;
+
+  function renderArea(from){
+    if (syncing) return;
+    syncing = true;
+    if (from === "m2"){
+      $("py").value = CALC.m2ToPy($("m2").value || 0);
+    } else if (from === "py"){
+      $("m2").value = CALC.pyToM2($("py").value || 0);
+    }
+    var m2 = +$("m2").value || 0, py = +$("py").value || 0;
+    $("pyBig").innerHTML = (Math.round(py * 10) / 10) + "<small>평</small>";
+    var price = +$("price").value || 0;
+    $("rPerPy").innerHTML = CALC.won(CALC.perPyeong(price, py)) + "<small>만원</small>";
+    $("rPerM2").innerHTML = CALC.won(CALC.perM2(price, m2)) + "<small>만원</small>";
+    $("r59").innerHTML = CALC.won(CALC.totalFor(price, m2, 59.9)) + "<small>만원</small>";
+    syncing = false;
+    table();
+  }
+
+  function renderRent(){
+    var rate = +$("rate").value || 0;
+    $("rMonth").innerHTML = CALC.won(CALC.toMonthly($("jDep").value, $("nDep").value, rate)) + "<small>만원</small>";
+    $("rYear").innerHTML = CALC.won(CALC.yearlyInterest($("jDep").value, $("nDep").value, rate)) + "<small>만원</small>";
+    $("rJeon").innerHTML = CALC.won(CALC.toJeonse($("mDep").value, $("mWon").value, rate)) + "<small>만원</small>";
+  }
+
+  function table(){
+    var rows = [59.9, 74.5, 84.97, 101.7, 134.8];
+    var h = "";
+    for (var i = 0; i < rows.length; i++){
+      var m2 = rows[i], py = CALC.m2ToPy(m2);
+      h += "<tr><td>" + m2 + "㎡</td><td>" + py + "평</td><td>" +
+           CALC.won(CALC.perPyeong(2500, 1) * py) + "만</td><td>" +
+           CALC.won(3200 * py) + "만</td></tr>";
+    }
+    $("tbl").innerHTML = h;
+  }
+
+  function copyRent(){
+    var txt = "[전월세 환산]\n전세 " + CALC.won($("jDep").value) + "만원 → 보증금 " +
+      CALC.won($("nDep").value) + "만원 + 월세 " + CALC.won(CALC.toMonthly($("jDep").value, $("nDep").value, $("rate").value)) +
+      "만원 (전환율 " + $("rate").value + "%)\n보증금 " + CALC.won($("mDep").value) + "만원 + 월세 " +
+      CALC.won($("mWon").value) + "만원 → 환산 전세 " + CALC.won(CALC.toJeonse($("mDep").value, $("mWon").value, $("rate").value)) + "만원";
+    var b = $("btnRent"), was = b.textContent;
+    var done = function(){ b.textContent = "복사됨"; setTimeout(function(){ b.textContent = was; }, 1600); };
+    if (navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done, done); }
+    else done();
+  }
+
+  $("m2").addEventListener("input", function(){ renderArea("m2"); });
+  $("py").addEventListener("input", function(){ renderArea("py"); });
+  ["price"].forEach(function(id){ $(id).addEventListener("input", function(){ renderArea(""); }); });
+  ["jDep", "nDep", "rate", "mDep", "mWon"].forEach(function(id){ $(id).addEventListener("input", renderRent); });
+  $("btnRent").addEventListener("click", copyRent);
+
+  renderArea("");
+  renderRent();
+})();
+</script>
+</body>
+</html>

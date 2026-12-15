@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>마감 D-day 관리판</title>
+<style>
+:root{
+  --bg:#f3efe4; --panel:#fffdf8; --panel2:#f7f2e6; --ink:#1d1b16; --ink2:#464136; --muted:#8a8172;
+  --line:#e2d9c6; --line2:#cfc3aa; --acc:#b0542a; --acc2:#e0a06e; --today:#1f5f52; --late:#9c3226;
+  --f-body:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --f-title:"Jua","Do Hyeon",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#141210; --panel:#1e1b16; --panel2:#26221b; --ink:#f3ece0; --ink2:#d3c9b8; --muted:#9b9182;
+    --line:#312c23; --line2:#453e32; --acc:#e6885a; --acc2:#8e5836; --today:#6fc3ad; --late:#e0857a; }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5;
+  padding:0 0 calc(30px + env(safe-area-inset-bottom))}
+.wrap{max-width:760px;margin:0 auto;padding:0 12px}
+header{padding:20px 0 10px}
+h1{margin:0;font-family:var(--f-title);font-size:25px;letter-spacing:-.01em}
+.sub{margin:4px 0 0;color:var(--muted);font-size:12px}
+.todaybar{display:flex;align-items:center;gap:9px;margin:12px 0;padding:9px 12px;background:var(--panel);
+  border:1px solid var(--line);border-left:3px solid var(--today);font-size:12.5px;color:var(--ink2)}
+.todaybar b{font-family:var(--f-mono);font-size:12px}
+.todaybar em{margin-left:auto;font-style:normal;font-family:var(--f-mono);font-size:11px;color:var(--muted)}
+form{background:var(--panel);border:1px solid var(--line);padding:11px 12px;display:grid;
+  grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) auto;gap:7px;align-items:end}
+@media (max-width:560px){ form{grid-template-columns:minmax(0,1fr) minmax(0,1fr); } form .add{grid-column:1/-1} }
+form label{display:block;font-size:10.5px;letter-spacing:.05em;color:var(--muted);margin-bottom:3px;text-transform:uppercase}
+form input{width:100%;padding:8px 9px;border:1px solid var(--line2);border-radius:3px;background:var(--bg);
+  color:var(--ink);font-family:inherit;font-size:13.5px}
+form input[type=date]{font-family:var(--f-mono);font-size:12.5px}
+form .add{ padding:9px 13px;border-radius:3px;border:1px solid var(--acc);background:var(--acc);color:#fff;
+  font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+.list{margin-top:12px;display:grid;gap:8px}
+.item{background:var(--panel);border:1px solid var(--line);display:grid;
+  grid-template-columns:64px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;position:relative}
+.item::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--line2)}
+.item.soon::before{background:var(--acc)}
+.item.today::before{background:var(--today)}
+.item.late::before{background:var(--late)}
+.item.late{opacity:.62}
+.dday{text-align:center;font-family:var(--f-mono);font-weight:700;line-height:1.05}
+.dday b{display:block;font-size:19px;font-variant-numeric:tabular-nums}
+.dday small{display:block;font-size:9px;color:var(--muted);letter-spacing:.06em;margin-top:1px}
+.item.today .dday b{color:var(--today)}
+.item.soon .dday b{color:var(--acc)}
+.item.late .dday b{color:var(--late);font-size:15px}
+.mid{min-width:0}
+.mid .nm{font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mid .meta{font-size:10.5px;color:var(--muted);font-family:var(--f-mono);margin-top:2px;line-height:1.5}
+.mid .meta b{color:var(--ink2);font-weight:500}
+.del{border:0;background:transparent;color:var(--muted);font-size:17px;line-height:1;cursor:pointer;padding:4px 2px}
+.del:hover{color:var(--late)}
+.empty{padding:22px 14px;text-align:center;color:var(--muted);font-size:12.5px;
+  border:1.5px dashed var(--line2);background:var(--panel2)}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:12px}
+.sum div{background:var(--panel2);padding:8px 10px}
+.sum em{display:block;font-style:normal;font-size:10px;letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+.sum b{font-family:var(--f-mono);font-size:17px;font-variant-numeric:tabular-nums}
+.btns{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px}
+button.act{padding:8px 11px;border-radius:3px;border:1px solid var(--line2);background:var(--panel2);
+  color:var(--ink);font-family:inherit;font-size:12px;cursor:pointer}
+button.act:active{transform:translateY(1px)}
+footer{margin:16px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:10.5px;color:var(--muted);line-height:1.6}
+footer b{color:var(--ink2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>마감 D-day 관리판</h1>
+  <p class="sub">공모전·응모·과제 마감을 넣어 두면 남은 날짜와 영업일을 계산합니다. 마감일 밤에 몰아서 하지 않으려고 만들었습니다.</p>
+</header>
+
+<div class="todaybar">
+  <b id="todayTxt">오늘</b>
+  <span id="weekTxt"></span>
+  <em id="countTxt">0건</em>
+</div>
+
+<form id="frm" autocomplete="off">
+  <div><label for="nm">마감 이름</label><input type="text" id="nm" placeholder="예: AI 불씨 접수" maxlength="40"></div>
+  <div><label for="dt">마감일</label><input type="date" id="dt"></div>
+  <button class="add" type="submit">추가</button>
+</form>
+
+<div class="sum">
+  <div><em>7일 안</em><b id="sSeven">0</b></div>
+  <div><em>오늘 마감</em><b id="sToday">0</b></div>
+  <div><em>지난 것</em><b id="sLate">0</b></div>
+</div>
+
+<div class="list" id="list"></div>
+
+<div class="btns">
+  <button class="act" type="button" id="btnCopy">남은 마감 복사</button>
+  <button class="act" type="button" id="btnClear">다 지우기</button>
+</div>
+
+<footer>
+  <b>마감 D-day 관리판</b> — 목록은 이 기기 브라우저에만 저장됩니다. 영업일은 토·일을 제외한 날짜 수이며, 공휴일은 반영하지 않습니다.
+</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ===== CALC:START ===== */
+  var CALC = (function(){
+    function utcDay(d){
+      return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
+    }
+    function parseDay(s){
+      var p = String(s).split("-");
+      return new Date(+p[0], (+p[1]) - 1, +p[2]);
+    }
+    /* 오늘 0시 기준 남은 날짜 (오늘 = 0) */
+    function daysLeft(targetStr, now){
+      var t = parseDay(targetStr);
+      return utcDay(t) - utcDay(now || new Date());
+    }
+    /* 두 날짜 사이 영업일 수 (시작일 제외, 종료일 포함, 토·일 제외) */
+    function businessDays(fromStr, toStr){
+      var a = parseDay(fromStr), b = parseDay(toStr);
+      var n = utcDay(b) - utcDay(a);
+      if (n <= 0) return 0;
+      var count = 0, cur = new Date(a.getTime());
+      for (var i = 0; i < n; i++){
+        cur.setDate(cur.getDate() + 1);
+        var w = cur.getDay();
+        if (w !== 0 && w !== 6) count++;
+      }
+      return count;
+    }
+    function dLabel(n){
+      if (n === 0) return "D-DAY";
+      if (n > 0) return "D-" + n;
+      return "D+" + (-n);
+    }
+    /* 남은 시간을 사람이 읽는 형태로 */
+    function remainText(n, hour){
+      if (n < 0) return (-n) + "일 지남";
+      if (n === 0) return hour ? "오늘 " + hour + "시까지" : "오늘 마감";
+      if (n === 1) return "내일" + (hour ? " " + hour + "시" : "");
+      return n + "일 남음" + (hour ? " (" + hour + "시 마감)" : "");
+    }
+    return { daysLeft: daysLeft, businessDays: businessDays, dLabel: dLabel, remainText: remainText };
+  })();
+  /* ===== CALC:END ===== */
+
+  var $ = function(id){ return document.getElementById(id); };
+  var KEY = "ddl.items.v1";
+  var SEED = [
+    { n:"AI 불씨 공모전 접수", d:"2026-12-20", h:24 },
+    { n:"국민연금 웹진 퀴즈", d:"2026-12-25", h:23 },
+    { n:"농어촌공사 웹진 퀴즈", d:"2026-12-31", h:24 }
+  ];
+  var items = [];
+
+  function load(){
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (raw) items = JSON.parse(raw);
+      else items = SEED.slice();
+    } catch(e){ items = SEED.slice(); }
+    if (!items.length) items = [];
+  }
+  function save(){
+    try { localStorage.setItem(KEY, JSON.stringify(items)); } catch(e){}
+  }
+  function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+  function render(){
+    var now = new Date();
+    var wd = ["일","월","화","수","목","금","토"][now.getDay()];
+    $("todayTxt").textContent = now.getFullYear() + "." + (now.getMonth()+1) + "." + now.getDate();
+    $("weekTxt").textContent = wd + "요일 기준";
+
+    /* 마감 가까운 순 (지난 것은 뒤로) */
+    var arr = items.slice().sort(function(a, b){
+      var da = CALC.daysLeft(a.d, now), db = CALC.daysLeft(b.d, now);
+      var ra = da < 0 ? 1 : 0, rb = db < 0 ? 1 : 0;
+      if (ra !== rb) return ra - rb;
+      return da - db;
+    });
+
+    var html = "", seven = 0, today = 0, late = 0;
+    for (var i = 0; i < arr.length; i++){
+      var it = arr[i], n = CALC.daysLeft(it.d, now);
+      var cls = n < 0 ? "late" : (n === 0 ? "today" : (n <= 7 ? "soon" : ""));
+      if (n < 0) late++; else if (n === 0) today++; else if (n <= 7) seven++;
+      var bd = n > 0 ? CALC.businessDays(
+        now.getFullYear() + "-" + ("0" + (now.getMonth()+1)).slice(-2) + "-" + ("0" + now.getDate()).slice(-2),
+        it.d) : 0;
+      html += '<div class="item ' + cls + '">' +
+        '<div class="dday"><b>' + CALC.dLabel(n) + '</b><small>' + esc(it.d.slice(5).replace("-", "/")) + '</small></div>' +
+        '<div class="mid"><div class="nm">' + esc(it.n) + '</div><div class="meta">' +
+          CALC.remainText(n, it.h) + (bd > 0 ? " · <b>영업일 " + bd + "일</b>" : "") +
+        '</div></div>' +
+        '<button class="del" type="button" data-i="' + items.indexOf(it) + '" aria-label="삭제">×</button>' +
+      '</div>';
+    }
+    $("list").innerHTML = html || '<div class="empty">아직 넣은 마감이 없습니다. 위에 이름과 날짜를 넣어 보세요.</div>';
+    $("sSeven").textContent = seven;
+    $("sToday").textContent = today;
+    $("sLate").textContent = late;
+    $("countTxt").textContent = items.length + "건";
+  }
+
+  $("frm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var nm = $("nm").value.trim(), dt = $("dt").value;
+    if (!nm || !dt) return;
+    items.push({ n: nm, d: dt, h: 0 });
+    $("nm").value = "";
+    save(); render();
+    $("nm").focus();
+  });
+
+  $("list").addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest(".del") : null;
+    if (!b) return;
+    var i = +b.getAttribute("data-i");
+    if (i >= 0) { items.splice(i, 1); save(); render(); }
+  });
+
+  $("btnClear").addEventListener("click", function(){
+    items = []; save(); render();
+  });
+
+  $("btnCopy").addEventListener("click", function(){
+    var now = new Date(), arr = items.slice().sort(function(a, b){ return CALC.daysLeft(a.d, now) - CALC.daysLeft(b.d, now); });
+    var lines = ["[마감 목록] " + now.getFullYear() + "." + (now.getMonth()+1) + "." + now.getDate()];
+    for (var i = 0; i < arr.length; i++){
+      var n = CALC.daysLeft(arr[i].d, now);
+      lines.push(CALC.dLabel(n) + " · " + arr[i].n + " (" + arr[i].d + ")");
+    }
+    var txt = lines.join("\n"), b = $("btnCopy"), was = b.textContent;
+    var done = function(){ b.textContent = "복사됨"; setTimeout(function(){ b.textContent = was; }, 1600); };
+    if (navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done, done); }
+    else done();
+  });
+
+  /* 기본 마감일 = 오늘 + 7일 */
+  var t = new Date(); t.setDate(t.getDate() + 7);
+  $("dt").value = t.getFullYear() + "-" + ("0" + (t.getMonth()+1)).slice(-2) + "-" + ("0" + t.getDate()).slice(-2);
+
+  load();
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>CSV → 표·JSON 변환기</title>
+<style>
+:root{
+  --bg:#f0f2ec; --panel:#fff; --panel2:#f6f8f2; --head:#e5ecdd; --ink:#182015; --ink2:#3d4a37; --muted:#75836c;
+  --line:#d6dccd; --line2:#c0c9b5; --acc:#3d7a35; --acc2:#79ab6c; --bad:#a83a2c;
+  --f-body:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0f1511; --panel:#171e18; --panel2:#1d251e; --head:#26301f; --ink:#eaf1e6; --ink2:#c3d0bb;
+    --muted:#8b9a83; --line:#28322a; --line2:#39463a; --acc:#8fc97e; --acc2:#4b7a41; --bad:#e08b7e; }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5;
+  padding:0 0 calc(30px + env(safe-area-inset-bottom))}
+.wrap{max-width:1020px;margin:0 auto;padding:0 12px}
+header{padding:19px 0 11px}
+.k{font-family:var(--f-mono);font-size:10px;letter-spacing:.2em;color:var(--muted);text-transform:uppercase}
+h1{margin:5px 0 2px;font-size:22px;letter-spacing:-.01em}
+.sub{margin:0;font-size:12px;color:var(--muted)}
+.panes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:10px;align-items:start}
+@media (max-width:840px){ .panes{grid-template-columns:minmax(0,1fr)} }
+.card{background:var(--panel);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.card-h{display:flex;align-items:center;gap:7px;padding:7px 10px;background:var(--head);
+  border-bottom:1px solid var(--line2);font-size:11.5px;color:var(--ink2)}
+.card-h b{font-weight:600}
+.card-h span{margin-left:auto;font-family:var(--f-mono);font-size:10px;color:var(--muted)}
+textarea{width:100%;min-height:200px;border:0;border-bottom:1px solid var(--line);
+  background:var(--panel);color:var(--ink);font-family:var(--f-mono);font-size:12px;line-height:1.7;
+  padding:10px;resize:vertical}
+textarea:focus{outline:0;background:var(--panel2)}
+.tblwrap{max-height:300px;overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:12px}
+th,td{border:1px solid var(--line);padding:5px 7px;text-align:left;white-space:nowrap;
+  max-width:220px;overflow:hidden;text-overflow:ellipsis}
+th{background:var(--head);position:sticky;top:0;font-weight:600;font-size:11px;color:var(--ink2)}
+td{font-family:var(--f-mono);font-size:11.5px}
+tr:nth-child(even) td{background:var(--panel2)}
+.tabs{display:flex;border-bottom:1px solid var(--line);background:var(--panel2)}
+.tabs button{flex:1;padding:8px 6px;border:0;background:transparent;color:var(--muted);
+  font-family:inherit;font-size:11.5px;cursor:pointer;border-bottom:2px solid transparent}
+.tabs button.on{color:var(--acc);border-bottom-color:var(--acc);font-weight:700;background:var(--panel)}
+pre{margin:0;padding:10px;font-family:var(--f-mono);font-size:11.5px;line-height:1.65;
+  white-space:pre;overflow:auto;max-height:280px;color:var(--ink2);background:var(--panel)}
+.bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+.stat{font-family:var(--f-mono);font-size:11px;color:var(--muted)}
+.stat b{color:var(--ink2)}
+.btns{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+button.act{font-family:inherit;font-size:12px;padding:7px 11px;border-radius:3px;cursor:pointer;
+  border:1px solid var(--line2);background:var(--panel);color:var(--ink)}
+button.act.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+button:active{transform:translateY(1px)}
+.hint{font-size:10.5px;color:var(--muted);line-height:1.6;margin:8px 0 0}
+footer{margin:16px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:10.5px;color:var(--muted);line-height:1.6}
+footer b{color:var(--ink2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="k">CSV · TSV → TABLE</div>
+  <h1>CSV → 표·JSON 변환기</h1>
+  <p class="sub">엑셀에서 복사한 표를 붙여 넣으면 표로 보여 주고, 마크다운·JSON·정리된 CSV로 뽑아 줍니다. 설치 없이 브라우저에서.</p>
+</header>
+
+<div class="panes">
+  <section class="card">
+    <div class="card-h"><b>붙여넣기</b><span id="autoTag">구분자 자동</span></div>
+    <textarea id="src" spellcheck="false">상품명,원가,판매가,수량,수수료율
+에어프라이어 5L,38900,59000,12,10.8
+무선청소기,72000,119000,5,10.8
+가습기 3L,15900,24900,23,10.8
+전기포트,11200,19900,0,10.8</textarea>
+    <div class="tabs" id="tabs">
+      <button type="button" data-t="md" class="on">마크다운 표</button>
+      <button type="button" data-t="json">JSON</button>
+      <button type="button" data-t="csv">정리된 CSV</button>
+    </div>
+    <pre id="out">-</pre>
+  </section>
+
+  <section class="card">
+    <div class="card-h"><b>표 미리보기</b><span id="sizeTag">-</span></div>
+    <div class="tblwrap"><table id="tbl"><tbody><tr><td>붙여넣으면 표가 나타납니다.</td></tr></tbody></table></div>
+    <div class="bar">
+      <span class="stat" id="statTag">0행 · 0열</span>
+      <div class="btns">
+        <button class="act pri" type="button" id="btnCopy">결과 복사</button>
+        <button class="act" type="button" id="btnClean">비우기</button>
+      </div>
+    </div>
+    <p class="hint">첫 줄을 머리글로 씁니다. 셀 안에 쉼표가 있으면 "따옴표"로 감싸 주세요. 엑셀에서 복사하면 탭 구분으로 들어와도 그대로 인식합니다.</p>
+  </section>
+</div>
+
+<footer>
+  <b>CSV → 표·JSON 변환기</b> — 붙여넣은 데이터는 서버로 전송되지 않고 이 브라우저에서만 변환됩니다. 미리보기는 최대 200행까지 표시합니다.
+</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ===== CALC:START ===== */
+  var CALC = (function(){
+    function detectDelim(text){
+      var head = String(text || "").split("\n")[0] || "";
+      var cands = [
+        { d: "\t", n: (head.split("\t").length - 1) },
+        { d: ";",  n: (head.split(";").length - 1) },
+        { d: "|",  n: (head.split("|").length - 1) },
+        { d: ",",  n: (head.split(",").length - 1) }
+      ];
+      var best = ",", bn = 0;
+      for (var i = 0; i < cands.length; i++){
+        if (cands[i].n > bn){ bn = cands[i].n; best = cands[i].d; }
+      }
+      return best;
+    }
+    /* 따옴표 처리 포함 CSV 파서 */
+    function parseCsv(text, delim){
+      text = String(text || "").replace(/\r\n?/g, "\n");
+      var rows = [], row = [], cell = "", q = false;
+      for (var i = 0; i < text.length; i++){
+        var c = text.charAt(i);
+        if (q){
+          if (c === '"'){
+            if (text.charAt(i + 1) === '"'){ cell += '"'; i++; }
+            else q = false;
+          } else cell += c;
+        } else {
+          if (c === '"') q = true;
+          else if (c === delim){ row.push(cell); cell = ""; }
+          else if (c === "\n"){ row.push(cell); rows.push(row); row = []; cell = ""; }
+          else cell += c;
+        }
+      }
+      if (cell.length || row.length){ row.push(cell); rows.push(row); }
+      /* 완전히 빈 줄 제거 */
+      var out = [];
+      for (var j = 0; j < rows.length; j++){
+        var nonEmpty = false;
+        for (var k = 0; k < rows[j].length; k++) if (String(rows[j][k]).trim() !== "") nonEmpty = true;
+        if (nonEmpty) out.push(rows[j]);
+      }
+      return out;
+    }
+    function toMarkdown(rows){
+      if (!rows.length) return "";
+      var widths = [], cols = 0, i, j;
+      for (i = 0; i < rows.length; i++) cols = Math.max(cols, rows[i].length);
+      for (j = 0; j < cols; j++){
+        var w = 3;
+        for (i = 0; i < rows.length; i++){
+          var v = String(rows[i][j] === undefined ? "" : rows[i][j]);
+          w = Math.max(w, v.length);
+        }
+        widths.push(w);
+      }
+      function line(cells){
+        var s = "|";
+        for (var k = 0; k < cols; k++){
+          var v = String(cells[k] === undefined ? "" : cells[k]);
+          var pad = widths[k] - v.length;
+          s += " " + v + new Array(pad + 2).join(" ") + "|";
+        }
+        return s;
+      }
+      var out = [line(rows[0])];
+      var sep = "|";
+      for (var m = 0; m < cols; m++) sep += " " + new Array(widths[m] + 1).join("-") + " |";
+      out.push(sep);
+      for (var r = 1; r < rows.length; r++) out.push(line(rows[r]));
+      return out.join("\n");
+    }
+    function toJson(rows){
+      if (!rows.length) return "[]";
+      var head = rows[0], arr = [];
+      for (var i = 1; i < rows.length; i++){
+        var o = {};
+        for (var j = 0; j < head.length; j++){
+          var key = String(head[j] || ("col" + (j + 1))).trim();
+          var val = rows[i][j] === undefined ? "" : String(rows[i][j]);
+          var num = val.replace(/[,\s]/g, "");
+          o[key] = (num !== "" && /^-?\d+(\.\d+)?$/.test(num)) ? Number(num) : val;
+        }
+        arr.push(o);
+      }
+      return JSON.stringify(arr, null, 2);
+    }
+    function toCsv(rows, delim){
+      var out = [];
+      for (var i = 0; i < rows.length; i++){
+        var cells = [];
+        for (var j = 0; j < rows[i].length; j++){
+          var v = String(rows[i][j]);
+          if (v.indexOf(delim) >= 0 || v.indexOf('"') >= 0 || v.indexOf("\n") >= 0){
+            v = '"' + v.replace(/"/g, '""') + '"';
+          }
+          cells.push(v);
+        }
+        out.push(cells.join(delim));
+      }
+      return out.join("\n");
+    }
+    return { detectDelim: detectDelim, parseCsv: parseCsv, toMarkdown: toMarkdown, toJson: toJson, toCsv: toCsv };
+  })();
+  /* ===== CALC:END ===== */
+
+  var $ = function(id){ return document.getElementById(id); };
+  var rows = [], tab = "md", lastOut = "";
+
+  function esc(s){
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  function drawTable(){
+    var t = $("tbl");
+    if (!rows.length){
+      t.innerHTML = '<tbody><tr><td>붙여넣으면 표가 나타납니다.</td></tr></tbody>';
+      return;
+    }
+    var max = Math.min(rows.length, 200);
+    var cols = 0, i, j;
+    for (i = 0; i < max; i++) cols = Math.max(cols, rows[i].length);
+    var h = "<thead><tr><th style='width:34px'>#</th>";
+    for (j = 0; j < cols; j++) h += "<th>" + esc(rows[0][j] === undefined ? "" : rows[0][j]) + "</th>";
+    h += "</tr></thead><tbody>";
+    for (i = 1; i < max; i++){
+      h += "<tr><td style='color:var(--muted)'>" + i + "</td>";
+      for (j = 0; j < cols; j++) h += "<td>" + esc(rows[i][j] === undefined ? "" : rows[i][j]) + "</td>";
+      h += "</tr>";
+    }
+    h += "</tbody>";
+    t.innerHTML = h;
+  }
+
+  function render(){
+    var text = $("src").value;
+    var delim = CALC.detectDelim(text);
+    rows = CALC.parseCsv(text, delim);
+    var cols = 0;
+    for (var i = 0; i < rows.length; i++) cols = Math.max(cols, rows[i].length);
+    $("statTag").textContent = rows.length + "행 · " + cols + "열";
+    $("sizeTag").textContent = rows.length > 200 ? "상위 200행 표시" : rows.length + "행";
+    $("autoTag").textContent = delim === "\t" ? "탭 구분" : (delim === ";" ? "세미콜론" : (delim === "|" ? "파이프" : "쉼표"));
+
+    if (tab === "md") lastOut = CALC.toMarkdown(rows);
+    else if (tab === "json") lastOut = CALC.toJson(rows);
+    else lastOut = CALC.toCsv(rows, delim === "\t" ? "," : delim);
+    $("out").textContent = lastOut || "-";
+    drawTable();
+  }
+
+  $("src").addEventListener("input", render);
+
+  $("tabs").addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest("button") : null;
+    if (!b) return;
+    tab = b.getAttribute("data-t");
+    var btns = $("tabs").getElementsByTagName("button");
+    for (var i = 0; i < btns.length; i++) btns[i].className = btns[i] === b ? "on" : "";
+    render();
+  });
+
+  function copy(txt){
+    var b = $("btnCopy"), was = b.textContent;
+    var done = function(){ b.textContent = "복사됨"; setTimeout(function(){ b.textContent = was; }, 1600); };
+    if (navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done, done); }
+    else {
+      var ta = document.createElement("textarea");
+      ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); } catch(e){ b.textContent = "복사 막힘"; }
+      document.body.removeChild(ta);
+    }
+  }
+
+  $("btnCopy").addEventListener("click", function(){ render(); copy(lastOut); });
+  $("btnClean").addEventListener("click", function(){ $("src").value = ""; render(); $("src").focus(); });
+
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>원고 텍스트 정리기</title>
+<style>
+:root{
+  --bg:#121417; --panel:#191c21; --panel2:#20242a; --ink:#eaeef3; --ink2:#bcc6d1; --muted:#7f8b98;
+  --line:#262b32; --line2:#343b44; --acc:#8b7bf0; --acc2:#b6acff; --ok:#5ecb9a; --warn:#e0a75d;
+  --f-body:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme: light){
+  :root{ --bg:#f2f1ee; --panel:#ffffff; --panel2:#f6f5f2; --ink:#1b1a17; --ink2:#3f3d38; --muted:#7e7a71;
+    --line:#e0ddd6; --line2:#cbc7be; --acc:#5b46c9; --acc2:#8f7ee6; --ok:#1d7a4d; --warn:#a5731c; }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5;
+  padding:0 0 calc(30px + env(safe-area-inset-bottom))}
+.wrap{max-width:1000px;margin:0 auto;padding:0 12px}
+header{padding:19px 0 11px;display:flex;gap:11px;align-items:flex-start}
+header .ic{width:30px;height:30px;border-radius:7px;flex:none;margin-top:4px;
+  background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;place-items:center;
+  font-family:var(--f-mono);font-size:13px;font-weight:700;color:#fff}
+h1{margin:0;font-size:21px;letter-spacing:-.01em}
+.sub{margin:3px 0 0;font-size:12px;color:var(--muted)}
+.panes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+@media (max-width:780px){ .panes{grid-template-columns:minmax(0,1fr)} }
+.pane{background:var(--panel);border:1px solid var(--line);border-radius:9px;overflow:hidden;display:flex;flex-direction:column}
+.pane-h{display:flex;align-items:center;gap:7px;padding:8px 11px;border-bottom:1px solid var(--line);
+  font-size:11px;letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+.pane-h b{text-transform:none;letter-spacing:0;font-size:12px;color:var(--ink2)}
+.pane-h span{margin-left:auto;font-family:var(--f-mono);font-size:10px;text-transform:none;letter-spacing:0}
+textarea{flex:1;min-height:250px;width:100%;border:0;background:transparent;color:var(--ink);
+  font-family:var(--f-mono);font-size:12.5px;line-height:1.75;padding:11px 12px;resize:vertical}
+textarea:focus{outline:0}
+.out{flex:1;min-height:250px;padding:11px 12px;font-family:var(--f-mono);font-size:12.5px;line-height:1.75;
+  white-space:pre-wrap;word-break:break-word;overflow:auto;background:var(--panel2)}
+.out.empty{color:var(--muted)}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chk{display:flex;align-items:center;gap:6px;padding:7px 10px;border:1px solid var(--line2);border-radius:7px;
+  background:var(--panel);font-size:11.5px;color:var(--ink2);cursor:pointer;user-select:none}
+.chk input{width:14px;height:14px;accent-color:var(--acc);margin:0}
+.chk.on{border-color:var(--acc);color:var(--ink)}
+.bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+.bar .stat{font-family:var(--f-mono);font-size:11px;color:var(--muted)}
+.bar .stat b{color:var(--ink2);font-weight:600}
+.btns{margin-left:auto;display:flex;gap:6px}
+button{font-family:inherit;font-size:12px;padding:8px 11px;border-radius:7px;cursor:pointer;
+  border:1px solid var(--line2);background:var(--panel2);color:var(--ink)}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+button:active{transform:translateY(1px)}
+footer{margin:16px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:10.5px;color:var(--muted);line-height:1.6}
+footer b{color:var(--ink2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="ic">⌫</div>
+  <div>
+    <h1>원고 텍스트 정리기</h1>
+    <p class="sub">카톡·메모·PDF에서 긁어온 글의 중복 줄, 이상한 공백, 곧은따옴표를 한 번에 정리합니다. 블로그·상세페이지 붙여넣기 전에 씁니다.</p>
+  </div>
+</header>
+
+<div class="panes">
+  <section class="pane">
+    <div class="pane-h"><b>원본</b><span id="inTag">0자 · 0줄</span></div>
+    <textarea id="in" spellcheck="false">■ 3.3%는 두 개로 나뉩니다
+
+소득세 3% + 지방소득세 0.3%
+
+
+  즉 100만 원이면 3만 3천 원이 빠집니다   
+100만 원이면 3만 3천 원이 빠집니다
+“실수령”과 ‘세전’을 구분해서 씁시다…
+문의 :   help@example.com</textarea>
+  </section>
+
+  <section class="pane">
+    <div class="pane-h"><b>정리 결과</b><span id="outTag">0자</span></div>
+    <div class="out empty" id="out">왼쪽에 글을 붙여 넣으면 여기에 정리된 결과가 나옵니다.</div>
+  </section>
+</div>
+
+<div class="opts" id="opts">
+  <label class="chk on"><input type="checkbox" data-o="dup" checked>중복 줄 제거</label>
+  <label class="chk on"><input type="checkbox" data-o="space" checked>앞뒤·연속 공백 정리</label>
+  <label class="chk on"><input type="checkbox" data-o="blank" checked>빈 줄 1개로</label>
+  <label class="chk on"><input type="checkbox" data-o="quote" checked>따옴표·말줄임표 정리</label>
+  <label class="chk"><input type="checkbox" data-o="bullet">• → ■ 로 통일</label>
+  <label class="chk"><input type="checkbox" data-o="nospace">한글-영문 사이 공백 제거</label>
+</div>
+
+<div class="bar">
+  <span class="stat" id="diffTag">바뀐 것 없음</span>
+  <div class="btns">
+    <button class="pri" type="button" id="btnCopy">결과 복사</button>
+    <button type="button" id="btnSwap">결과를 원본으로</button>
+    <button type="button" id="btnClear">비우기</button>
+  </div>
+</div>
+
+<footer>
+  <b>원고 텍스트 정리기</b> — 입력한 글은 이 브라우저 안에서만 처리되고 저장되지 않습니다. 서식(굵게·색)은 복사되지 않으니, 서식은 블로그 편집기에서 다시 입히세요.
+</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ===== CALC:START ===== */
+  var CALC = (function(){
+    function clean(text, o){
+      o = o || {};
+      var raw = String(text || "");
+      if (!raw.trim()) return { out: "", removedDup: 0, removedBlank: 0, chars: 0 };
+      var lines = raw.replace(/\r\n?/g, "\n").split("\n");
+      var seen = {}, out = [], removedDup = 0;
+
+      for (var i = 0; i < lines.length; i++){
+        var s = lines[i];
+        if (o.space){
+          s = s.replace(/\u00a0|\u200b/g, " ");
+          s = s.replace(/[ \t]+/g, " ").replace(/^ +| +$/g, "");
+        }
+        if (o.quote){
+          s = s.replace(/[\u201c\u201d]/g, '"').replace(/[\u2018\u2019]/g, "'");
+          s = s.replace(/\.{3,}|…/g, "…");
+          s = s.replace(/\u2013|\u2014/g, "-");
+        }
+        if (o.bullet) s = s.replace(/^[•·∙]\s*/, "■ ");
+        if (o.nospace){
+          s = s.replace(/([가-힣])([A-Za-z0-9])/g, "$1 $2").replace(/([A-Za-z0-9])([가-힣])/g, "$1 $2");
+        }
+        if (o.dup && s.trim().length > 3){
+          var key = s.trim();
+          if (seen[key]){ removedDup++; continue; }
+          seen[key] = 1;
+        }
+        out.push(s);
+      }
+      var removedBlank = 0;
+      if (o.blank){
+        var packed = [], prevBlank = false;
+        for (var j = 0; j < out.length; j++){
+          var blank = out[j].trim() === "";
+          if (blank && prevBlank){ removedBlank++; continue; }
+          packed.push(blank ? "" : out[j]);
+          prevBlank = blank;
+        }
+        while (packed.length && packed[0].trim() === "") packed.shift();
+        while (packed.length && packed[packed.length - 1].trim() === "") packed.pop();
+        out = packed;
+      }
+      var res = out.join("\n");
+      return { out: res, removedDup: removedDup, removedBlank: removedBlank, chars: res.length };
+    }
+    function stats(t){
+      t = String(t || "");
+      var lines = t ? t.split("\n").length : 0;
+      return { chars: t.length, lines: lines, noSpace: t.replace(/\s/g, "").length };
+    }
+    return { clean: clean, stats: stats };
+  })();
+  /* ===== CALC:END ===== */
+
+  var $ = function(id){ return document.getElementById(id); };
+  var lastOut = "";
+
+  function options(){
+    var boxes = $("opts").getElementsByTagName("input"), o = {};
+    for (var i = 0; i < boxes.length; i++) o[boxes[i].getAttribute("data-o")] = boxes[i].checked;
+    return o;
+  }
+
+  function render(){
+    var src = $("in").value;
+    var st = CALC.stats(src);
+    $("inTag").textContent = st.chars + "자 · " + st.lines + "줄";
+    var r = CALC.clean(src, options());
+    lastOut = r.out;
+    $("out").textContent = r.out || "왼쪽에 글을 붙여 넣으면 여기에 정리된 결과가 나옵니다.";
+    $("out").className = "out" + (r.out ? "" : " empty");
+    $("outTag").textContent = r.chars + "자";
+    var msgs = [];
+    if (r.removedDup) msgs.push("중복 " + r.removedDup + "줄");
+    if (r.removedBlank) msgs.push("빈 줄 " + r.removedBlank + "개");
+    $("diffTag").textContent = msgs.length
+      ? msgs.join(" · ") + " 정리함 ( " + (st.chars - r.chars) + "자 감소 )"
+      : "바뀐 것 없음";
+  }
+
+  $("in").addEventListener("input", render);
+  $("opts").addEventListener("change", function(e){
+    var t = e.target;
+    if (t && t.type === "checkbox"){
+      var lab = t.parentNode;
+      if (t.checked) lab.classList.add("on"); else lab.classList.remove("on");
+    }
+    render();
+  });
+
+  function copy(txt){
+    var b = $("btnCopy"), was = b.textContent;
+    var done = function(){ b.textContent = "복사됨"; setTimeout(function(){ b.textContent = was; }, 1600); };
+    if (navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done, done); }
+    else {
+      var ta = document.createElement("textarea");
+      ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); } catch(e){ b.textContent = "복사 막힘"; }
+      document.body.removeChild(ta);
+    }
+  }
+
+  $("btnCopy").addEventListener("click", function(){ render(); copy(lastOut); });
+  $("btnSwap").addEventListener("click", function(){ if (!lastOut) return; $("in").value = lastOut; render(); });
+  $("btnClear").addEventListener("click", function(){ $("in").value = ""; render(); $("in").focus(); });
+
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>영수증 정리함 – 영수증 사진 여러 장을 A4 한 장으로 자동 배치·합계 계산</title>
+<meta name="description" content="영수증·증빙 사진을 여러 장 올리면 A4 2×2 또는 2×3 격자로 자동 배치하고 금액 합계를 계산해 인쇄·PDF·이미지로 저장합니다. 회원가입 없이, 사진은 서버로 전송되지 않고 내 브라우저에서만 처리됩니다.">
+<meta name="theme-color" content="#f5f5f2">
+<meta property="og:title" content="영수증 정리함 – A4 자동 배치·합계 계산">
+<meta property="og:description" content="영수증 사진 여러 장 → A4 한 장. 자동 배치, 합계 계산, 인쇄/PDF/이미지 저장까지 무료.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230f766e'/%3E%3Cpath d='M18 16h28v32l-7-4-7 4-7-4-7 4z' fill='%23fff'/%3E%3Cpath d='M24 26h16M24 33h16M24 40h9' stroke='%230f766e' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+/* ---------------------------------------------------------------
+   영수증 정리함 — 단일 파일 웹앱 (외부 CDN·폰트·스크립트 0건)
+   --------------------------------------------------------------- */
+:root{
+  --bg:#f5f5f2;
+  --surface:#ffffff;
+  --ink:#16202c;
+  --ink-soft:#33404f;
+  --muted:#6b7a8d;
+  --line:#e2e6ea;
+  --line-strong:#cfd6de;
+  --accent:#0f766e;
+  --accent-ink:#0b5a54;
+  --accent-soft:#e7f3f1;
+  --danger:#b42318;
+  --radius:12px;
+  --shadow:0 1px 2px rgba(16,32,44,.05), 0 8px 24px rgba(16,32,44,.05);
+  --font:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);
+  font-size:15px;line-height:1.62;letter-spacing:-.01em;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%}
+button{font-family:inherit}
+a{color:var(--accent-ink)}
+.wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 20px}
+
+/* 헤더 */
+.top{border-bottom:1px solid var(--line);background:rgba(255,255,255,.86);backdrop-filter:saturate(1.2) blur(6px);position:sticky;top:0;z-index:30}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;letter-spacing:-.02em;text-decoration:none;color:var(--ink)}
+.brand .mark{width:28px;height:28px;border-radius:7px;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:14px}
+.brand small{font-weight:600;font-size:11px;color:var(--accent-ink);background:var(--accent-soft);border:1px solid #cfe6e2;padding:2px 7px;border-radius:999px;letter-spacing:0}
+.top nav{display:flex;gap:18px;font-size:13.5px}
+.top nav a{color:var(--muted);text-decoration:none}
+.top nav a:hover{color:var(--ink)}
+@media(max-width:560px){.top nav{display:none}}
+
+/* 히어로 */
+.hero{padding:34px 0 22px}
+.hero h1{font-size:29px;line-height:1.3;margin:0 0 10px;letter-spacing:-.035em;font-weight:800}
+.hero p{margin:0;color:var(--ink-soft);font-size:15px;max-width:660px}
+.hero .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.badge{font-size:12px;color:var(--ink-soft);background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 10px;display:inline-flex;align-items:center;gap:6px}
+.badge b{color:var(--accent-ink);font-weight:700}
+@media(max-width:560px){.hero h1{font-size:23px}.hero{padding:24px 0 16px}}
+
+/* 광고 슬롯: 코드를 넣기 전에는 화면에 아무것도 차지하지 않습니다 */
+.ad-slot:empty{display:none}
+.ad-slot{margin:18px auto;max-width:1180px;min-height:90px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+
+/* 레이아웃 */
+.layout{
+  display:grid;gap:18px;
+  grid-template-columns:396px minmax(0,1fr);
+  grid-template-areas:"a p" "b p" "c p" "d p";
+  align-items:start;padding-bottom:40px;
+}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.card-head{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.card-head h2{margin:0;font-size:14.5px;font-weight:700;letter-spacing:-.02em}
+.step{width:21px;height:21px;border-radius:6px;background:var(--accent-soft);color:var(--accent-ink);font-size:12px;font-weight:700;display:grid;place-items:center;flex:none}
+.card-body{padding:16px}
+#cardUpload{grid-area:a}
+#cardSetting{grid-area:b}
+#cardList{grid-area:c}
+#cardExport{grid-area:d}
+.preview{grid-area:p;position:sticky;top:76px}
+@media(max-width:980px){
+  .layout{grid-template-columns:minmax(0,1fr);grid-template-areas:"a" "b" "p" "c" "d"}
+  .preview{position:static}
+}
+
+/* 업로드 */
+.drop{
+  border:1.5px dashed var(--line-strong);border-radius:10px;background:#fbfbfa;
+  padding:26px 16px;text-align:center;cursor:pointer;transition:.15s ease;
+}
+.drop:hover,.drop.hot{border-color:var(--accent);background:var(--accent-soft)}
+.drop .ico{font-size:24px;line-height:1;display:block;margin-bottom:8px;color:var(--accent)}
+.drop strong{display:block;font-size:14px;font-weight:700;margin-bottom:2px}
+.drop span{font-size:12.5px;color:var(--muted)}
+.drop-actions{display:flex;gap:8px;margin-top:12px}
+.drop-actions .btn{flex:1}
+.file-hint{font-size:12px;color:var(--muted);margin:10px 0 0;line-height:1.5}
+
+/* 버튼 */
+.btn{
+  appearance:none;border:1px solid var(--line-strong);background:#fff;color:var(--ink);
+  border-radius:9px;padding:10px 14px;font-size:13.5px;font-weight:600;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  transition:.15s ease;text-decoration:none;
+}
+.btn:hover{border-color:#b9c2cc;background:#fcfcfb}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-ink);border-color:var(--accent-ink)}
+.btn-ghost{border-color:transparent;background:transparent;color:var(--muted);padding:8px 10px;font-weight:500}
+.btn-ghost:hover{background:#f2f2ef;color:var(--ink)}
+.btn-sm{padding:7px 10px;font-size:12.5px;border-radius:8px}
+.btn-block{width:100%}
+
+/* 설정 */
+.field{margin-bottom:14px}
+.field:last-child{margin-bottom:0}
+.field label{display:block;font-size:12.5px;font-weight:600;color:var(--ink-soft);margin-bottom:6px}
+.input,select.input,textarea.input{
+  width:100%;border:1px solid var(--line-strong);border-radius:9px;background:#fff;
+  padding:9px 11px;font-size:14px;color:var(--ink);font-family:inherit;line-height:1.4;
+}
+.input:focus,select.input:focus,textarea.input:focus{outline:2px solid #b7e0da;outline-offset:1px;border-color:var(--accent)}
+.seg{display:flex;gap:6px;background:#f3f4f2;border:1px solid var(--line);padding:4px;border-radius:10px}
+.seg label{flex:1;margin:0;position:relative}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg span{display:block;text-align:center;font-size:12.5px;font-weight:600;color:var(--muted);padding:7px 4px;border-radius:7px;cursor:pointer;white-space:nowrap}
+.seg input:checked+span{background:#fff;color:var(--accent-ink);box-shadow:0 1px 2px rgba(16,32,44,.08)}
+.seg input:focus-visible+span{outline:2px solid #b7e0da}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+/* 영수증 목록 */
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;max-height:460px;overflow:auto}
+.item{display:grid;grid-template-columns:56px minmax(0,1fr) 62px;gap:10px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:10px;background:#fdfdfc}
+.item .thumb{width:56px;height:56px;border-radius:7px;background:#eef0f2;overflow:hidden;display:grid;place-items:center;border:1px solid var(--line)}
+.item .thumb img{width:100%;height:100%;object-fit:contain;background:#fff}
+.item .meta{min-width:0}
+.item .memo{width:100%;border:0;border-bottom:1px solid transparent;background:transparent;padding:2px 0;font-size:12.5px;color:var(--ink-soft);font-family:inherit}
+.item .memo:focus{outline:none;border-bottom-color:var(--accent)}
+.item .memo::placeholder{color:#9aa6b4}
+.item .money{display:flex;align-items:baseline;gap:3px;margin-top:4px}
+.item .money input{width:100%;min-width:0;border:0;background:transparent;padding:2px 0;font-size:16px;font-weight:700;color:var(--ink);font-family:inherit;font-variant-numeric:tabular-nums;text-align:right}
+.item .money input:focus{outline:none;border-bottom:1px solid var(--accent)}
+.item .money input::placeholder{color:#c2cbd5;font-weight:600}
+.item .money span{font-size:11.5px;color:var(--muted);flex:none}
+.item .acts{display:flex;flex-direction:column;gap:4px;align-items:stretch}
+.icon-btn{border:1px solid var(--line);background:#fff;border-radius:7px;height:23px;font-size:11px;color:var(--muted);cursor:pointer;display:grid;place-items:center;padding:0}
+.icon-btn:hover{color:var(--ink);border-color:var(--line-strong)}
+.icon-btn.del:hover{color:var(--danger);border-color:#f0c7c2;background:#fef5f4}
+.empty{padding:22px 8px;text-align:center;color:var(--muted);font-size:13px}
+.empty b{display:block;color:var(--ink-soft);font-size:13.5px;margin-bottom:4px}
+
+/* 합계 */
+.sum{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:14px 16px;border-top:1px solid var(--line);background:#fbfbfa;border-radius:0 0 var(--radius) var(--radius)}
+.sum .k{font-size:12px;color:var(--muted);display:block;line-height:1.4}
+.sum .v{font-size:23px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.25}
+.sum .v small{font-size:14px;font-weight:700;margin-left:2px}
+.sum .pages{font-size:11.5px;color:var(--muted);text-align:right;line-height:1.5}
+#cardExport .card-body{padding:0}
+.export-in{padding:16px}
+.export-in .btn+.btn{margin-top:8px}
+.tiny-note{font-size:11.5px;color:var(--muted);line-height:1.55;margin:10px 2px 0}
+
+/* 미리보기 */
+.preview .card-head{justify-content:space-between}
+.preview .card-head .hint{font-size:11.5px;color:var(--muted)}
+.pages{padding:16px;background:#eceee9;border-radius:0 0 var(--radius) var(--radius);display:flex;flex-direction:column;gap:14px;max-height:calc(100vh - 160px);overflow:auto}
+.page-shell{filter:drop-shadow(0 4px 10px rgba(16,32,44,.10))}
+.page-shell canvas{display:block;width:100%;height:auto;background:#fff;border-radius:2px}
+.page-shell figcaption{font-size:11px;color:var(--muted);margin-top:6px;text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:980px){.pages{max-height:none}}
+
+/* 사용법/본문 */
+.doc{padding:14px 0 8px;max-width:860px}
+.doc h2{font-size:19px;letter-spacing:-.03em;margin:34px 0 10px;font-weight:800}
+.doc h3{font-size:15px;margin:22px 0 6px;font-weight:700}
+.doc p{margin:0 0 10px;color:var(--ink-soft)}
+.doc ol,.doc ul{margin:0 0 12px;padding-left:20px;color:var(--ink-soft)}
+.doc li{margin:4px 0}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0 8px;list-style:none;padding:0}
+.steps li{background:#fff;border:1px solid var(--line);border-radius:11px;padding:14px}
+.steps b{display:block;font-size:13px;margin-bottom:4px}
+.steps span{font-size:12.5px;color:var(--muted);line-height:1.55}
+.steps i{font-style:normal;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:6px;background:var(--accent-soft);color:var(--accent-ink);font-size:11px;font-weight:700;margin-bottom:8px}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:8px}
+details summary{cursor:pointer;font-weight:600;font-size:13.5px;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"+";display:inline-block;width:16px;color:var(--accent);font-weight:700}
+details[open] summary::before{content:"–"}
+details p{margin:10px 0 0;font-size:13.5px;color:var(--ink-soft)}
+
+/* 푸터 */
+.site-foot{border-top:1px solid var(--line);background:#fff;padding:26px 0 34px;margin-top:30px}
+.site-foot .in{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:flex-start}
+.site-foot p{margin:0;font-size:12px;color:var(--muted);line-height:1.7;max-width:640px}
+.site-foot .brand{font-size:14px}
+.site-foot nav{display:flex;gap:14px;font-size:12px}
+.site-foot nav a{color:var(--muted);text-decoration:none}
+
+/* 토스트 */
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#1d2733;color:#fff;font-size:13px;padding:10px 16px;border-radius:10px;opacity:0;pointer-events:none;transition:.22s ease;z-index:80;max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* 인쇄 */
+#printArea{display:none}
+@media print{
+  @page{size:A4 portrait;margin:0}
+  html,body{background:#fff !important;margin:0 !important;padding:0 !important}
+  body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body > :not(#printArea){display:none !important}
+  #printArea{display:block !important}
+  #printArea canvas{width:210mm;height:auto;display:block;break-after:page;page-break-after:always}
+  #printArea canvas:last-child{break-after:auto;page-break-after:auto}
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     AD_SLOT — 상단 가로 배너
+     구글 애드센스 또는 카카오 애드핏 코드를 아래 div 안에 붙여넣으면
+     그 자리에서 바로 광고가 나옵니다. (지금은 비어 있어 화면에 표시되지 않음)
+     예) <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXX"
+              data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+         → 애드센스가 함께 주는 스크립트 한 줄도 그대로 옆에 붙여넣으세요.
+     ============================================================ -->
+<div class="ad-slot" id="ad-top" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="./">
+      <span class="mark" aria-hidden="true">▤</span>
+      영수증 정리함 <small>A4 자동 배치</small>
+    </a>
+    <nav>
+      <a href="#how">사용법</a>
+      <a href="#faq">자주 묻는 질문</a>
+      <a href="#privacy">개인정보</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="hero">
+    <h1>영수증 사진 여러 장, A4 한 장으로 끝.</h1>
+    <p>사진을 올리면 2×2 또는 2×3 격자로 자동 배치하고, 금액을 적으면 합계까지 계산합니다.
+       인쇄·PDF·이미지 저장 모두 무료이고, 사진은 서버로 전송되지 않습니다.</p>
+    <div class="badges">
+      <span class="badge"><b>무료</b> 회원가입 없음</span>
+      <span class="badge"><b>0KB</b> 서버 업로드 없음</span>
+      <span class="badge"><b>A4</b> 인쇄 · PDF 저장</span>
+      <span class="badge"><b>모바일</b> 카메라 촬영 지원</span>
+    </div>
+  </section>
+
+  <div class="layout">
+
+    <!-- 1. 업로드 -->
+    <section class="card" id="cardUpload">
+      <div class="card-head"><span class="step">1</span><h2>영수증 사진 올리기</h2></div>
+      <div class="card-body">
+        <div class="drop" id="drop" role="button" tabindex="0" aria-label="영수증 사진 선택 또는 끌어다 놓기">
+          <span class="ico" aria-hidden="true">＋</span>
+          <strong>사진을 끌어다 놓거나 눌러서 선택</strong>
+          <span>JPG · PNG · WEBP · 여러 장 동시 선택 가능</span>
+        </div>
+        <div class="drop-actions">
+          <button class="btn btn-primary" id="btnPick" type="button">사진 선택</button>
+          <button class="btn" id="btnCamera" type="button">카메라로 촬영</button>
+        </div>
+        <p class="file-hint">PC에서는 <b>Ctrl+V</b>로 붙여넣어도 됩니다. 아이폰 HEIC 사진은 JPG로 변환 후 올려주세요.</p>
+        <input type="file" id="fileInput" accept="image/*" multiple hidden>
+        <input type="file" id="cameraInput" accept="image/*" capture="environment" hidden>
+      </div>
+    </section>
+
+    <!-- 2. 설정 -->
+    <section class="card" id="cardSetting">
+      <div class="card-head"><span class="step">2</span><h2>배치 설정</h2></div>
+      <div class="card-body">
+        <div class="field">
+          <label>한 장에 몇 개씩</label>
+          <div class="seg" role="radiogroup" aria-label="배치 방식">
+            <label><input type="radio" name="grid" value="auto" checked><span>자동</span></label>
+            <label><input type="radio" name="grid" value="2x2"><span>2×2 · 4장</span></label>
+            <label><input type="radio" name="grid" value="2x3"><span>2×3 · 6장</span></label>
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="docTitle">문서 제목</label>
+            <input class="input" id="docTitle" type="text" placeholder="예: 12월 법인카드 영수증">
+          </div>
+          <div class="field">
+            <label for="docDate">작성일</label>
+            <input class="input" id="docDate" type="date">
+          </div>
+        </div>
+        <div class="field">
+          <label for="pagePad">용지 여백</label>
+          <select class="input" id="pagePad">
+            <option value="normal" selected>보통 (12mm)</option>
+            <option value="narrow">좁게 (6mm)</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- 미리보기 -->
+    <section class="card preview" id="cardPreview">
+      <div class="card-head">
+        <h2>A4 미리보기</h2>
+        <span class="hint" id="previewMeta">0장</span>
+      </div>
+      <div class="pages" id="pages"></div>
+    </section>
+
+    <!-- 3. 목록 -->
+    <section class="card" id="cardList">
+      <div class="card-head"><span class="step">3</span><h2>금액 입력</h2>
+        <button class="btn btn-ghost btn-sm" id="btnClear" type="button" style="margin-left:auto">전체 삭제</button>
+      </div>
+      <div class="card-body" style="padding:12px">
+        <div class="empty" id="emptyMsg">
+          <b>아직 올린 사진이 없습니다</b>
+          위에서 영수증 사진을 올리면 이곳에서 금액을 적을 수 있어요.
+        </div>
+        <ul class="list" id="list"></ul>
+      </div>
+    </section>
+
+    <!-- 4. 내보내기 -->
+    <section class="card" id="cardExport">
+      <div class="card-body" style="padding:0">
+        <div class="sum">
+          <div>
+            <span class="k">총 <b id="countNum">0</b>건 · 합계</span>
+            <span class="v" id="totalNum">0<small>원</small></span>
+          </div>
+          <span class="pages" id="pageNum">A4 1장</span>
+        </div>
+        <div class="export-in">
+          <button class="btn btn-primary btn-block" id="btnPrint" type="button" disabled>A4 인쇄 · PDF 저장</button>
+          <button class="btn btn-block" id="btnPng" type="button" disabled>이미지(PNG)로 다운로드</button>
+          <button class="btn btn-ghost btn-block btn-sm" id="btnCopy" type="button" disabled>합계 복사</button>
+          <p class="tiny-note">인쇄 창에서 프린터 대신 <b>‘PDF로 저장’</b>을 고르면 PDF 파일이 됩니다.
+            브라우저 인쇄 설정의 ‘머리글/바닥글’은 꺼 주세요.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 광고: 목록/미리보기 아래 -->
+  <!-- AD_SLOT — 본문 중간 (반응형 가로 배너) : 애드센스/애드핏 코드 삽입 위치 -->
+  <div class="ad-slot" id="ad-mid" aria-hidden="true"></div>
+
+  <!-- 설명 본문 -->
+  <article class="doc" id="how">
+    <h2>이렇게 씁니다 (3단계, 1분)</h2>
+    <ol class="steps">
+      <li><i>1</i><b>사진 올리기</b><span>영수증·카드전표·세금계산서 사진을 여러 장 선택하거나 끌어다 놓습니다.</span></li>
+      <li><i>2</i><b>금액 적기</b><span>각 영수증의 결제 금액을 적으면 오른쪽 A4 미리보기에 바로 반영됩니다.</span></li>
+      <li><i>3</i><b>인쇄·저장</b><span>A4 인쇄, PDF 저장, PNG 이미지 저장 중 편한 형태로 내보냅니다.</span></li>
+    </ol>
+
+    <h2>왜 만들었나</h2>
+    <p>경비 정산·세무자료 제출 때문에 영수증 사진을 한 장씩 붙여 넣는 일은 생각보다 오래 걸립니다.
+       이 도구는 사진의 비율을 유지한 채 격자에 자동으로 맞추고, 페이지가 넘치면 A4 여러 장으로 나눠 줍니다.
+       금액 합계는 문서 상단과 각 장에 표시되어, 제출할 때 총액을 다시 계산할 필요가 없습니다.</p>
+
+    <h3>자주 쓰는 상황</h3>
+    <ul>
+      <li>법인카드·개인카드 사용내역을 월별로 묶어 경비 처리할 때</li>
+      <li>프리랜서가 클라이언트에게 교통비·재료비 증빙을 제출할 때</li>
+      <li>소상공인이 부가세 신고용 매입 증빙을 모아 둘 때</li>
+      <li>동아리·행사 정산에서 영수증을 한 장으로 공유할 때</li>
+    </ul>
+
+    <h2 id="faq">자주 묻는 질문</h2>
+    <details open>
+      <summary>사진이 서버로 올라가나요?</summary>
+      <p>아니요. 모든 처리는 이 브라우저 안에서만 이뤄집니다. 사진은 기기 메모리에만 있고, 페이지를 닫으면 사라집니다.</p>
+    </details>
+    <details>
+      <summary>인쇄하면 여백이 생기거나 잘려요.</summary>
+      <p>인쇄 대화상자에서 용지 크기가 <b>A4</b>인지, 배율이 <b>100%</b>인지 확인해 주세요.
+         ‘머리글 및 바닥글’을 켜면 페이지 번호가 겹쳐 보일 수 있으니 꺼 주세요. 크롬 기준 기본 설정이면 그대로 출력됩니다.</p>
+    </details>
+    <details>
+      <summary>영수증이 6장보다 많으면요?</summary>
+      <p>4장(2×2)·6장(2×3) 단위로 A4가 자동으로 늘어납니다. 12장이면 2×3 기준 2페이지가 만들어지고, 인쇄·저장도 2장으로 나옵니다.</p>
+    </details>
+    <details>
+      <summary>금액에 콤마를 찍어도 되나요?</summary>
+      <p>숫자만 입력하면 자동으로 콤마가 붙습니다. ‘12,500원’처럼 원을 붙여 써도 숫자만 인식합니다.</p>
+    </details>
+    <details>
+      <summary>사진 방향이 누워 있어요.</summary>
+      <p>목록의 각 사진 오른쪽 <b>⟳</b> 버튼을 누르면 90°씩 회전합니다. 회전한 상태 그대로 인쇄됩니다.</p>
+    </details>
+    <details>
+      <summary>모바일에서도 되나요?</summary>
+      <p>됩니다. ‘카메라로 촬영’으로 바로 찍어 올릴 수 있고, 인쇄 대신 ‘이미지(PNG)로 다운로드’ 후 카카오톡·메일로 보내면 됩니다.</p>
+    </details>
+
+    <h2 id="privacy">개인정보 처리</h2>
+    <p>이 페이지는 회원가입도, 로그인도, 사진 업로드 서버도 없습니다. 올린 이미지는 브라우저 메모리에서만 사용되고
+       외부로 전송되지 않으며, 새로고침하거나 탭을 닫으면 즉시 사라집니다. 광고가 게재되는 경우 광고 사업자의 쿠키가
+       사용될 수 있으며, 이는 각 광고 사업자의 정책을 따릅니다.</p>
+  </article>
+</div>
+
+<footer class="site-foot">
+  <div class="wrap in">
+    <div>
+      <a class="brand" href="./" style="margin-bottom:8px"><span class="mark" aria-hidden="true">▤</span> 영수증 정리함</a>
+      <p>영수증·증빙 사진을 A4 한 장으로 정리하는 무료 도구. 결제·회원가입 없이 브라우저에서 바로 사용합니다.<br>
+         본 도구는 서류 작성을 돕는 보조 수단이며, 세무·회계 판단의 최종 책임은 사용자에게 있습니다.</p>
+    </div>
+    <nav>
+      <a href="#how">사용법</a>
+      <a href="#faq">FAQ</a>
+      <a href="#privacy">개인정보</a>
+    </nav>
+  </div>
+</footer>
+
+<!-- 광고: 페이지 최하단 -->
+<!-- AD_SLOT — 하단 (모바일에서 잘 보이는 위치) : 애드센스/애드핏 코드 삽입 위치 -->
+<div class="ad-slot" id="ad-bottom" aria-hidden="true"></div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="printArea" aria-hidden="true"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- 상수 ---------- */
+  var A4W = 794, A4H = 1123;              // A4 비율을 96dpi 기준 좌표로 사용
+  var FONT = '"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif';
+  var INK = '#16202c', MUTED = '#6b7a8d', LINE = '#dbe2ea', ACCENT = '#0f766e', SOFT = '#e7f3f1';
+
+  /* ---------- DOM ---------- */
+  function $(sel) { return document.querySelector(sel); }
+  var el = {
+    drop: $('#drop'),
+    fileInput: $('#fileInput'),
+    cameraInput: $('#cameraInput'),
+    btnPick: $('#btnPick'),
+    btnCamera: $('#btnCamera'),
+    btnClear: $('#btnClear'),
+    list: $('#list'),
+    emptyMsg: $('#emptyMsg'),
+    countNum: $('#countNum'),
+    totalNum: $('#totalNum'),
+    pageNum: $('#pageNum'),
+    previewMeta: $('#previewMeta'),
+    pages: $('#pages'),
+    printArea: $('#printArea'),
+    btnPrint: $('#btnPrint'),
+    btnPng: $('#btnPng'),
+    btnCopy: $('#btnCopy'),
+    docTitle: $('#docTitle'),
+    docDate: $('#docDate'),
+    pagePad: $('#pagePad'),
+    toast: $('#toast')
+  };
+
+  /* ---------- 상태 ---------- */
+  var items = [];       // {id, name, src, img, amount, memo, rot}
+  var nextId = 1;
+  var toastTimer = null;
+  var renderTimer = null;
+
+  /* ---------- 유틸 ---------- */
+  function won(n) {
+    return new Intl.NumberFormat('ko-KR').format(Math.round(n || 0));
+  }
+  function parseAmount(str) {
+    var digits = String(str == null ? '' : str).replace(/[^0-9]/g, '');
+    if (!digits) return null;
+    return parseInt(digits, 10);
+  }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function todayISO() {
+    var d = new Date();
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
+  function dotDate(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+    if (!m) return '';
+    return m[1] + '. ' + m[2] + '. ' + m[3] + '.';
+  }
+  function totalAmount() {
+    var sum = 0;
+    for (var i = 0; i < items.length; i++) {
+      if (typeof items[i].amount === 'number') sum += items[i].amount;
+    }
+    return sum;
+  }
+  function amountCount() {
+    var n = 0;
+    for (var i = 0; i < items.length; i++) if (typeof items[i].amount === 'number') n++;
+    return n;
+  }
+  function gridMode() {
+    var checked = document.querySelector('input[name="grid"]:checked');
+    return checked ? checked.value : 'auto';
+  }
+  function layoutFor(count) {
+    var mode = gridMode();
+    if (mode === 'auto') mode = count <= 4 ? '2x2' : '2x3';
+    var cols = 2;
+    var rows = (mode === '2x3') ? 3 : 2;
+    return { cols: cols, rows: rows, perPage: cols * rows, mode: mode };
+  }
+  function chunk(list, size) {
+    var out = [];
+    for (var i = 0; i < list.length; i += size) out.push(list.slice(i, i + size));
+    return out;
+  }
+  /* 빈 상태에서도 A4 1장을 보여 주기 위해 최소 1페이지 유지 */
+  function buildPages() {
+    var L = layoutFor(items.length);
+    if (!items.length) return [[]];
+    return chunk(items, L.perPage);
+  }
+
+  function showToast(msg) {
+    el.toast.textContent = msg;
+    el.toast.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.toast.classList.remove('show'); }, 2600);
+  }
+
+  /* ---------- 캔버스 그리기 ---------- */
+  function fitText(ctx, text, maxW) {
+    if (ctx.measureText(text).width <= maxW) return text;
+    var t = text;
+    while (t.length > 1 && ctx.measureText(t + '…').width > maxW) t = t.slice(0, -1);
+    return t + '…';
+  }
+
+  function roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+  }
+
+  function drawContained(ctx, img, x, y, w, h, rot) {
+    var r = ((rot % 360) + 360) % 360;
+    var iw = img.naturalWidth || img.width;
+    var ih = img.naturalHeight || img.height;
+    if (!iw || !ih) return;
+    var swap = (r === 90 || r === 270);
+    var ew = swap ? ih : iw;
+    var eh = swap ? iw : ih;
+    var k = Math.min(w / ew, h / eh);
+    var dw = iw * k, dh = ih * k;
+    ctx.save();
+    ctx.translate(x + w / 2, y + h / 2);
+    ctx.rotate(r * Math.PI / 180);
+    ctx.drawImage(img, -dw / 2, -dh / 2, dw, dh);
+    ctx.restore();
+  }
+
+  /**
+   * A4 한 장을 그린다.
+   * @param {HTMLCanvasElement} canvas 대상 캔버스
+   * @param {Array} pageItems 이 페이지에 들어갈 영수증
+   * @param {number} pageIndex 0부터
+   * @param {number} pageTotal 전체 페이지 수
+   * @param {number} k 확대 배율 (794 * k = 실제 픽셀 폭)
+   */
+  function drawPage(canvas, pageItems, pageIndex, pageTotal, k) {
+    var W = Math.round(A4W * k), H = Math.round(A4H * k);
+    canvas.width = W;
+    canvas.height = H;
+    var ctx = canvas.getContext('2d');
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, W, H);
+    ctx.scale(k, k);
+    ctx.textBaseline = 'alphabetic';
+
+    var m = (el.pagePad.value === 'narrow') ? 24 : 44;
+    var title = (el.docTitle.value || '').trim() ||
+      ((new Date()).getFullYear() + '년 ' + ((new Date()).getMonth() + 1) + '월 영수증 첨부');
+    var dateText = dotDate(el.docDate.value);
+    var grand = totalAmount();
+    var grandLabel = amountCount() ? '합계 ' + won(grand) + '원' : '금액 미입력';
+
+    /* 헤더 */
+    ctx.fillStyle = INK;
+    ctx.font = '700 20px ' + FONT;
+    ctx.textAlign = 'left';
+    ctx.fillText(fitText(ctx, title, A4W - 2 * m - 150), m, m + 26);
+
+    ctx.font = '12px ' + FONT;
+    ctx.fillStyle = MUTED;
+    ctx.textAlign = 'right';
+    ctx.fillText(dateText, A4W - m, m + 25);
+
+    ctx.textAlign = 'left';
+    ctx.font = '12.5px ' + FONT;
+    ctx.fillStyle = '#51606f';
+    ctx.fillText('총 ' + items.length + '건 · ' + grandLabel, m, m + 48);
+
+    ctx.strokeStyle = LINE;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(m, m + 62);
+    ctx.lineTo(A4W - m, m + 62);
+    ctx.stroke();
+
+    /* 본문 격자 */
+    var L = layoutFor(items.length);
+    var cols = L.cols, rows = L.rows;
+    var contentTop = m + 78;
+    var footerY = A4H - m - 24;
+    var contentBottom = footerY - 16;
+    var gap = 13;
+    var availW = A4W - 2 * m;
+    var availH = contentBottom - contentTop;
+    var cellW = (availW - gap * (cols - 1)) / cols;
+    var cellH = (availH - gap * (rows - 1)) / rows;
+    var capH = 34;
+    var pad = 8;
+
+    if (!pageItems.length) {
+      ctx.save();
+      ctx.setLineDash([6, 5]);
+      ctx.strokeStyle = '#cdd6df';
+      ctx.lineWidth = 1.2;
+      roundRect(ctx, m, contentTop, availW, availH - 6, 10);
+      ctx.stroke();
+      ctx.restore();
+      ctx.fillStyle = '#9aa6b4';
+      ctx.font = '14px ' + FONT;
+      ctx.textAlign = 'center';
+      ctx.fillText('영수증 사진을 올리면 이 자리에 A4 배치가 만들어집니다', A4W / 2, contentTop + availH / 2 - 6);
+      ctx.font = '12px ' + FONT;
+      ctx.fillStyle = '#b3bdc9';
+      ctx.fillText('2×2(4장) 또는 2×3(6장) 격자 · 사진 비율 유지', A4W / 2, contentTop + availH / 2 + 16);
+      ctx.textAlign = 'left';
+    }
+
+    for (var i = 0; i < rows * cols; i++) {
+      var item = pageItems[i];
+      if (!item) continue;
+      var r = Math.floor(i / cols), c = i % cols;
+      var x = m + c * (cellW + gap);
+      var y = contentTop + r * (cellH + gap);
+      var cellBottom = y + cellH;
+
+      ctx.fillStyle = '#ffffff';
+      roundRect(ctx, x, y, cellW, cellH, 6);
+      ctx.fill();
+
+      /* 사진 영역 */
+      var imgX = x + pad, imgY = y + pad;
+      var imgW = cellW - pad * 2, imgH = cellH - pad * 2 - capH;
+      ctx.fillStyle = '#fafbfa';
+      ctx.fillRect(imgX, imgY, imgW, imgH);
+      if (item.img) {
+        drawContained(ctx, item.img, imgX, imgY, imgW, imgH, item.rot);
+      } else {
+        ctx.fillStyle = '#f2f4f6';
+        ctx.fillRect(imgX, imgY, imgW, imgH);
+        ctx.fillStyle = '#9aa6b4';
+        ctx.font = '11px ' + FONT;
+        ctx.textAlign = 'center';
+        ctx.fillText('이미지 없음', imgX + imgW / 2, imgY + imgH / 2);
+        ctx.textAlign = 'left';
+      }
+
+      /* 캡션 구분선 */
+      var capTop = cellBottom - capH;
+      ctx.strokeStyle = '#eef1f4';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(x, capTop);
+      ctx.lineTo(x + cellW, capTop);
+      ctx.stroke();
+
+      /* 번호 + 메모 */
+      var seq = pageIndex * L.perPage + i + 1;
+      ctx.fillStyle = SOFT;
+      roundRect(ctx, x + pad, capTop + 8, 18, 18, 5);
+      ctx.fill();
+      ctx.fillStyle = ACCENT;
+      ctx.font = '700 10.5px ' + FONT;
+      ctx.textAlign = 'center';
+      ctx.fillText(String(seq), x + pad + 9, capTop + 21);
+      ctx.textAlign = 'left';
+
+      var memo = (item.memo || '').trim() || ('영수증 ' + seq);
+      ctx.fillStyle = '#3c4a59';
+      ctx.font = '11.5px ' + FONT;
+      ctx.fillText(fitText(ctx, memo, cellW - pad * 2 - 22 - 74), x + pad + 24, capTop + 21.5);
+
+      /* 금액 */
+      if (typeof item.amount === 'number') {
+        ctx.fillStyle = INK;
+        ctx.font = '700 12px ' + FONT;
+        ctx.textAlign = 'right';
+        ctx.fillText(won(item.amount) + '원', x + cellW - pad - 2, capTop + 22);
+        ctx.textAlign = 'left';
+      } else {
+        ctx.fillStyle = '#b3bdc9';
+        ctx.font = '11.5px ' + FONT;
+        ctx.textAlign = 'right';
+        ctx.fillText('금액 —', x + cellW - pad - 2, capTop + 22);
+        ctx.textAlign = 'left';
+      }
+
+      /* 테두리 */
+      ctx.strokeStyle = LINE;
+      ctx.lineWidth = 1;
+      roundRect(ctx, x + 0.5, y + 0.5, cellW - 1, cellH - 1, 6);
+      ctx.stroke();
+    }
+
+    /* 푸터 */
+    ctx.strokeStyle = LINE;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(m, footerY);
+    ctx.lineTo(A4W - m, footerY);
+    ctx.stroke();
+
+    ctx.fillStyle = '#9aa6b4';
+    ctx.font = '10px ' + FONT;
+    ctx.textAlign = 'left';
+    ctx.fillText('영수증 정리함 · receipt organizer', m, footerY + 17);
+
+    ctx.textAlign = 'right';
+    ctx.fillText((pageIndex + 1) + ' / ' + pageTotal, A4W - m, footerY + 17);
+    ctx.textAlign = 'left';
+  }
+
+  /* ---------- 미리보기 ---------- */
+  function renderPreview() {
+    var pages = buildPages();
+    var host = el.pages;
+    host.textContent = '';
+    if (!items.length) pages = [[]];
+
+    var availW = host.clientWidth - 32;
+    if (availW < 120) availW = 520;
+    var k = Math.min(availW / A4W, 1.35);
+    var dpr = window.devicePixelRatio || 1;
+
+    for (var p = 0; p < pages.length; p++) {
+      var shell = document.createElement('figure');
+      shell.className = 'page-shell';
+      shell.style.margin = '0';
+      var cv = document.createElement('canvas');
+      drawPage(cv, pages[p], p, pages.length, k * dpr);
+      shell.appendChild(cv);
+      var cap = document.createElement('figcaption');
+      cap.textContent = pages.length > 1 ? ((p + 1) + ' / ' + pages.length + ' 페이지') : 'A4 · 210 × 297mm';
+      shell.appendChild(cap);
+      host.appendChild(shell);
+    }
+    el.pageNum.textContent = 'A4 ' + pages.length + '장';
+    el.previewMeta.textContent = items.length + '장 · ' + pages.length + '페이지';
+  }
+
+  function schedulePreview() {
+    if (renderTimer) clearTimeout(renderTimer);
+    renderTimer = setTimeout(renderPreview, 70);
+  }
+
+  /* ---------- 목록 ---------- */
+  function refreshSummary() {
+    el.countNum.textContent = String(items.length);
+    el.totalNum.innerHTML = won(totalAmount()) + '<small>원</small>';
+    var has = items.length > 0;
+    el.btnPrint.disabled = !has;
+    el.btnPng.disabled = !has;
+    el.btnCopy.disabled = !has;
+    el.btnClear.disabled = !has;
+    el.emptyMsg.style.display = has ? 'none' : 'block';
+  }
+
+  function renderList() {
+    el.list.textContent = '';
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i];
+      var li = document.createElement('li');
+      li.className = 'item';
+      li.setAttribute('data-id', String(it.id));
+
+      var thumb = document.createElement('div');
+      thumb.className = 'thumb';
+      var img = document.createElement('img');
+      img.src = it.src;
+      img.alt = it.memo || ('영수증 ' + (i + 1));
+      img.style.transform = 'rotate(' + it.rot + 'deg)';
+      thumb.appendChild(img);
+
+      var meta = document.createElement('div');
+      meta.className = 'meta';
+      var memo = document.createElement('input');
+      memo.className = 'memo';
+      memo.type = 'text';
+      memo.value = it.memo;
+      memo.placeholder = '사용처 메모 (예: 택시비)';
+      memo.setAttribute('aria-label', (i + 1) + '번 영수증 메모');
+      var money = document.createElement('div');
+      money.className = 'money';
+      var amt = document.createElement('input');
+      amt.className = 'amount';
+      amt.type = 'text';
+      amt.inputMode = 'numeric';
+      amt.autocomplete = 'off';
+      amt.value = (typeof it.amount === 'number') ? won(it.amount) : '';
+      amt.placeholder = '0';
+      amt.setAttribute('aria-label', (i + 1) + '번 영수증 금액');
+      var wonSpan = document.createElement('span');
+      wonSpan.textContent = '원';
+      money.appendChild(amt);
+      money.appendChild(wonSpan);
+      meta.appendChild(memo);
+      meta.appendChild(money);
+
+      var acts = document.createElement('div');
+      acts.className = 'acts';
+      var rotBtn = document.createElement('button');
+      rotBtn.type = 'button';
+      rotBtn.className = 'icon-btn';
+      rotBtn.setAttribute('data-act', 'rot');
+      rotBtn.title = '90° 회전';
+      rotBtn.textContent = '⟳';
+      var delBtn = document.createElement('button');
+      delBtn.type = 'button';
+      delBtn.className = 'icon-btn del';
+      delBtn.setAttribute('data-act', 'del');
+      delBtn.title = '삭제';
+      delBtn.textContent = '✕';
+      acts.appendChild(rotBtn);
+      acts.appendChild(delBtn);
+
+      li.appendChild(thumb);
+      li.appendChild(meta);
+      li.appendChild(acts);
+      el.list.appendChild(li);
+    }
+    refreshSummary();
+  }
+
+  /* ---------- 파일 추가 ---------- */
+  var HEIC_RE = /\.(heic|heif)$/i;
+  function addFiles(fileList) {
+    var all = Array.prototype.slice.call(fileList || []);
+    var files = [];
+    var heic = 0;
+    all.forEach(function (file) {
+      var isHeic = HEIC_RE.test(file.name || '') || /heic|heif/i.test(file.type || '');
+      if (isHeic) { heic++; return; }
+      if (/^image\//.test(file.type || '')) files.push(file);
+    });
+    if (heic) showToast('HEIC 사진은 브라우저에서 열 수 없습니다. JPG로 변환해 주세요.');
+    if (!files.length) {
+      if (!heic && all.length) showToast('이미지 파일만 올릴 수 있습니다.');
+      return;
+    }
+
+    var loaded = new Array(files.length);
+    var settled = 0;
+    function done() {
+      settled++;
+      if (settled < files.length) return;
+      var good = [];
+      for (var i = 0; i < loaded.length; i++) if (loaded[i]) good.push(loaded[i]);
+      if (!good.length) { showToast('이미지를 읽지 못했습니다.'); return; }
+      items = items.concat(good);   // 선택한 순서 그대로 유지
+      renderList();
+      renderPreview();
+      showToast(good.length + '장을 추가했습니다.');
+    }
+
+    files.forEach(function (file, idx) {
+      var reader = new FileReader();
+      reader.onload = function () {
+        var src = String(reader.result);
+        var img = new Image();
+        img.onload = function () {
+          loaded[idx] = {
+            id: nextId++,
+            name: file.name || 'receipt',
+            src: src,
+            img: img,
+            amount: null,
+            memo: '',
+            rot: 0
+          };
+          done();
+        };
+        img.onerror = function () {
+          showToast('이미지를 읽지 못했습니다: ' + (file.name || ''));
+          done();
+        };
+        img.src = src;
+      };
+      reader.onerror = function () { done(); };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  /* ---------- 이벤트 ---------- */
+  el.btnPick.addEventListener('click', function () { el.fileInput.click(); });
+  el.btnCamera.addEventListener('click', function () { el.cameraInput.click(); });
+  el.drop.addEventListener('click', function () { el.fileInput.click(); });
+  el.drop.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.fileInput.click(); }
+  });
+  el.fileInput.addEventListener('change', function (e) { addFiles(e.target.files); e.target.value = ''; });
+  el.cameraInput.addEventListener('change', function (e) { addFiles(e.target.files); e.target.value = ''; });
+
+  ['dragenter', 'dragover'].forEach(function (ev) {
+    el.drop.addEventListener(ev, function (e) { e.preventDefault(); el.drop.classList.add('hot'); });
+  });
+  ['dragleave', 'drop'].forEach(function (ev) {
+    el.drop.addEventListener(ev, function (e) { e.preventDefault(); el.drop.classList.remove('hot'); });
+  });
+  el.drop.addEventListener('drop', function (e) {
+    if (e.dataTransfer && e.dataTransfer.files) addFiles(e.dataTransfer.files);
+  });
+  document.addEventListener('paste', function (e) {
+    if (!e.clipboardData) return;
+    var files = e.clipboardData.files;
+    if (files && files.length) addFiles(files);
+  });
+
+  /* 목록 입력/조작 (이벤트 위임) */
+  el.list.addEventListener('input', function (e) {
+    var li = e.target.closest('.item');
+    if (!li) return;
+    var id = Number(li.getAttribute('data-id'));
+    var it = null;
+    for (var i = 0; i < items.length; i++) if (items[i].id === id) it = items[i];
+    if (!it) return;
+
+    if (e.target.classList.contains('amount')) {
+      var val = parseAmount(e.target.value);
+      it.amount = val;
+      e.target.value = (val === null) ? '' : won(val);
+      refreshSummary();
+      schedulePreview();
+    } else if (e.target.classList.contains('memo')) {
+      it.memo = e.target.value;
+      schedulePreview();
+    }
+  });
+
+  el.list.addEventListener('click', function (e) {
+    var btn = e.target.closest('button[data-act]');
+    if (!btn) return;
+    var li = btn.closest('.item');
+    var id = Number(li.getAttribute('data-id'));
+    var act = btn.getAttribute('data-act');
+    var idx = -1;
+    for (var i = 0; i < items.length; i++) if (items[i].id === id) idx = i;
+    if (idx < 0) return;
+    if (act === 'rot') {
+      items[idx].rot = (items[idx].rot + 90) % 360;
+      var img = li.querySelector('.thumb img');
+      if (img) img.style.transform = 'rotate(' + items[idx].rot + 'deg)';
+      renderPreview();
+    } else if (act === 'del') {
+      items.splice(idx, 1);
+      renderList();
+      renderPreview();
+    }
+  });
+
+  el.btnClear.addEventListener('click', function () {
+    if (!items.length) return;
+    if (!window.confirm('올린 사진 ' + items.length + '장과 입력한 금액을 모두 지울까요?')) return;
+    items = [];
+    renderList();
+    renderPreview();
+    showToast('모두 지웠습니다.');
+  });
+
+  /* 설정 변경 */
+  Array.prototype.forEach.call(document.querySelectorAll('input[name="grid"]'), function (r) {
+    r.addEventListener('change', function () { renderPreview(); });
+  });
+  el.docTitle.addEventListener('input', schedulePreview);
+  el.docDate.addEventListener('change', schedulePreview);
+  el.pagePad.addEventListener('change', renderPreview);
+
+  /* ---------- 내보내기 ---------- */
+  var PRINT_K = 1654 / A4W;   // 약 200dpi
+
+  function buildHighResPages() {
+    var pages = buildPages();
+    var out = [];
+    for (var i = 0; i < pages.length; i++) {
+      var cv = document.createElement('canvas');
+      drawPage(cv, pages[i], i, pages.length, PRINT_K);
+      out.push(cv);
+    }
+    return out;
+  }
+
+  function fileStamp() {
+    var d = new Date();
+    return d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate());
+  }
+
+  el.btnPrint.addEventListener('click', function () {
+    if (!items.length) return;
+    var canvases = buildHighResPages();
+    el.printArea.textContent = '';
+    for (var i = 0; i < canvases.length; i++) el.printArea.appendChild(canvases[i]);
+    setTimeout(function () { window.print(); }, 90);
+  });
+
+  el.btnPng.addEventListener('click', function () {
+    if (!items.length) return;
+    var canvases = buildHighResPages();
+    var idx = 0;
+    var stem = '영수증정리_' + fileStamp();
+    function next() {
+      if (idx >= canvases.length) {
+        showToast(canvases.length > 1 ? canvases.length + '장을 저장했습니다. (브라우저가 여러 파일을 막으면 한 장씩 허용해 주세요)' : '이미지를 저장했습니다.');
+        return;
+      }
+      var i = idx++;
+      canvases[i].toBlob(function (blob) {
+        if (!blob) { next(); return; }
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = stem + (canvases.length > 1 ? ('_' + (i + 1)) : '') + '.png';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); next(); }, 420);
+      }, 'image/png');
+    }
+    next();
+  });
+
+  el.btnCopy.addEventListener('click', function () {
+    var text = '총 ' + items.length + '건 · 합계 ' + won(totalAmount()) + '원';
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast('합계를 복사했습니다: ' + text); }
+      catch (err) { showToast('복사하지 못했습니다.'); }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        showToast('합계를 복사했습니다: ' + text);
+      }).catch(fallback);
+    } else {
+      fallback();
+    }
+  });
+
+  /* ---------- 초기화 ---------- */
+  el.docDate.value = todayISO();
+  var now = new Date();
+  el.docTitle.value = now.getFullYear() + '년 ' + (now.getMonth() + 1) + '월 영수증 첨부';
+  renderList();
+  renderPreview();
+
+  var resizeTimer = null;
+  window.addEventListener('resize', function () {
+    if (resizeTimer) clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(renderPreview, 160);
+  });
+})();
+</script>
+</body>
+</html>

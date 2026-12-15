@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>알바 급여·주휴수당 계산기</title>
+<style>
+:root{
+  --bg:#e9edf1; --paper:#ffffff; --paper2:#f4f7fa; --ink:#16202a; --ink2:#3b4a56; --muted:#7b8a96;
+  --line:#d3dbe2; --line2:#bcc7d1; --acc:#1c5f9e; --acc2:#5e9ed3; --ok:#1d7a4d; --warm:#b0711c;
+  --f-body:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --f-h:"Black Han Sans","Do Hyeon",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0e1418; --paper:#171f25; --paper2:#1e272e; --ink:#eef4f8; --ink2:#c4d0d9; --muted:#8798a4;
+    --line:#2a353d; --line2:#3b4952; --acc:#6fb0e8; --acc2:#3d7ba9; --ok:#5fcb93; --warm:#dda85c; }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5;
+  padding:0 0 calc(30px + env(safe-area-inset-bottom))}
+.wrap{max-width:760px;margin:0 auto;padding:0 12px}
+header{padding:20px 0 12px}
+.k{font-family:var(--f-mono);font-size:10px;letter-spacing:.2em;color:var(--muted);text-transform:uppercase}
+h1{margin:5px 0 2px;font-size:23px;letter-spacing:-.01em}
+.sub{margin:0;font-size:12px;color:var(--muted)}
+.slip{background:var(--paper);border:1px solid var(--line2);margin-top:13px;box-shadow:0 12px 28px -26px #000}
+.slip-h{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;
+  background:var(--paper2);border-bottom:1px solid var(--line)}
+.slip-h b{font-size:13px;letter-spacing:.02em}
+.slip-h span{font-family:var(--f-mono);font-size:10.5px;color:var(--muted)}
+.slip-b{padding:4px 14px 10px}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th,.tbl td{padding:7px 2px;font-size:12.5px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl th{text-align:left;font-weight:500;color:var(--ink2);width:52%}
+.tbl th small{display:block;font-size:9.5px;color:var(--muted);line-height:1.4;margin-top:1px}
+.tbl td{text-align:right;font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl tr.minus td{color:var(--muted)}
+.tbl tr.total td,.tbl tr.total th{font-size:14px;font-weight:700;border-bottom:0;padding-top:10px}
+.tbl tr.total td{color:var(--acc);font-size:17px}
+.tbl tr.gross td{color:var(--ink);font-weight:600}
+.stamp{display:inline-block;margin-left:6px;font-family:var(--f-mono);font-size:9px;letter-spacing:.05em;
+  color:var(--warm);border:1px solid currentColor;border-radius:2px;padding:0 3px;vertical-align:1px}
+.form{background:var(--paper);border:1px solid var(--line);margin-top:12px;padding:12px 14px}
+.form h2{margin:0 0 9px;font-size:12px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;font-family:var(--f-mono)}
+.f{display:grid;grid-template-columns:104px minmax(0,1fr) 40px;gap:8px;align-items:center;margin-bottom:7px}
+.f label{font-size:11.5px;color:var(--ink2)}
+.f input[type=number]{width:100%;padding:7px 8px;border:1px solid var(--line2);border-radius:3px;
+  background:var(--paper2);color:var(--ink);font-family:var(--f-mono);font-size:14px;text-align:right;font-variant-numeric:tabular-nums}
+.f .u{font-size:10.5px;color:var(--muted);font-family:var(--f-mono)}
+.seg{display:flex;border:1px solid var(--line2);border-radius:3px;overflow:hidden;margin:10px 0 4px}
+.seg button{flex:1;padding:8px 6px;border:0;background:var(--paper2);color:var(--muted);
+  font-family:inherit;font-size:12px;cursor:pointer}
+.seg button.on{background:var(--acc);color:#fff;font-weight:600}
+.hint{font-size:10.5px;color:var(--muted);line-height:1.55;margin:7px 0 0}
+.btns{display:flex;gap:7px;margin-top:11px;flex-wrap:wrap}
+button.act{padding:8px 12px;border-radius:3px;border:1px solid var(--line2);background:var(--paper2);
+  color:var(--ink);font-family:inherit;font-size:12.5px;cursor:pointer}
+button.act.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+button:active{transform:translateY(1px)}
+footer{margin:16px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:10.5px;color:var(--muted);line-height:1.6}
+footer b{color:var(--ink2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="k">PAYSLIP · 2026</div>
+  <h1>알바 급여·주휴수당 계산기</h1>
+  <p class="sub">시급과 주 근무시간만 넣으면 주휴수당, 월 예상 급여, 3.3%·4대보험 공제 후 실수령까지 나옵니다.</p>
+</header>
+
+<section class="slip">
+  <div class="slip-h"><b>예상 급여명세</b><span id="slipTag">주 20시간 · 시급 12,000원</span></div>
+  <div class="slip-b">
+    <table class="tbl">
+      <tbody>
+        <tr><th>기본급 <small>시급 × 주 근무시간 × 4.345주</small></th><td id="vBase">0</td></tr>
+        <tr><th>주휴수당 <small id="holiNote">주 15시간 이상일 때 지급</small></th><td id="vHoli">0</td></tr>
+        <tr class="gross"><th>세전 합계</th><td id="vGross">0</td></tr>
+        <tr class="minus" id="rowDed"><th>공제 <small id="dedNote">3.3% 원천징수</small></th><td id="vDed">-0</td></tr>
+        <tr class="total"><th>실수령액 <span class="stamp">월 기준</span></th><td id="vNet">0</td></tr>
+      </tbody>
+    </table>
+    <p class="hint" id="weekHint">주휴수당은 4주 평균 주 소정근로시간이 15시간 이상이고, 그 주에 개근해야 발생합니다.</p>
+  </div>
+</section>
+
+<section class="form">
+  <h2>입력</h2>
+  <div class="f"><label for="hourly">시급</label><input type="number" id="hourly" value="12000" min="0" step="100"><span class="u">원</span></div>
+  <div class="f"><label for="weekH">주 근무시간</label><input type="number" id="weekH" value="20" min="0" max="60" step="0.5"><span class="u">시간</span></div>
+  <div class="f"><label for="days">주 근무일수</label><input type="number" id="days" value="3" min="1" max="7" step="1"><span class="u">일</span></div>
+  <label style="font-size:11px;color:var(--muted)">고용 형태</label>
+  <div class="seg" id="seg">
+    <button type="button" data-m="freelance" class="on">프리랜서 (3.3%)</button>
+    <button type="button" data-m="worker">근로자 (4대보험)</button>
+    <button type="button" data-m="mini">간이과세 (2.7%)</button>
+  </div>
+  <div class="btns">
+    <button class="act pri" type="button" id="btnCopy">명세 복사</button>
+    <button class="act" type="button" id="btnWeek">주급으로 보기</button>
+  </div>
+  <p class="hint">4대보험 근로자 부담은 약 9.4%(국민연금 4.5 · 건강 3.545 · 장기요양 0.4594 · 고용 0.9)로 계산했습니다. 소득세는 넣지 않았으니 실제 명세서와 1~3만원 차이가 날 수 있습니다.</p>
+</section>
+
+<footer>
+  <b>알바 급여·주휴수당 계산기</b> — 모든 계산은 이 브라우저에서만 합니다. 표시 금액은 예상치이며, 실제 지급액은 사업장의 급여 규정과 근로계약에 따릅니다.
+</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ===== CALC:START ===== */
+  var CALC = (function(){
+    var WEEKS = 4.345;   /* 1년 52.14주 ÷ 12개월 */
+
+    /* 주휴수당: 주 15시간 이상이면 (주근무/40)×8×시급, 40시간 이상은 8×시급 */
+    function weeklyHoliday(hourly, weekH){
+      hourly = Math.max(0, +hourly || 0); weekH = Math.max(0, +weekH || 0);
+      if (weekH < 15) return { eligible: false, pay: 0 };
+      var h = weekH >= 40 ? 8 : Math.round(weekH / 40 * 8 * 100) / 100;
+      return { eligible: true, pay: Math.round(h * hourly), hours: h };
+    }
+    /* 월 예상: (시급×주근무 + 주휴수당) × 4.345 */
+    function monthly(hourly, weekH){
+      hourly = Math.max(0, +hourly || 0); weekH = Math.max(0, +weekH || 0);
+      var base = Math.round(hourly * weekH);
+      var hol = weeklyHoliday(hourly, weekH).pay;
+      return { base: base, holiday: hol, gross: Math.round((base + hol) * WEEKS) };
+    }
+    function weekly(hourly, weekH){
+      var m = monthly(hourly, weekH);
+      return { gross: m.base + m.holiday, base: m.base, holiday: m.holiday };
+    }
+    /* 공제: freelance 3.3% · mini 2.7% · worker 9.4044% */
+    function deduction(gross, mode){
+      var rate = mode === "worker" ? 0.094044 : (mode === "mini" ? 0.027 : 0.033);
+      return Math.round(gross * rate);
+    }
+    function won(n){
+      var s = String(Math.round(n));
+      return s.replace(/\B(?=(\d{3})+(?!\d))/g, ",") + "원";
+    }
+    return { WEEKS: WEEKS, weeklyHoliday: weeklyHoliday, monthly: monthly, weekly: weekly,
+             deduction: deduction, won: won };
+  })();
+  /* ===== CALC:END ===== */
+
+  var $ = function(id){ return document.getElementById(id); };
+  var mode = "freelance", per = "month";
+
+  function render(){
+    var hourly = +$("hourly").value || 0, weekH = +$("weekH").value || 0;
+    var m = CALC.monthly(hourly, weekH);
+    var w = CALC.weekly(hourly, weekH);
+    var gross = per === "week" ? w.gross : m.gross;
+    var base = per === "week" ? w.base : Math.round(m.base * CALC.WEEKS);
+    var hol = per === "week" ? w.holiday : Math.round(m.holiday * CALC.WEEKS);
+    var ded = CALC.deduction(gross, mode);
+
+    $("vBase").textContent = CALC.won(base);
+    $("vHoli").textContent = CALC.won(hol);
+    $("vGross").textContent = CALC.won(gross);
+    $("vDed").textContent = "-" + CALC.won(ded);
+    $("vNet").textContent = CALC.won(gross - ded);
+    $("slipTag").textContent = "주 " + weekH + "시간 · 시급 " + CALC.won(hourly);
+
+    var h = CALC.weeklyHoliday(hourly, weekH);
+    $("holiNote").textContent = h.eligible
+      ? "주휴 " + (h.hours || 8) + "시간분 인정" : "주 15시간 미만이라 없음";
+    $("dedNote").textContent = mode === "worker" ? "4대보험 약 9.4%" : (mode === "mini" ? "간이과세 2.7%" : "3.3% 원천징수");
+    $("weekHint").textContent = per === "week"
+      ? "주급 기준입니다. 한 주 개근했을 때 받는 금액이에요."
+      : "월 기준(4.345주)입니다. 최대 근무일이 5일을 넘거나 휴게시간이 있으면 실제와 달라집니다.";
+
+    try {
+      localStorage.setItem("ptp.h", hourly); localStorage.setItem("ptp.w", weekH);
+      localStorage.setItem("ptp.m", mode);
+    } catch(e){}
+  }
+
+  $("seg").addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest("button") : null;
+    if (!b) return;
+    mode = b.getAttribute("data-m");
+    var btns = $("seg").getElementsByTagName("button");
+    for (var i = 0; i < btns.length; i++) btns[i].className = btns[i] === b ? "on" : "";
+    render();
+  });
+
+  ["hourly", "weekH", "days"].forEach(function(id){ $(id).addEventListener("input", render); });
+
+  $("btnWeek").addEventListener("click", function(){
+    per = per === "week" ? "month" : "week";
+    $("btnWeek").textContent = per === "week" ? "월급으로 보기" : "주급으로 보기";
+    render();
+  });
+
+  $("btnCopy").addEventListener("click", function(){
+    var hourly = +$("hourly").value || 0, weekH = +$("weekH").value || 0;
+    var gross = +$("vGross").textContent.replace(/[^0-9]/g, "");
+    var net = +$("vNet").textContent.replace(/[^0-9]/g, "");
+    var txt = "[급여 계산 · " + (per === "week" ? "주" : "월") + "]\n시급 " + CALC.won(hourly) + " · 주 " + weekH + "시간\n" +
+      "기본급 " + $("vBase").textContent + "\n주휴수당 " + $("vHoli").textContent + "\n세전 " + $("vGross").textContent +
+      "\n공제 " + $("dedNote").textContent + " " + $("vDed").textContent + "\n실수령 " + $("vNet").textContent;
+    var b = $("btnCopy"), was = b.textContent;
+    var done = function(){ b.textContent = "복사됨"; setTimeout(function(){ b.textContent = was; }, 1600); };
+    if (navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done, done); }
+    else done();
+  });
+
+  try {
+    if (localStorage.getItem("ptp.h")) $("hourly").value = localStorage.getItem("ptp.h");
+    if (localStorage.getItem("ptp.w")) $("weekH").value = localStorage.getItem("ptp.w");
+    var savedMode = localStorage.getItem("ptp.m");
+    if (savedMode){
+      mode = savedMode;
+      var btns = $("seg").getElementsByTagName("button");
+      for (var i = 0; i < btns.length; i++) btns[i].className = btns[i].getAttribute("data-m") === mode ? "on" : "";
+    }
+  } catch(e){}
+
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>쇼츠 자막 타임라인 계산기</title>
+<style>
+:root{
+  --bg:#0f1214; --panel:#161b1e; --panel2:#1c2226; --ink:#eef2f4; --ink2:#c2ccd2; --muted:#8b9aa3;
+  --line:#2a3339; --line2:#3a454c; --acc:#f2a33c; --acc2:#ffd08a; --ok:#4fd18b; --bad:#ff6b5e;
+  --f-sans:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme: light){
+  :root{ --bg:#f4f1ea; --panel:#fffdf8; --panel2:#f7f3ea; --ink:#1b1a17; --ink2:#3d3a34; --muted:#7c7468;
+    --line:#e0d8c9; --line2:#cbc0ad; --acc:#b4551b; --acc2:#8a3f10; --ok:#1d7a4d; --bad:#b3342a; }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-sans);font-size:15px;line-height:1.55;
+  padding:0 0 calc(40px + env(safe-area-inset-bottom));}
+.wrap{max-width:880px;margin:0 auto;padding:0 14px}
+header{padding:22px 0 14px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.brand{display:flex;align-items:center;gap:9px;font-size:11.5px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
+.brand i{display:block;width:7px;height:7px;border-radius:50%;background:var(--acc)}
+h1{margin:8px 0 4px;font-size:23px;line-height:1.25;letter-spacing:-.01em}
+.sub{margin:0;color:var(--muted);font-size:12.5px}
+section{margin:16px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.card-h{display:flex;align-items:center;gap:8px;padding:11px 14px;border-bottom:1px solid var(--line);
+  background:var(--panel2);font-size:12px;letter-spacing:.04em;color:var(--ink2)}
+.card-h b{font-weight:600;color:var(--ink)}
+.card-h .tag{margin-left:auto;font-family:var(--f-mono);font-size:11px;color:var(--muted)}
+.card-b{padding:14px}
+label{display:block;font-size:12px;color:var(--muted);margin:0 0 5px}
+textarea{width:100%;min-height:190px;resize:vertical;padding:12px;border-radius:10px;border:1px solid var(--line2);
+  background:var(--bg);color:var(--ink);font-family:var(--f-sans);font-size:15px;line-height:1.7}
+textarea:focus,input:focus,button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:12px}
+@media (max-width:560px){ .grid{grid-template-columns:1fr 1fr} }
+input[type=number]{width:100%;padding:9px 10px;border-radius:9px;border:1px solid var(--line2);
+  background:var(--bg);color:var(--ink);font-family:var(--f-mono);font-size:15px}
+.hint{font-size:11px;color:var(--muted);margin-top:4px}
+.summary{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+@media (max-width:560px){ .summary{grid-template-columns:1fr 1fr} }
+.stat{background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:9px 10px}
+.stat em{display:block;font-style:normal;font-size:10.5px;letter-spacing:.05em;color:var(--muted)}
+.stat b{display:block;font-family:var(--f-mono);font-size:19px;font-weight:700;margin-top:2px;letter-spacing:-.02em}
+.stat b small{font-size:11px;font-weight:400;color:var(--muted);margin-left:2px}
+.verdict{margin-top:10px;padding:10px 12px;border-radius:10px;font-size:13px;border:1px solid var(--line2);background:var(--panel2)}
+.verdict.ok{border-color:color-mix(in srgb,var(--ok) 45%,transparent);color:var(--ok)}
+.verdict.bad{border-color:color-mix(in srgb,var(--bad) 45%,transparent);color:var(--bad)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:11px;letter-spacing:.05em;color:var(--muted);font-weight:600;position:sticky;top:0;background:var(--panel)}
+td.n{font-family:var(--f-mono);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+td.i{color:var(--muted);font-family:var(--f-mono);font-size:12px;width:28px}
+td.sub{line-height:1.45}
+tr.over td.n{color:var(--bad)}
+.tblwrap{max-height:420px;overflow:auto}
+.bar{height:8px;border-radius:99px;background:var(--panel2);border:1px solid var(--line);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .18s}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+button{cursor:pointer;font-family:inherit;font-size:13.5px;padding:9px 13px;border-radius:10px;
+  border:1px solid var(--line2);background:var(--panel2);color:var(--ink)}
+button.primary{background:var(--acc);border-color:var(--acc);color:#181410;font-weight:600}
+button:active{transform:translateY(1px)}
+.ok-msg{font-size:12px;color:var(--ok);margin-left:2px;align-self:center}
+pre{margin:0;padding:12px;background:var(--bg);border:1px solid var(--line);border-radius:10px;
+  font-family:var(--f-mono);font-size:12px;line-height:1.6;white-space:pre-wrap;max-height:260px;overflow:auto;color:var(--ink2)}
+footer{margin:26px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted)}
+footer b{color:var(--ink2);font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand"><i></i>SHORTS CUT TIMER</div>
+  <h1>쇼츠 자막 타임라인 계산기</h1>
+  <p class="sub">대본을 한 줄에 한 컷으로 붙여 넣으면, 말 속도로 컷 길이와 총 길이를 계산합니다. 초안 잡을 때 씁니다.</p>
+</header>
+
+<section class="card">
+  <div class="card-h"><b>1. 대본</b><span class="tag" id="lineTag">0줄</span></div>
+  <div class="card-b">
+    <label for="script">한 줄 = 한 컷 (줄바꿈으로 컷을 나눕니다)</label>
+    <textarea id="script" spellcheck="false">창문 열면 춥고, 안 열면 답답하고.
+12월만 되면 이 집 공기가 제일 문제였어요.
+두 대 놓고 있었는데, 오히려 자리만 먹었어요.
+30평 거실 기준으로 한 대. 알아서 돌아가요.
+설정 만지작거릴 일이 없어서 좋았어요.
+자세한 건 고정 댓글에 정리해 뒀어요.</textarea>
+    <div class="grid">
+      <div>
+        <label for="speed">말 속도 (음절/초)</label>
+        <input type="number" id="speed" value="4.8" min="2.5" max="7" step="0.1">
+        <div class="hint">내레이션 4.6~5.0 · 빠른 편집 5.2+</div>
+      </div>
+      <div>
+        <label for="gap">컷 사이 여백 (초)</label>
+        <input type="number" id="gap" value="0.15" min="0" max="1.5" step="0.05">
+        <div class="hint">자막 붙여 넘길 땐 0.1~0.2</div>
+      </div>
+      <div>
+        <label for="target">목표 길이 (초)</label>
+        <input type="number" id="target" value="30" min="5" max="180" step="1">
+        <div class="hint">쇼츠 최적 25~35초</div>
+      </div>
+    </div>
+    <div class="summary">
+      <div class="stat"><em>예상 총 길이</em><b id="sTotal">0.0<small>초</small></b></div>
+      <div class="stat"><em>컷 수</em><b id="sCuts">0</b></div>
+      <div class="stat"><em>총 음절</em><b id="sSyl">0</b></div>
+      <div class="stat"><em>평균 컷 길이</em><b id="sAvg">0.0<small>초</small></b></div>
+    </div>
+    <div class="bar"><i id="bar"></i></div>
+    <div class="verdict" id="verdict">대본을 입력하면 목표 길이와 비교해 드립니다.</div>
+  </div>
+</section>
+
+<section class="card">
+  <div class="card-h"><b>2. 컷 타임라인</b><span class="tag">음절 4.8 = 1초</span></div>
+  <div class="card-b" style="padding:0">
+    <div class="tblwrap">
+      <table>
+        <thead><tr><th>#</th><th>자막</th><th style="text-align:right">음절</th><th style="text-align:right">길이</th><th style="text-align:right">구간</th></tr></thead>
+        <tbody id="rows"><tr><td colspan="5" style="color:var(--muted);padding:14px">아직 계산 결과가 없습니다.</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <div class="card-h"><b>3. 복사해서 쓰기</b><span class="tag" id="copyTag"></span></div>
+  <div class="card-b">
+    <div class="btns">
+      <button class="primary" type="button" id="btnTimeline">타임라인 복사</button>
+      <button type="button" id="btnSrt">SRT 자막 복사</button>
+      <button type="button" id="btnReset">비우기</button>
+    </div>
+    <pre id="out" style="margin-top:12px">복사할 내용이 여기에 표시됩니다.</pre>
+    <p class="hint">SRT는 자막 파일로 바로 저장해 영상 편집 앱에 붙일 수 있습니다. 미리보기는 실제 음성 길이와 0.2~0.5초 차이가 날 수 있으니, 녹음 후 한 번만 늘려 잡으세요.</p>
+  </div>
+</section>
+
+<footer>
+  <b>쇼츠 자막 타임라인 계산기</b> — 설치·로그인·결제 없이 브라우저에서만 동작합니다. 입력한 대본은 이 기기 밖으로 나가지 않습니다(서버로 보내지 않음).
+  계산식: 한글 1글자 = 1음절, 영문·숫자는 3자당 1음절, 문장부호 제외. 최소 컷 길이 0.8초.
+</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var elScript=$("script"), elSpeed=$("speed"), elGap=$("gap"), elTarget=$("target");
+  var elRows=$("rows"), elOut=$("out"), elVerdict=$("verdict"), elBar=$("bar");
+
+  function countSyl(s){
+    var han=0, lat=0;
+    for (var i=0;i<s.length;i++){
+      var c=s.charCodeAt(i);
+      if (c>=0xAC00 && c<=0xD7A3) han++;                       // 한글 음절
+      else if (c>=0x3131 && c<=0x318E) han++;                  // 자모
+      else if ((c>=48&&c<=57)||(c>=65&&c<=90)||(c>=97&&c<=122)) lat++;
+    }
+    return han + Math.ceil(lat/3);
+  }
+
+  function fmt(n){ return (Math.round(n*10)/10).toFixed(1); }
+  function ts(n){
+    var m=Math.floor(n/60), s=n-m*60;
+    return (m<10?"0":"")+m+":"+(s<10?"0":"")+s.toFixed(1);
+  }
+
+  var last={rows:[],srt:"",timeline:""};
+
+  function calc(){
+    var raw=elScript.value.split(/\r?\n/);
+    var speed=Math.max(2.5, Math.min(7, parseFloat(elSpeed.value)||4.8));
+    var gap=Math.max(0, Math.min(1.5, parseFloat(elGap.value)||0));
+    var target=Math.max(5, parseFloat(elTarget.value)||30);
+
+    var lines=[], t=0, totalSyl=0;
+    for (var i=0;i<raw.length;i++){
+      var txt=raw[i].replace(/\s+$/,"").replace(/^\s+/,"");
+      if (!txt) continue;
+      var syl=countSyl(txt);
+      var dur=Math.max(0.8, syl/speed);
+      lines.push({s:txt, syl:syl, dur:dur, start:t, end:t+dur});
+      totalSyl+=syl;
+      t += dur + gap;
+    }
+    var total = lines.length ? (t - gap) : 0;
+
+    /* 표 */
+    if (!lines.length){
+      elRows.innerHTML='<tr><td colspan="5" style="color:var(--muted);padding:14px">아직 계산 결과가 없습니다.</td></tr>';
+    } else {
+      var h="";
+      for (var j=0;j<lines.length;j++){
+        var L=lines[j];
+        var over = L.dur>6.5 ? ' class="over"' : '';
+        h+='<tr><td class="i">'+(j+1)+'</td><td class="sub">'+esc(L.s)+'</td>'+
+           '<td class="n">'+L.syl+'</td><td class="n"'+over+'>'+fmt(L.dur)+'s</td>'+
+           '<td class="n">'+ts(L.start)+'–'+ts(L.end)+'</td></tr>';
+      }
+      elRows.innerHTML=h;
+    }
+
+    /* 요약 */
+    $("sTotal").innerHTML = fmt(total)+'<small>초</small>';
+    $("sCuts").textContent = String(lines.length);
+    $("sSyl").textContent = String(totalSyl);
+    $("sAvg").innerHTML = lines.length ? fmt(total/lines.length)+'<small>초</small>' : '0.0<small>초</small>';
+    $("lineTag").textContent = lines.length+"줄";
+    var pct = target>0 ? Math.min(100, total/target*100) : 0;
+    elBar.style.width = pct+"%";
+
+    if (!lines.length){
+      elVerdict.className="verdict";
+      elVerdict.textContent="대본을 입력하면 목표 길이와 비교해 드립니다.";
+    } else {
+      var d = total - target;
+      if (Math.abs(d) <= 1.5){
+        elVerdict.className="verdict ok";
+        elVerdict.textContent="목표 "+target+"초에 거의 맞았습니다. 총 "+fmt(total)+"초 · 이대로 녹음하세요.";
+      } else if (d > 0){
+        elVerdict.className="verdict bad";
+        elVerdict.textContent="목표보다 "+fmt(d)+"초 깁니다. 음절 "+Math.ceil(d*speed)+"개(약 "+Math.ceil(d*speed/18)+"문장)를 덜어내거나 말 속도를 "+
+          fmt(total/target*speed)+"음절/초로 올리세요.";
+      } else {
+        elVerdict.className="verdict ok";
+        elVerdict.textContent="목표보다 "+fmt(-d)+"초 짧습니다. 컷 1~2개(약 "+Math.ceil(-d*speed)+"음절)를 더 넣어도 좋습니다.";
+      }
+    }
+
+    /* 복사용 텍스트 */
+    var tl="# 2027 쇼츠 컷 타임라인 (음절 "+speed+"/초, 여백 "+gap+"s)\n";
+    var srt="";
+    for (var k=0;k<lines.length;k++){
+      var M=lines[k];
+      tl += (k+1)+". ["+ts(M.start)+" – "+ts(M.end)+"] ("+fmt(M.dur)+"s / "+M.syl+"음절) "+M.s+"\n";
+      srt += (k+1)+"\n"+srtTime(M.start)+" --> "+srtTime(M.end)+"\n"+M.s+"\n\n";
+    }
+    tl += "\n## 총 "+lines.length+"컷 · "+fmt(total)+"초 (목표 "+target+"초)";
+    last.timeline=tl; last.srt=srt;
+    elOut.textContent = tl;
+  }
+
+  function srtTime(n){
+    var h=Math.floor(n/3600), m=Math.floor((n-h*3600)/60), s=n-h*3600-m*60;
+    function p(x,w){ x=String(Math.floor(x)); while(x.length<w) x="0"+x; return x; }
+    var ms=Math.round((s-Math.floor(s))*1000);
+    return p(h,2)+":"+p(m,2)+":"+p(Math.floor(s),2)+","+p(ms,3);
+  }
+  function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
+  function copy(text, label){
+    if (!text){ return; }
+    var done=function(){
+      $("copyTag").textContent=label+" 복사됨";
+      setTimeout(function(){ $("copyTag").textContent=""; }, 2200);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else { fallback(); }
+    function fallback(){
+      var ta=document.createElement("textarea");
+      ta.value=text; ta.setAttribute("readonly",""); ta.style.position="fixed"; ta.style.opacity="0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); }
+      catch(e){ elOut.textContent=text; $("copyTag").textContent="길게 눌러 복사하세요"; }
+      document.body.removeChild(ta);
+    }
+  }
+
+  $("btnTimeline").addEventListener("click", function(){ calc(); copy(last.timeline, "타임라인"); });
+  $("btnSrt").addEventListener("click", function(){ calc(); copy(last.srt, "SRT"); });
+  $("btnReset").addEventListener("click", function(){
+    elScript.value=""; elOut.textContent="복사할 내용이 여기에 표시됩니다."; calc(); elScript.focus();
+  });
+
+  [elScript, elSpeed, elGap, elTarget].forEach(function(el){
+    el.addEventListener("input", calc);
+  });
+
+  /* 이 기기에 마지막 대본만 남긴다 (저장 버튼 없이도 실수로 닫았을 때 복구) */
+  try {
+    var saved=localStorage.getItem("sct.script");
+    if (saved) elScript.value=saved;
+    elScript.addEventListener("input", function(){
+      try { localStorage.setItem("sct.script", elScript.value); } catch(e){}
+    });
+  } catch(e){}
+
+  calc();
+})();
+</script>
+</body>
+</html>
