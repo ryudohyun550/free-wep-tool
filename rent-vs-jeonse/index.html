@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>월세 vs 전세 거주비 비교 계산기 – 사회초년생·자취</title>
+<meta name="description" content="보증금·월세와 전세보증금·전세대출 금리를 넣으면 거주 기간 동안 실제로 나가는 돈을 비교합니다. 보증금 기회비용, 대출이자, 보증료, 관리비까지 넣어 월 환산 차액을 계산.">
+<style>
+:root{
+  --bg:#f3f6f3; --grid:rgba(20,90,70,.06); --panel:#ffffff; --panel2:#eef3ef; --ink:#131f1a;
+  --ink2:#33453d; --muted:#6e8378; --line:#dde7e0; --line2:#c4d3c9; --acc:#15795b; --acc2:#8fd0b6;
+  --warm:#a85a10; --ok:#15795b; --bad:#b1342b;
+  --f-body:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --f-num:"Barlow Condensed","JetBrains Mono",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0e1512; --grid:rgba(120,220,180,.05); --panel:#151f1a; --panel2:#1b2721; --ink:#e8f2ec;
+    --ink2:#c2d3c9; --muted:#8aa094; --line:#243029; --line2:#33423a; --acc:#5ec29b; --acc2:#a9e0c9;
+    --warm:#e0a161; --ok:#5ec29b; --bad:#f0837a; }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:
+    linear-gradient(var(--grid) 1px, transparent 1px) 0 0/22px 22px,
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0/22px 22px,
+    var(--bg);
+  color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5;
+  padding:0 0 calc(32px + env(safe-area-inset-bottom))}
+.wrap{max-width:900px;margin:0 auto;padding:0 14px}
+header{padding:20px 0 14px}
+.back{display:inline-block;font-family:var(--f-mono);font-size:10.5px;color:var(--muted);text-decoration:none;margin-bottom:10px}
+.back:hover{color:var(--acc)}
+.tag{display:inline-flex;align-items:center;gap:7px;font-family:var(--f-mono);font-size:10px;
+  letter-spacing:.16em;color:var(--acc);text-transform:uppercase}
+.tag s{display:block;width:26px;height:2px;background:var(--acc);text-decoration:none}
+h1{margin:8px 0 2px;font-size:24px;letter-spacing:-.015em}
+.sub{margin:0;color:var(--muted);font-size:12.5px}
+.panels{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start}
+@media (max-width:780px){ .panels{grid-template-columns:minmax(0,1fr)} }
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:4px;position:relative;margin-bottom:14px}
+.panel::before{content:attr(data-no);position:absolute;top:-9px;left:12px;background:var(--bg);
+  padding:0 6px;font-family:var(--f-mono);font-size:9.5px;letter-spacing:.14em;color:var(--muted)}
+.panel-b{padding:16px 14px 14px}
+h2{margin:0 0 10px;font-size:13.5px;letter-spacing:.01em;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+h2 em{font-style:normal;font-family:var(--f-mono);font-size:9.5px;letter-spacing:.1em;color:var(--muted);
+  text-transform:uppercase;font-weight:400}
+.field{display:grid;grid-template-columns:92px minmax(0,1fr) 46px;gap:7px;align-items:center;margin-bottom:8px}
+.field label{font-size:11.5px;color:var(--muted)}
+.field .u{font-family:var(--f-mono);font-size:10.5px;color:var(--muted);text-align:left}
+input{font-family:var(--f-mono);font-size:15px;color:var(--ink);background:var(--panel2);
+  border:1px solid var(--line2);border-radius:3px;padding:8px 9px;width:100%;text-align:right;
+  font-variant-numeric:tabular-nums}
+input:focus{outline:2px solid var(--acc2);outline-offset:0;border-color:var(--acc)}
+.brk{border:0;border-top:1px dashed var(--line2);margin:13px 0 11px}
+.readout{display:grid;gap:6px;margin-top:12px}
+.readout .r{display:flex;align-items:baseline;gap:8px;padding:7px 0;border-bottom:1px dotted var(--line2)}
+.readout .r:last-child{border-bottom:0}
+.readout .r span{font-size:11.5px;color:var(--muted);flex:1}
+.readout .r b{font-family:var(--f-num);font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+.readout .r b small{font-family:var(--f-body);font-size:11px;color:var(--muted);font-weight:400;margin-left:3px}
+.readout .r.hi b{color:var(--acc)}
+.readout .r.warm b{color:var(--warm)}
+.big{text-align:center;padding:8px 0 4px}
+.big .v{font-family:var(--f-num);font-size:36px;font-weight:700;line-height:1.05;font-variant-numeric:tabular-nums}
+.big .v small{font-size:13px;font-family:var(--f-body);color:var(--muted);font-weight:400;margin-left:3px}
+.big .k{font-family:var(--f-mono);font-size:10px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;margin-top:5px}
+.hint{font-size:10.5px;color:var(--muted);line-height:1.55;margin:8px 0 0}
+.msg{font-size:12px;padding:9px 11px;border-radius:3px;margin-top:10px;background:var(--panel2);
+  border-left:3px solid var(--acc);color:var(--ink2)}
+.msg.ok{border-left-color:var(--ok)}
+.msg.bad{border-left-color:var(--bad)}
+.msg.warn{border-left-color:var(--warm)}
+table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:2px}
+th,td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left;color:var(--ink2)}
+th{font-size:9.5px;letter-spacing:.06em;color:var(--muted);font-weight:600;text-transform:uppercase}
+td{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+td.win{color:var(--acc);font-weight:700}
+footer{margin:6px 0 0;padding-top:11px;border-top:1px solid var(--line);
+  font-size:11px;color:var(--muted);line-height:1.6}
+footer b{color:var(--ink2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="back" href="../">← 무료 도구함</a>
+  <span class="tag"><s></s>20~30대 · 사회초년생</span>
+  <h1>월세 vs 전세 거주비 계산기</h1>
+  <p class="sub">2년 살았을 때 어느 쪽이 실제로 덜 나가는지. 보증금 기회비용과 전세대출 이자까지 넣어 비교합니다.</p>
+</header>
+
+<div class="panels">
+  <section class="panel" data-no="01 월세">
+    <div class="panel-b">
+      <h2>월세로 살 때 <em>보증금 + 월세</em></h2>
+      <div class="field"><label for="aDep">보증금</label><input type="number" id="aDep" value="1000" step="100" min="0"><span class="u">만원</span></div>
+      <div class="field"><label for="aRent">월세</label><input type="number" id="aRent" value="65" step="5" min="0"><span class="u">만원</span></div>
+      <div class="field"><label for="aMaint">관리비</label><input type="number" id="aMaint" value="8" step="1" min="0"><span class="u">만원</span></div>
+      <hr class="brk">
+      <div class="readout">
+        <div class="r"><span>매달 나가는 돈</span><b id="aMonth">-</b></div>
+        <div class="r"><span>보증금 기회비용(연)</span><b id="aOpp">-</b></div>
+        <div class="r hi"><span>1년 총비용</span><b id="aYear">-</b></div>
+      </div>
+      <p class="hint">보증금은 돌려받지만 그동안 묶여 있으니, 예금에 넣었을 이자를 비용으로 봅니다.</p>
+    </div>
+  </section>
+
+  <section class="panel" data-no="02 전세">
+    <div class="panel-b">
+      <h2>전세로 살 때 <em>대출이자 + 보증료</em></h2>
+      <div class="field"><label for="bDep">전세보증금</label><input type="number" id="bDep" value="25000" step="500" min="0"><span class="u">만원</span></div>
+      <div class="field"><label for="bLoan">전세대출</label><input type="number" id="bLoan" value="18000" step="500" min="0"><span class="u">만원</span></div>
+      <div class="field"><label for="bRate">대출금리</label><input type="number" id="bRate" value="4.2" step="0.1" min="0" max="20"><span class="u">%</span></div>
+      <div class="field"><label for="bFee">보증료</label><input type="number" id="bFee" value="0.1" step="0.05" min="0" max="5"><span class="u">%/년</span></div>
+      <div class="field"><label for="bMaint">관리비</label><input type="number" id="bMaint" value="8" step="1" min="0"><span class="u">만원</span></div>
+      <hr class="brk">
+      <div class="readout">
+        <div class="r"><span>매달 이자(+보증료)</span><b id="bMonth">-</b></div>
+        <div class="r"><span>내 돈으로 넣는 금액</span><b id="bOwn">-</b></div>
+        <div class="r hi"><span>1년 총비용</span><b id="bYear">-</b></div>
+      </div>
+      <p class="hint">전세대출은 이자만 내고 원금은 나갈 때 돌려받는 보증금으로 갚는 것으로 계산합니다.</p>
+    </div>
+  </section>
+</div>
+
+<section class="panel" data-no="03 비교">
+  <div class="panel-b">
+    <h2>거주 기간 동안의 비교 <em>총비용 · 월 환산</em></h2>
+    <div class="field" style="max-width:280px"><label for="years">거주 기간</label><input type="number" id="years" value="2" step="1" min="1" max="30"><span class="u">년</span></div>
+    <div class="field" style="max-width:280px"><label for="saveRate">예금금리</label><input type="number" id="saveRate" value="3" step="0.1" min="0" max="15"><span class="u">%/년</span></div>
+
+    <div class="big" style="margin-top:6px">
+      <div class="v" id="winBig">-</div>
+      <div class="k" id="winSub">기간 총비용 차이</div>
+    </div>
+    <div class="msg" id="verdict">값을 넣으면 계산됩니다.</div>
+
+    <div class="readout">
+      <div class="r"><span>월세안 총비용</span><b id="aTotal">-</b></div>
+      <div class="r"><span>전세안 총비용</span><b id="bTotal">-</b></div>
+      <div class="r"><span>월세안 월 환산</span><b id="aPerMonth">-</b></div>
+      <div class="r"><span>전세안 월 환산</span><b id="bPerMonth">-</b></div>
+      <div class="r"><span>필요한 내 돈 차이</span><b id="capitalGap">-</b></div>
+    </div>
+
+    <table style="margin-top:14px">
+      <thead><tr><th>거주</th><th>월세안 누적</th><th>전세안 누적</th><th>차액(월세−전세)</th></tr></thead>
+      <tbody id="tbl"></tbody>
+    </table>
+    <p class="hint">차액이 +면 전세가, −면 월세가 그만큼 덜 나간 것입니다. 이사비·중개보수·세금·전세보증금 반환 지연 위험은 넣지 않았습니다. 대출금리가 오르면 전세 쪽 비용이 커지고, 반대로 예금금리가 오르면 보증금이 큰 쪽이 불리해집니다.</p>
+  </div>
+</section>
+
+<footer>
+  <b>월세 vs 전세 거주비 계산기</b> — 모든 계산은 이 브라우저에서만 합니다.
+  1년 비용 = (월세 + 관리비) × 12 + 보증금 × 예금금리, 전세는 대출이자 + 보증료 + 관리비 × 12 + (전세금 − 대출) × 예금금리. 보증금과 대출 원금은 돌려받는 돈이라 비용에서 빼고 이자만 계산합니다.
+</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  function num(v){ var n = parseFloat(v); return isFinite(n) ? n : 0; }
+  function man(n){
+    var v = Math.round(n);
+    if (Math.abs(v) >= 10000){
+      var eok = Math.floor(Math.abs(v) / 10000), rest = Math.abs(v) % 10000;
+      return (v < 0 ? "-" : "") + eok + "억" + (rest ? " " + rest.toLocaleString("ko-KR") + "만" : "");
+    }
+    return v.toLocaleString("ko-KR");
+  }
+
+  /* ===== CALC:START ===== */
+  var CALC = {
+    monthly: function(o){
+      var rate = num(o.saveRate) / 100;
+      var aRentYear = (num(o.aRent) + num(o.aMaint)) * 12;
+      var aOpp = num(o.aDep) * rate;
+      var loan = num(o.bLoan), lr = num(o.bRate) / 100;
+      var bInt = loan * lr;
+      var bFee = loan * num(o.bFee) / 100;
+      var bOwn = Math.max(0, num(o.bDep) - loan);
+      var bOpp = bOwn * rate;
+      var bMaint = num(o.bMaint) * 12;
+      return {
+        aYear: aRentYear + aOpp,
+        aRentYear: aRentYear,
+        aOpp: aOpp,
+        aMonth: aRentYear / 12 + aOpp / 12,
+        bYear: bInt + bFee + bMaint + bOpp,
+        bIntYear: bInt + bFee,
+        bOpp: bOpp,
+        bMaintYear: bMaint,
+        bMonth: (bInt + bFee) / 12 + bMaint / 12 + bOpp / 12,
+        bOwn: bOwn
+      };
+    }
+  };
+  /* ===== CALC:END ===== */
+
+  function calc(){
+    var o = {
+      aDep: $("aDep").value, aRent: $("aRent").value, aMaint: $("aMaint").value,
+      bDep: $("bDep").value, bLoan: $("bLoan").value, bRate: $("bRate").value,
+      bFee: $("bFee").value, bMaint: $("bMaint").value,
+      saveRate: $("saveRate").value, years: $("years").value
+    };
+    var r = CALC.monthly(o);
+    var years = Math.max(1, Math.round(num(o.years)));
+
+    $("aMonth").innerHTML = man(r.aMonth) + "<small>만원</small>";
+    $("aOpp").innerHTML = man(r.aOpp) + "<small>만원</small>";
+    $("aYear").innerHTML = man(r.aYear) + "<small>만원</small>";
+    $("bMonth").innerHTML = man(r.bIntYear / 12) + "<small>만원</small>";
+    $("bOwn").innerHTML = man(r.bOwn) + "<small>만원</small>";
+    $("bYear").innerHTML = man(r.bYear) + "<small>만원</small>";
+
+    var aT = Math.round(r.aYear * years), bT = Math.round(r.bYear * years);
+    var diff = aT - bT;
+    $("aTotal").innerHTML = man(aT) + "<small>만원</small>";
+    $("bTotal").innerHTML = man(bT) + "<small>만원</small>";
+    $("aPerMonth").innerHTML = man(aT / (years * 12)) + "<small>만원</small>";
+    $("bPerMonth").innerHTML = man(bT / (years * 12)) + "<small>만원</small>";
+    $("capitalGap").innerHTML = man(r.bOwn - num(o.aDep)) + "<small>만원</small>";
+
+    var verdict = $("verdict");
+    if (diff > 0){
+      $("winBig").innerHTML = "전세<small>유리</small>";
+      $("winSub").textContent = years + "년 동안 " + man(Math.abs(diff)) + "만원 덜 나감 (월 " + man(Math.abs(diff) / (years * 12)) + "만원)";
+      verdict.className = "msg ok";
+      verdict.textContent = "같은 기간이면 전세가 " + man(Math.abs(diff)) + "만원 적게 나갑니다. 다만 전세는 내 돈 " + man(r.bOwn) + "만원이 묶이고, 그만큼 목돈이 필요합니다.";
+    } else if (diff < 0){
+      $("winBig").innerHTML = "월세<small>유리</small>";
+      $("winSub").textContent = years + "년 동안 " + man(Math.abs(diff)) + "만원 덜 나감 (월 " + man(Math.abs(diff) / (years * 12)) + "만원)";
+      verdict.className = "msg ok";
+      verdict.textContent = "이 조건이면 월세가 " + man(Math.abs(diff)) + "만원 적게 나갑니다. 전세대출 이자가 월세보다 큰 경우라, 대출금리가 내려가면 다시 계산해 보세요.";
+    } else {
+      $("winBig").innerHTML = "비슷함<small>차이 0</small>";
+      $("winSub").textContent = "두 조건의 비용이 같습니다";
+      verdict.className = "msg";
+      verdict.textContent = "두 쪽 비용이 같습니다. 보증금을 마련할 수 있는지, 전세 물건이 있는지로 고르면 됩니다.";
+    }
+
+    if (num(o.bLoan) > num(o.bDep)){
+      verdict.className = "msg bad";
+      verdict.textContent = "전세대출이 전세보증금보다 큽니다. 금액을 다시 확인해 주세요.";
+    }
+
+    var rows = [1, 2, 3, 5, 10], h = "";
+    for (var i = 0; i < rows.length; i++){
+      var y = rows[i];
+      var a = Math.round(r.aYear * y), b = Math.round(r.bYear * y), d = a - b;
+      h += "<tr><td>" + y + "년</td><td>" + man(a) + "만</td><td>" + man(b) + "만</td><td class=\"" + (d > 0 ? "win" : "") + "\">" +
+        (d === 0 ? "0" : (d > 0 ? "+" : "−") + man(Math.abs(d))) + "만</td></tr>";
+    }
+    $("tbl").innerHTML = h;
+  }
+
+  ["aDep", "aRent", "aMaint", "bDep", "bLoan", "bRate", "bFee", "bMaint", "saveRate", "years"].forEach(function(id){
+    $(id).addEventListener("input", calc);
+  });
+
+  calc();
+})();
+</script>
+</body>
+</html>

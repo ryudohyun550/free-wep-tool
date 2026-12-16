@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>대출 원리금·이자 상환 계산기 – 원리금균등·원금균등·만기일시</title>
+<meta name="description" content="대출금액·금리·기간을 넣으면 원리금균등·원금균등·만기일시 방식별 월 납입액과 총 이자를 계산합니다. 연도별 상환표, 금리 인상 시 월 부담, 중도상환 이자 절감까지 한 화면에서.">
+<style>
+:root{
+  --bg:#f3f5f7; --grid:rgba(30,60,110,.06); --panel:#ffffff; --panel2:#eef1f5; --ink:#141c26;
+  --ink2:#34414f; --muted:#6f7d8c; --line:#dde3ea; --line2:#c4cdd7; --acc:#1f4e79; --acc2:#8db8de;
+  --warm:#a85a10; --ok:#1f7a4f; --bad:#b1342b;
+  --f-body:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --f-num:"Barlow Condensed","JetBrains Mono",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0f1419; --grid:rgba(140,190,240,.05); --panel:#161d25; --panel2:#1c242e; --ink:#e9f0f6;
+    --ink2:#c2cedb; --muted:#8b9aa8; --line:#242e39; --line2:#33404e; --acc:#78b4e8; --acc2:#aed3f3;
+    --warm:#e0a161; --ok:#5fca94; --bad:#f0837a; }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:
+    linear-gradient(var(--grid) 1px, transparent 1px) 0 0/22px 22px,
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0/22px 22px,
+    var(--bg);
+  color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5;
+  padding:0 0 calc(32px + env(safe-area-inset-bottom))}
+.wrap{max-width:900px;margin:0 auto;padding:0 14px}
+header{padding:20px 0 14px}
+.back{display:inline-block;font-family:var(--f-mono);font-size:10.5px;color:var(--muted);text-decoration:none;margin-bottom:10px}
+.back:hover{color:var(--acc)}
+.tag{display:inline-flex;align-items:center;gap:7px;font-family:var(--f-mono);font-size:10px;
+  letter-spacing:.16em;color:var(--acc);text-transform:uppercase}
+.tag s{display:block;width:26px;height:2px;background:var(--acc);text-decoration:none}
+h1{margin:8px 0 2px;font-size:24px;letter-spacing:-.015em}
+.sub{margin:0;color:var(--muted);font-size:12.5px}
+.panels{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start}
+@media (max-width:780px){ .panels{grid-template-columns:minmax(0,1fr)} }
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:4px;position:relative;margin-bottom:14px}
+.panel::before{content:attr(data-no);position:absolute;top:-9px;left:12px;background:var(--bg);
+  padding:0 6px;font-family:var(--f-mono);font-size:9.5px;letter-spacing:.14em;color:var(--muted)}
+.panel-b{padding:16px 14px 14px}
+h2{margin:0 0 10px;font-size:13.5px;letter-spacing:.01em;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+h2 em{font-style:normal;font-family:var(--f-mono);font-size:9.5px;letter-spacing:.1em;color:var(--muted);
+  text-transform:uppercase;font-weight:400}
+.field{display:grid;grid-template-columns:92px minmax(0,1fr) 52px;gap:7px;align-items:center;margin-bottom:8px}
+.field label{font-size:11.5px;color:var(--muted)}
+.field .u{font-family:var(--f-mono);font-size:10.5px;color:var(--muted);text-align:left}
+input,select{font-family:var(--f-mono);font-size:15px;color:var(--ink);background:var(--panel2);
+  border:1px solid var(--line2);border-radius:3px;padding:8px 9px;width:100%;text-align:right;
+  font-variant-numeric:tabular-nums}
+select{text-align:left;font-size:13px}
+input:focus,select:focus{outline:2px solid var(--acc2);outline-offset:0;border-color:var(--acc)}
+.brk{border:0;border-top:1px dashed var(--line2);margin:13px 0 11px}
+.readout{display:grid;gap:6px;margin-top:12px}
+.readout .r{display:flex;align-items:baseline;gap:8px;padding:7px 0;border-bottom:1px dotted var(--line2)}
+.readout .r:last-child{border-bottom:0}
+.readout .r span{font-size:11.5px;color:var(--muted);flex:1}
+.readout .r b{font-family:var(--f-num);font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+.readout .r b small{font-family:var(--f-body);font-size:11px;color:var(--muted);font-weight:400;margin-left:3px}
+.readout .r.hi b{color:var(--acc)}
+.readout .r.warm b{color:var(--warm)}
+.big{text-align:center;padding:8px 0 4px}
+.big .v{font-family:var(--f-num);font-size:38px;font-weight:700;line-height:1.05;font-variant-numeric:tabular-nums}
+.big .v small{font-size:13px;font-family:var(--f-body);color:var(--muted);font-weight:400;margin-left:3px}
+.big .k{font-family:var(--f-mono);font-size:10px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;margin-top:5px}
+.hint{font-size:10.5px;color:var(--muted);line-height:1.55;margin:8px 0 0}
+.msg{font-size:12px;padding:9px 11px;border-radius:3px;margin-top:10px;background:var(--panel2);
+  border-left:3px solid var(--acc);color:var(--ink2)}
+.msg.ok{border-left-color:var(--ok)}
+.msg.bad{border-left-color:var(--bad)}
+.msg.warn{border-left-color:var(--warm)}
+table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:2px}
+th,td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left;color:var(--ink2)}
+th{font-size:9.5px;letter-spacing:.06em;color:var(--muted);font-weight:600;text-transform:uppercase;position:sticky;top:0;background:var(--panel)}
+td{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.scroll{max-height:320px;overflow:auto;border:1px solid var(--line);border-radius:3px}
+footer{margin:6px 0 0;padding-top:11px;border-top:1px solid var(--line);
+  font-size:11px;color:var(--muted);line-height:1.6}
+footer b{color:var(--ink2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="back" href="../">← 무료 도구함</a>
+  <span class="tag"><s></s>40~50대 · 가계</span>
+  <h1>대출 원리금·이자 계산기</h1>
+  <p class="sub">주택담보대출·신용대출의 월 납입액과 총 이자를 세 가지 상환방식으로 비교하고, 금리가 오르면 얼마나 더 내는지 확인합니다.</p>
+</header>
+
+<div class="panels">
+  <section class="panel" data-no="01 조건">
+    <div class="panel-b">
+      <h2>대출 조건 <em>만원 단위</em></h2>
+      <div class="field"><label for="amount">대출금액</label><input type="number" id="amount" value="30000" step="100" min="0"><span class="u">만원</span></div>
+      <div class="field"><label for="rate">금리(연)</label><input type="number" id="rate" value="4.5" step="0.05" min="0" max="30"><span class="u">%</span></div>
+      <div class="field"><label for="months">기간</label><input type="number" id="months" value="30" step="1" min="1" max="50"><span class="u">년</span></div>
+      <div class="field"><label for="mode">상환방식</label>
+        <select id="mode">
+          <option value="equal" selected>원리금균등 (매달 같은 금액)</option>
+          <option value="principal">원금균등 (원금 똑같이, 이자 줄어듦)</option>
+          <option value="bullet">만기일시 (이자만 내다가 만기에 원금)</option>
+        </select><span class="u"></span></div>
+      <p class="hint" style="margin-top:10px">보통 주택담보대출은 원리금균등이나 원금균등, 신용대출은 만기일시가 많습니다. 중도상환수수료·인지세·근저당 설정비는 넣지 않았습니다.</p>
+      <hr class="brk">
+      <h2>세 방식 한눈에 <em>같은 조건</em></h2>
+      <table>
+        <thead><tr><th>방식</th><th>첫 달</th><th>총 이자</th></tr></thead>
+        <tbody id="cmp"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel" data-no="02 결과">
+    <div class="panel-b">
+      <h2>월 납입액 <em id="modeName">원리금균등</em></h2>
+      <div class="big">
+        <div class="v" id="payBig">-</div>
+        <div class="k" id="payKey">매달 같은 금액</div>
+      </div>
+      <div class="readout">
+        <div class="r"><span>첫 달 납입액</span><b id="firstPay">-</b></div>
+        <div class="r"><span>가장 많이 내는 달</span><b id="maxPay">-</b></div>
+        <div class="r hi"><span>총 이자</span><b id="totalInt">-</b></div>
+        <div class="r"><span>원금 + 이자 합계</span><b id="totalPay">-</b></div>
+        <div class="r"><span>이자 비중</span><b id="intShare">-</b></div>
+      </div>
+      <hr class="brk">
+      <h2>금리가 오르면 <em>스트레스</em></h2>
+      <table>
+        <thead><tr><th>금리</th><th>월 납입액</th><th>증가</th></tr></thead>
+        <tbody id="stress"></tbody>
+      </table>
+      <p class="hint">변동금리 대출이라면 금리 상승 폭만큼 매달 얼마가 더 나가는지 미리 확인해 두세요.</p>
+    </div>
+  </section>
+</div>
+
+<section class="panel" data-no="03 중도상환">
+  <div class="panel-b">
+    <h2>중도상환하면 얼마나 아낄까 <em>같은 납입액 유지</em></h2>
+    <div class="panels" style="gap:16px">
+      <div>
+        <div class="field"><label for="extraAt">상환 시점</label><input type="number" id="extraAt" value="3" step="1" min="1" max="480"><span class="u">년 후</span></div>
+        <div class="field"><label for="extraAmt">중도상환액</label><input type="number" id="extraAmt" value="1000" step="100" min="0"><span class="u">만원</span></div>
+        <div class="readout" style="margin-top:6px">
+          <div class="r hi"><span>아끼는 이자</span><b id="saveInt">-</b></div>
+          <div class="r"><span>줄어드는 기간</span><b id="shorten">-</b></div>
+          <div class="r"><span>그 시점 남은 원금</span><b id="balAt">-</b></div>
+        </div>
+        <p class="hint">같은 월 납입액을 유지하고 기간을 줄이는 방식입니다. 실제로는 중도상환수수료(보통 3년 내 0.7~1.4%)가 붙을 수 있으니 은행 안내와 함께 보세요.</p>
+      </div>
+      <div>
+        <h2 style="margin-top:0">연도별 상환표 <em>12개월 합계</em></h2>
+        <div class="scroll">
+          <table>
+            <thead><tr><th>연차</th><th>납입액</th><th>이자</th><th>원금</th><th>남은 원금</th></tr></thead>
+            <tbody id="yearly"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <b>대출 원리금·이자 계산기</b> — 모든 계산은 이 브라우저에서만 합니다. 월이율 = 연금리 ÷ 12, 원리금균등 납입액 = 원금 × 월이율 ÷ (1 − (1 + 월이율)<sup>−개월</sup>). 표시는 원 단위 반올림이라 은행 계산서와 몇백 원 차이가 날 수 있습니다.
+</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  function num(v){ var n = parseFloat(v); return isFinite(n) ? n : 0; }
+  function comma(n){ return Math.round(n).toLocaleString("ko-KR"); }
+  function big(n){
+    var v = Math.round(n);
+    var sign = v < 0 ? "-" : "";
+    v = Math.abs(v);
+    var eok = Math.floor(v / 100000000), man = Math.round((v % 100000000) / 10000);
+    if (man === 10000){ eok += 1; man = 0; }
+    if (eok > 0) return sign + eok + "억 " + comma(man) + "만";
+    return sign + comma(man) + "만";
+  }
+
+  /* ===== CALC:START ===== */
+  var CALC = {
+    schedule: function(mode, P, annualRate, n){
+      var r = annualRate / 100 / 12, rows = [], bal = P, totalInt = 0, totalPay = 0;
+      if (!(P > 0) || !(n > 0)) return { rows: rows, totalInt: 0, totalPay: 0 };
+      var pay = 0, fixedPr = P / n;
+      if (mode === "equal") pay = r === 0 ? P / n : P * r / (1 - Math.pow(1 + r, -n));
+      for (var m = 1; m <= n; m++){
+        var int = bal * r, pr, pays;
+        if (mode === "bullet"){
+          pr = (m === n) ? bal : 0;
+        } else if (mode === "principal"){
+          pr = (m === n) ? bal : fixedPr;
+        } else {
+          pr = (m === n) ? bal : pay - int;
+        }
+        if (pr > bal) pr = bal;
+        if (pr < 0) pr = 0;
+        pays = pr + int;
+        bal = bal - pr;
+        if (bal < 1) bal = 0;
+        rows.push({ m: m, pay: pays, int: int, pr: pr, bal: bal });
+        totalInt += int; totalPay += pays;
+      }
+      return { rows: rows, totalInt: totalInt, totalPay: totalPay };
+    },
+    /* 중도상환 후 같은 납입액(또는 같은 원금) 유지 시 절감액과 단축 개월 */
+    extra: function(mode, P, annualRate, n, atMonth, amount){
+      var base = this.schedule(mode, P, annualRate, n);
+      if (!base.rows.length) return null;
+      var k = Math.min(Math.max(1, atMonth), n - 1);
+      var bal = base.rows[k - 1].bal;
+      var restIntBase = 0, i;
+      for (i = k; i < base.rows.length; i++) restIntBase += base.rows[i].int;
+      var newBal = Math.max(0, bal - amount);
+      var r = annualRate / 100 / 12;
+      var payKeep = base.rows[0].pay;
+      var prKeep = base.rows[0].pr;
+      var intNew = 0, monthsNew = 0;
+      if (newBal <= 0) return { saved: restIntBase, shorten: n - k, bal: bal };
+      if (mode === "bullet"){
+        intNew = newBal * r * (n - k);
+        monthsNew = n - k;
+      } else {
+        var b = newBal, guard = 0;
+        while (b > 0.5 && guard < 1200){
+          guard++;
+          var it = b * r, p;
+          if (mode === "equal"){ p = payKeep - it; if (p <= 0) p = b; }
+          else { p = prKeep; }
+          if (p > b) p = b;
+          b -= p; intNew += it; monthsNew++;
+        }
+      }
+      return { saved: Math.max(0, restIntBase - intNew), shorten: Math.max(0, (n - k) - monthsNew), bal: bal };
+    }
+  };
+  /* ===== CALC:END ===== */
+
+  var MODE_LABEL = { equal: "원리금균등", principal: "원금균등", bullet: "만기일시" };
+
+  function calc(){
+    var P = num($("amount").value) * 10000;
+    var rate = num($("rate").value);
+    var n = Math.round(num($("months").value) * 12);
+    var mode = $("mode").value;
+    var res = CALC.schedule(mode, P, rate, n);
+    $("modeName").textContent = MODE_LABEL[mode] || "";
+
+    if (!res.rows.length){
+      $("payBig").textContent = "-"; $("firstPay").textContent = "-"; $("maxPay").textContent = "-";
+      $("totalInt").textContent = "-"; $("totalPay").textContent = "-"; $("intShare").textContent = "-";
+      $("cmp").innerHTML = ""; $("stress").innerHTML = ""; $("yearly").innerHTML = "";
+      return;
+    }
+
+    var maxPay = 0, first = res.rows[0].pay, i;
+    for (i = 0; i < res.rows.length; i++) if (res.rows[i].pay > maxPay) maxPay = res.rows[i].pay;
+
+    if (mode === "equal"){
+      $("payBig").innerHTML = comma(first) + "<small>원</small>";
+      $("payKey").textContent = "매달 같은 금액";
+    } else if (mode === "principal"){
+      $("payBig").innerHTML = comma(res.totalPay / n) + "<small>원</small>";
+      $("payKey").textContent = "월 평균 납입액 (첫 달 최대)";
+    } else {
+      $("payBig").innerHTML = comma(first) + "<small>원</small>";
+      $("payKey").textContent = "매달 이자만, 만기에 원금";
+    }
+
+    $("firstPay").innerHTML = comma(first) + "<small>원</small>";
+    $("maxPay").innerHTML = comma(maxPay) + "<small>원</small>";
+    $("totalInt").innerHTML = comma(res.totalInt) + "<small>원</small>";
+    $("totalPay").innerHTML = comma(res.totalPay) + "<small>원</small>";
+    $("intShare").innerHTML = (res.totalPay > 0 ? (res.totalInt / res.totalPay * 100).toFixed(1) : "0") + "<small>%</small>";
+
+    /* 세 방식 비교 */
+    var modes = ["equal", "principal", "bullet"], h = "";
+    for (i = 0; i < modes.length; i++){
+      var mm = modes[i], rr = CALC.schedule(mm, P, rate, n);
+      h += "<tr><td>" + MODE_LABEL[mm] + (mm === mode ? " ●" : "") + "</td><td>" + comma(rr.rows[0].pay) + "</td><td>" + big(rr.totalInt) + "원</td></tr>";
+    }
+    $("cmp").innerHTML = h;
+
+    /* 금리 스트레스 */
+    var moves = [0.5, 1.0, 1.5], hs = "";
+    var basePay = mode === "principal" ? first : first;
+    for (i = 0; i < moves.length; i++){
+      var rr2 = CALC.schedule(mode, P, rate + moves[i], n);
+      var p2 = mode === "principal" ? rr2.rows[0].pay : rr2.rows[0].pay;
+      hs += "<tr><td>+" + moves[i].toFixed(1) + "%p (" + (rate + moves[i]).toFixed(2) + "%)</td><td>" + comma(p2) +
+        "</td><td>+" + comma(p2 - basePay) + "</td></tr>";
+    }
+    $("stress").innerHTML = hs;
+
+    /* 연도별 표 */
+    var hy = "", accPay = 0, accInt = 0, accPr = 0, y = 1;
+    for (i = 0; i < res.rows.length; i++){
+      accPay += res.rows[i].pay; accInt += res.rows[i].int; accPr += res.rows[i].pr;
+      if ((i + 1) % 12 === 0 || i === res.rows.length - 1){
+        hy += "<tr><td>" + y + "년</td><td>" + comma(accPay / 10000) + "만</td><td>" + comma(accInt / 10000) +
+          "만</td><td>" + comma(accPr / 10000) + "만</td><td>" + comma(res.rows[i].bal / 10000) + "만</td></tr>";
+        y++; accPay = 0; accInt = 0; accPr = 0;
+      }
+    }
+    $("yearly").innerHTML = hy;
+
+    /* 중도상환 */
+    var atMonth = Math.min(Math.round(num($("extraAt").value) * 12), Math.max(1, n - 1));
+    var ex = CALC.extra(mode, P, rate, n, atMonth, num($("extraAmt").value) * 10000);
+    if (ex){
+      $("saveInt").innerHTML = big(ex.saved) + "원";
+      $("shorten").innerHTML = ex.shorten > 0 ? ex.shorten + "<small>개월</small>" : "0<small>개월</small>";
+      $("balAt").innerHTML = big(ex.bal) + "원";
+    }
+  }
+
+  ["amount", "rate", "months", "mode", "extraAt", "extraAmt"].forEach(function(id){
+    $(id).addEventListener("input", calc);
+    $(id).addEventListener("change", calc);
+  });
+
+  calc();
+})();
+</script>
+</body>
+</html>

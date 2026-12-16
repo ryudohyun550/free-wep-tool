@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>만 나이·연금 수령 시기·복지 혜택 체크 – 큰 글씨</title>
+<meta name="description" content="생년월일로 만 나이와 다음 생일을 계산하고, 출생연도별 국민연금 수령 개시 나이와 조기·연기 수령액을 비교합니다. 기초연금·경로우대·무료 접종 등 복지 혜택 체크리스트는 큰 글씨로 보고 인쇄할 수 있습니다.">
+<style>
+html{font-size:16px}
+html[data-big="1"]{font-size:18px}
+html[data-big="2"]{font-size:20.5px}
+*{box-sizing:border-box}
+html,body{margin:0}
+:root{
+  --bg:#f7f5f0; --panel:#ffffff; --panel2:#f3f0e9; --ink:#1c1a15; --ink2:#413b31;
+  --muted:#7d7768; --line:#e5e0d5; --line2:#cfc8b8; --acc:#9a5b12; --acc2:#e0bd8a;
+  --ok:#1f7a4f; --bad:#b1342b; --warm:#a85a10;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#16130f; --panel:#1e1a15; --panel2:#26211a; --ink:#f2ece2; --ink2:#d3cabb;
+    --muted:#a49b8a; --line:#302a22; --line2:#423a2f; --acc:#e0a556; --acc2:#8a6a3c;
+    --ok:#6fca94; --bad:#f0837a; --warm:#e0a161; }
+}
+body{background:var(--bg);color:var(--ink);
+  font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  font-size:1rem;line-height:1.6;letter-spacing:-.005em;
+  padding:0 0 calc(2rem + env(safe-area-inset-bottom))}
+.wrap{max-width:880px;margin:0 auto;padding:0 .875rem}
+header{padding:1.1rem 0 .7rem;display:flex;flex-wrap:wrap;gap:.6rem;align-items:flex-start}
+header .hx{flex:1 1 18rem;min-width:0}
+.back{display:inline-block;font-size:.72rem;color:var(--muted);text-decoration:none;margin-bottom:.5rem}
+.back:hover{color:var(--acc)}
+.tag{display:inline-block;font-size:.7rem;letter-spacing:.12em;color:var(--acc);font-weight:700}
+h1{margin:.25rem 0 .2rem;font-size:1.5rem;line-height:1.25;letter-spacing:-.02em}
+.sub{margin:0;color:var(--muted);font-size:.85rem}
+.sizebar{display:flex;gap:.4rem;align-items:center;flex:0 0 auto;padding-top:.2rem}
+.sizebar span{font-size:.7rem;color:var(--muted);margin-right:.1rem}
+.sizebar button{font-family:inherit;border:1px solid var(--line2);background:var(--panel);color:var(--ink2);
+  border-radius:.35rem;cursor:pointer;padding:.3rem .55rem;font-weight:700;line-height:1}
+.sizebar button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
+.s0{font-size:.82rem}.s1{font-size:.95rem}.s2{font-size:1.1rem}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:.6rem;margin-bottom:.9rem;overflow:hidden}
+.panel-h{padding:.75rem .9rem .5rem;border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:.5rem;flex-wrap:wrap}
+.panel-h h2{margin:0;font-size:1rem;letter-spacing:-.01em}
+.panel-h em{font-style:normal;font-size:.72rem;color:var(--muted)}
+.panel-b{padding:.9rem}
+.field{display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:.5rem;align-items:center;margin-bottom:.55rem}
+.field label{font-size:.85rem;color:var(--ink2)}
+input[type=date],input[type=number]{font-family:inherit;font-size:1rem;color:var(--ink);background:var(--panel2);
+  border:1px solid var(--line2);border-radius:.4rem;padding:.55rem .6rem;width:100%;text-align:right;
+  font-variant-numeric:tabular-nums}
+input[type=date]{text-align:left}
+input:focus{outline:2px solid var(--acc2);outline-offset:0;border-color:var(--acc)}
+.big{text-align:center;padding:.4rem 0 .2rem}
+.big .v{font-size:2.6rem;font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.big .v small{font-size:1rem;font-weight:600;color:var(--muted);margin-left:.25rem}
+.big .k{font-size:.8rem;color:var(--muted);margin-top:.25rem}
+.readout{display:grid;gap:.15rem;margin-top:.5rem}
+.readout .r{display:flex;align-items:baseline;gap:.5rem;padding:.5rem 0;border-bottom:1px dotted var(--line2);font-size:.9rem}
+.readout .r:last-child{border-bottom:0}
+.readout .r span{color:var(--muted);flex:1}
+.readout .r b{font-variant-numeric:tabular-nums;font-size:1.05rem}
+.readout .r.hi b{color:var(--acc)}
+.hint{font-size:.75rem;color:var(--muted);line-height:1.55;margin:.55rem 0 0}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th,td{padding:.45rem .3rem;border-bottom:1px solid var(--line);text-align:right;vertical-align:middle}
+th:first-child,td:first-child{text-align:left}
+th{font-size:.72rem;color:var(--muted);font-weight:700}
+td{font-variant-numeric:tabular-nums}
+tr.now td{background:color-mix(in srgb,var(--acc) 8%,transparent);font-weight:700}
+ul.list{list-style:none;margin:0;padding:0}
+ul.list li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.6rem;align-items:flex-start;
+  padding:.6rem .1rem;border-bottom:1px solid var(--line)}
+ul.list li:last-child{border-bottom:0}
+ul.list input[type=checkbox]{width:1.35rem;height:1.35rem;margin:.15rem 0 0;accent-color:var(--acc);flex:0 0 auto}
+ul.list .n{font-size:.98rem;font-weight:600;line-height:1.35}
+ul.list .d{font-size:.78rem;color:var(--muted);line-height:1.45;margin-top:.15rem}
+.chip{font-size:.72rem;font-weight:700;padding:.2rem .45rem;border-radius:99px;white-space:nowrap;
+  border:1px solid var(--line2);color:var(--muted)}
+.chip.on{background:color-mix(in srgb,var(--ok) 15%,transparent);border-color:var(--ok);color:var(--ok)}
+.chip.soon{background:color-mix(in srgb,var(--warm) 12%,transparent);border-color:var(--warm);color:var(--warm)}
+.btns{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.8rem}
+button.b{font-family:inherit;font-size:.85rem;padding:.55rem .8rem;border-radius:.45rem;
+  border:1px solid var(--line2);background:var(--panel2);color:var(--ink);cursor:pointer}
+button.b.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+.msg{font-size:.82rem;padding:.6rem .75rem;border-radius:.4rem;margin-top:.7rem;background:var(--panel2);
+  border-left:3px solid var(--acc);color:var(--ink2)}
+.msg.ok{border-left-color:var(--ok)}
+.msg.bad{border-left-color:var(--bad)}
+.msg.warn{border-left-color:var(--warm)}
+footer{padding-top:.7rem;border-top:1px solid var(--line);font-size:.75rem;color:var(--muted);line-height:1.6}
+@media print{
+  html{font-size:15px}
+  body{background:#fff;color:#000;padding:0}
+  .noprint{display:none!important}
+  .panel{border:1px solid #999;break-inside:avoid}
+  .back{display:none}
+  .sizebar{display:none}
+  ul.list input[type=checkbox]{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="hx">
+    <a class="back noprint" href="../">← 무료 도구함</a>
+    <div class="tag">60대+ · 시니어</div>
+    <h1>만 나이·연금·복지 혜택 계산</h1>
+    <p class="sub">생년월일만 넣으면 만 나이와 연금 받을 나이, 받을 수 있는 혜택을 한 번에 확인합니다. 글씨를 크게 키워 인쇄할 수 있습니다.</p>
+  </div>
+  <div class="sizebar noprint" role="group" aria-label="글씨 크기">
+    <span>글씨</span>
+    <button type="button" class="s0" data-big="0" aria-pressed="false">가</button>
+    <button type="button" class="s1" data-big="1" aria-pressed="false">가+</button>
+    <button type="button" class="s2" data-big="2" aria-pressed="false">가++</button>
+  </div>
+</header>
+
+<section class="panel">
+  <div class="panel-h"><h2>만 나이</h2><em>2023년부터 만 나이로 통일</em></div>
+  <div class="panel-b">
+    <div class="field"><label for="birth">생년월일</label><input type="date" id="birth"></div>
+    <div class="big">
+      <div class="v" id="ageBig">-</div>
+      <div class="k" id="ageSub">생년월일을 넣어 주세요</div>
+    </div>
+    <div class="readout">
+      <div class="r"><span>다음 생일</span><b id="nextBday">-</b></div>
+      <div class="r"><span>출생연도 띠</span><b id="zodiac">-</b></div>
+      <div class="r"><span>국민연금 정상 수령 나이</span><b id="pensionAge">-</b></div>
+    </div>
+    <p class="hint">만 나이는 태어난 날을 0살로 보고 생일이 지날 때마다 한 살이 됩니다. 이 화면의 생년월일은 저장하지 않고 브라우저에서만 계산합니다.</p>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="panel-h"><h2>연금 수령 시기</h2><em>조기 · 정상 · 연기</em></div>
+  <div class="panel-b">
+    <div class="field"><label for="pension">예상 월 연금액</label><input type="number" id="pension" value="100" step="5" min="0"></div>
+    <div class="readout">
+      <div class="r hi"><span>정상 수령</span><b id="normal">-</b></div>
+    </div>
+    <table style="margin-top:.7rem">
+      <thead><tr><th>선택</th><th>받기 시작</th><th>월 금액</th><th>80세까지 누적</th></tr></thead>
+      <tbody id="pTable"></tbody>
+    </table>
+    <div class="msg" id="pMsg">생년월일과 예상 연금액을 넣으면 계산됩니다.</div>
+    <p class="hint">조기 수령은 1년당 6%씩(최대 30% 감액), 연기는 1년당 7.2%씩(최대 36% 증액) 평생 적용됩니다. 누적액은 물가상승·세금·건강보험료를 빼고 단순 합산한 값입니다. 가입기간 10년 이상, 조기 수령은 소득 조건이 있습니다.</p>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="panel-h"><h2>복지 혜택 체크리스트</h2><em id="eligiNote">나이에 맞는 항목을 표시합니다</em></div>
+  <div class="panel-b">
+    <ul class="list" id="benefits"></ul>
+    <div class="btns noprint">
+      <button type="button" class="b pri" id="printBtn">인쇄 / PDF로 저장</button>
+      <button type="button" class="b" id="clearBtn">체크 지우기</button>
+    </div>
+    <p class="hint noprint">체크한 항목은 이 브라우저에만 저장됩니다. 공용 기기에서는 '체크 지우기'를 눌러 주세요. 실제 대상 여부는 주민센터·국민연금공단(1355)·건강보험공단(1577-1000)에서 확인하세요.</p>
+  </div>
+</section>
+
+<footer>
+  <b>만 나이·연금·복지 혜택 계산</b> — 모든 계산은 이 브라우저에서만 합니다. 나이 기준과 금액은 2026년 제도 기준이며, 지자체 조례·소득 기준에 따라 달라질 수 있습니다.
+</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  function num(v){ var n = parseFloat(v); return isFinite(n) ? n : 0; }
+  function comma(n){ return Math.round(n).toLocaleString("ko-KR"); }
+
+  /* ===== CALC:START ===== */
+  var ZODIAC = ["쥐","소","호랑이","토끼","용","뱀","말","양","원숭이","닭","개","돼지"];
+  var CALC = {
+    parse: function(s){
+      if (!s) return null;
+      var p = String(s).split("-");
+      if (p.length !== 3) return null;
+      var y = +p[0], m = +p[1], d = +p[2];
+      if (!y || !m || !d) return null;
+      return new Date(y, m - 1, d);
+    },
+    fullAge: function(birth, today){
+      if (!birth) return null;
+      var a = today.getFullYear() - birth.getFullYear();
+      var before = (today.getMonth() < birth.getMonth()) ||
+        (today.getMonth() === birth.getMonth() && today.getDate() < birth.getDate());
+      return before ? a - 1 : a;
+    },
+    nextBirthday: function(birth, today){
+      if (!birth) return null;
+      var y = today.getFullYear();
+      var d = new Date(y, birth.getMonth(), birth.getDate());
+      var t = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+      if (d < t) d = new Date(y + 1, birth.getMonth(), birth.getDate());
+      return { date: d, days: Math.round((d - t) / 86400000) };
+    },
+    zodiac: function(year){ return ZODIAC[((year - 4) % 12 + 12) % 12]; },
+    /* 국민연금 노령연금 지급개시연령 */
+    pensionStart: function(year){
+      if (year <= 1952) return 60;
+      if (year <= 1956) return 61;
+      if (year <= 1960) return 62;
+      if (year <= 1964) return 63;
+      if (year <= 1968) return 64;
+      return 65;
+    },
+    /* 조기 -5년(연 6% 감액), 연기 +5년(연 7.2% 가산) */
+    option: function(base, startAge, shift){
+      var monthly = shift < 0 ? base * (1 + 0.06 * shift) : base * (1 + 0.072 * shift);
+      return { startAge: startAge + shift, monthly: monthly };
+    },
+    cumulative: function(monthly, startAge, untilAge){
+      var years = Math.max(0, untilAge - startAge);
+      return monthly * 12 * years;
+    }
+  };
+  /* ===== CALC:END ===== */
+
+  function eokText(wonVal){
+    var v = Math.round(wonVal / 10000); /* 만원 단위 */
+    if (v >= 10000){
+      var eok = Math.floor(v / 10000), rest = v % 10000;
+      return eok + "억" + (rest ? " " + comma(rest) + "만" : "") + "원";
+    }
+    return comma(v) + "만원";
+  }
+
+  var birth = null, age = null, startAge = null;
+
+  function calcAge(){
+    var b = CALC.parse($("birth").value);
+    birth = b;
+    if (!b){
+      $("ageBig").textContent = "-"; $("ageSub").textContent = "생년월일을 넣어 주세요";
+      $("nextBday").textContent = "-"; $("zodiac").textContent = "-"; $("pensionAge").textContent = "-";
+      age = null; drawBenefits(); calcPension(); return;
+    }
+    var today = new Date();
+    age = CALC.fullAge(b, today);
+    $("ageBig").innerHTML = age + "<small>세</small>";
+    $("ageSub").textContent = "만 " + age + "세 · " + today.getFullYear() + "년 기준";
+    var nb = CALC.nextBirthday(b, today);
+    var wd = ["일","월","화","수","목","금","토"][nb.date.getDay()];
+    $("nextBday").textContent = nb.days === 0 ? "오늘 생신입니다 🎉" :
+      (nb.date.getMonth() + 1) + "월 " + nb.date.getDate() + "일 (" + wd + ") · " + nb.days + "일 남음";
+    $("zodiac").textContent = b.getFullYear() + "년 · " + CALC.zodiac(b.getFullYear()) + "띠";
+    startAge = CALC.pensionStart(b.getFullYear());
+    $("pensionAge").textContent = startAge + "세";
+    drawBenefits(); calcPension();
+  }
+
+  function calcPension(){
+    var base = num($("pension").value) * 10000;
+    var tbody = $("pTable"), msg = $("pMsg");
+    if (!birth || !(base > 0)){
+      $("normal").textContent = "-";
+      tbody.innerHTML = "";
+      msg.className = "msg";
+      msg.textContent = !birth ? "생년월일을 넣으면 받을 나이를 계산합니다." : "예상 월 연금액을 넣어 주세요.";
+      return;
+    }
+    var n = CALC.option(base, startAge, 0);
+    $("normal").innerHTML = "만 " + n.startAge + "세부터 월 " + comma(base) + "원";
+
+    var rows = [
+      { label: "5년 조기 (−30%)", shift: -5, cls: "" },
+      { label: "3년 조기 (−18%)", shift: -3, cls: "" },
+      { label: "정상 수령", shift: 0, cls: "now" },
+      { label: "3년 연기 (+21.6%)", shift: 3, cls: "" },
+      { label: "5년 연기 (+36%)", shift: 5, cls: "" }
+    ];
+    var h = "", i, o;
+    for (i = 0; i < rows.length; i++){
+      o = CALC.option(base, startAge, rows[i].shift);
+      h += '<tr class="' + rows[i].cls + '"><td>' + rows[i].label + "</td><td>만 " + o.startAge + "세</td><td>" +
+        comma(o.monthly) + "원</td><td>" + eokText(CALC.cumulative(o.monthly, o.startAge, 80)) + "</td></tr>";
+    }
+    tbody.innerHTML = h;
+
+    var be = Math.round(startAge + 11.7);
+    var be2 = Math.round(startAge + 18.9);
+    msg.className = "msg";
+    msg.textContent = "단순 계산으로는 " + be + "세보다 오래 받으면 정상 수령이 5년 조기보다 유리해지고, " +
+      be2 + "세보다 오래 받으면 5년 연기가 정상 수령보다 유리해집니다. 건강과 생활비를 함께 보세요.";
+  }
+
+  var BENEFITS = [
+    { id: "b1", n: "기초연금", a: 65, d: "만 65세 이상·소득인정액 기준 충족 시 월 연금 지급. 주민센터 신청." },
+    { id: "b2", n: "노인장기요양보험", a: 65, d: "거동이 불편할 때 방문요양·주간보호·요양시설 이용. 국민건강보험공단에 신청." },
+    { id: "b3", n: "지하철·버스 경로우대", a: 65, d: "만 65세 이상 무임 승차(지자체·수도권 기준). 신분증 지참." },
+    { id: "b4", n: "독감 예방접종 무료", a: 65, d: "가을~겨울 위탁의료기관에서 무료 접종." },
+    { id: "b5", n: "노인일자리·사회활동 지원", a: 65, d: "공익활동·시장형 일자리 신청. 노인일자리 수행기관 문의." },
+    { id: "b6", n: "치매 조기검진", a: 60, d: "치매안심센터에서 무료 선별검사, 필요하면 정밀검사 연계." },
+    { id: "b7", n: "국가 건강검진", a: 20, d: "출생연도 짝수·홀수 해에 무료 검진. 건강보험공단 안내문 확인." },
+    { id: "b8", n: "고혈압·당뇨 등록 관리", a: 30, d: "보건소 등록 시 상담·검사비 지원(지자체별 차이)." },
+    { id: "b9", n: "주민센터 복지 상담", a: 0, d: "생활이 어려우면 긴급복지·차상위·에너지 지원을 상담. 본인 또는 가족이 신청." }
+  ];
+
+  var STORE = "freetools_senior_check_v1";
+  function loadChecks(){
+    try { return JSON.parse(localStorage.getItem(STORE) || "{}") || {}; } catch (e){ return {}; }
+  }
+  function saveChecks(o){
+    try { localStorage.setItem(STORE, JSON.stringify(o)); } catch (e){}
+  }
+
+  function drawBenefits(){
+    var checks = loadChecks();
+    var h = "";
+    for (var i = 0; i < BENEFITS.length; i++){
+      var b = BENEFITS[i];
+      var on = age !== null && age >= b.a;
+      var soon = age !== null && !on && (b.a - age) <= 10;
+      var chip = b.a === 0 ? '<span class="chip on">누구나</span>' :
+        (on ? '<span class="chip on">대상</span>' :
+          (soon ? '<span class="chip soon">만 ' + b.a + "세부터</span>" : '<span class="chip">만 ' + b.a + "세부터</span>"));
+      h += '<li><input type="checkbox" id="' + b.id + '" data-c="' + b.id + '"' + (checks[b.id] ? " checked" : "") + '>' +
+        '<label for="' + b.id + '" style="cursor:pointer"><div class="n">' + b.n + '</div><div class="d">' + b.d + "</div></label>" +
+        chip + "</li>";
+    }
+    $("benefits").innerHTML = h;
+    $("eligiNote").textContent = age === null ? "나이에 맞는 항목을 표시합니다" : "만 " + age + "세 기준";
+  }
+
+  $("benefits").addEventListener("change", function(e){
+    var t = e.target;
+    if (!t || t.type !== "checkbox") return;
+    var o = loadChecks();
+    if (t.checked) o[t.getAttribute("data-c")] = 1; else delete o[t.getAttribute("data-c")];
+    saveChecks(o);
+  });
+
+  $("printBtn").addEventListener("click", function(){ window.print(); });
+  $("clearBtn").addEventListener("click", function(){
+    saveChecks({});
+    var boxes = $("benefits").querySelectorAll("input[type=checkbox]");
+    for (var i = 0; i < boxes.length; i++) boxes[i].checked = false;
+  });
+
+  /* 글씨 크기 */
+  function setBig(v){
+    document.documentElement.setAttribute("data-big", v);
+    var bs = document.querySelectorAll(".sizebar button");
+    for (var i = 0; i < bs.length; i++){
+      bs[i].setAttribute("aria-pressed", bs[i].getAttribute("data-big") === String(v) ? "true" : "false");
+    }
+    try { localStorage.setItem(STORE + "_size", v); } catch (e){}
+  }
+  (function initBig(){
+    var v = "0";
+    try { v = localStorage.getItem(STORE + "_size") || "0"; } catch (e){}
+    if (["0", "1", "2"].indexOf(v) < 0) v = "0";
+    setBig(v);
+  })();
+  var sb = document.querySelectorAll(".sizebar button");
+  for (var i = 0; i < sb.length; i++){
+    sb[i].addEventListener("click", function(){ setBig(this.getAttribute("data-big")); });
+  }
+
+  $("birth").addEventListener("input", calcAge);
+  $("pension").addEventListener("input", calcPension);
+
+  calcAge(); calcPension();
+})();
+</script>
+</body>
+</html>

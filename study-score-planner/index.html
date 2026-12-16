@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>내신·시험 공부 계획 계산기 – 중·고등학생용</title>
+<meta name="description" content="과목별 이수단위와 석차등급으로 내신 가중 평균을 내고, 목표 등급까지 남은 과목에 필요한 등급을 역산합니다. 시험 날짜와 하루 공부 시간으로 과목별 공부 시간 배분, 발표 시간과 대본 글자수까지 계산합니다.">
+<style>
+:root{
+  --bg:#f5f4f7; --grid:rgba(80,60,140,.06); --panel:#ffffff; --panel2:#f2f1f6; --ink:#1a1726;
+  --ink2:#3f3a52; --muted:#7b7590; --line:#e0dde7; --line2:#c9c5d4; --acc:#4f46e5; --acc2:#a5a0f2;
+  --warm:#b4530b; --ok:#1f7a4f; --bad:#b1342b;
+  --f-body:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --f-num:"Barlow Condensed","JetBrains Mono",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#12111a; --grid:rgba(170,160,255,.05); --panel:#1a1824; --panel2:#221f2e; --ink:#ece9f5;
+    --ink2:#c8c3d8; --muted:#928ca8; --line:#2b2838; --line2:#3b3749; --acc:#8b84f5; --acc2:#b7b2f8;
+    --warm:#e8a35e; --ok:#5fca94; --bad:#f0837a; }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:
+    linear-gradient(var(--grid) 1px, transparent 1px) 0 0/22px 22px,
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0/22px 22px,
+    var(--bg);
+  color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5;
+  padding:0 0 calc(32px + env(safe-area-inset-bottom))}
+.wrap{max-width:900px;margin:0 auto;padding:0 14px}
+header{padding:20px 0 14px}
+.back{display:inline-block;font-family:var(--f-mono);font-size:10.5px;color:var(--muted);text-decoration:none;margin-bottom:10px}
+.back:hover{color:var(--acc)}
+.tag{display:inline-flex;align-items:center;gap:7px;font-family:var(--f-mono);font-size:10px;
+  letter-spacing:.16em;color:var(--acc);text-transform:uppercase}
+.tag s{display:block;width:26px;height:2px;background:var(--acc);text-decoration:none}
+h1{margin:8px 0 2px;font-size:24px;letter-spacing:-.015em}
+.sub{margin:0;color:var(--muted);font-size:12.5px}
+.panels{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start}
+@media (max-width:780px){ .panels{grid-template-columns:minmax(0,1fr)} }
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:4px;position:relative;margin-bottom:14px}
+.panel::before{content:attr(data-no);position:absolute;top:-9px;left:12px;background:var(--bg);
+  padding:0 6px;font-family:var(--f-mono);font-size:9.5px;letter-spacing:.14em;color:var(--muted)}
+.panel-b{padding:16px 14px 14px}
+h2{margin:0 0 10px;font-size:13.5px;letter-spacing:.01em;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+h2 em{font-style:normal;font-family:var(--f-mono);font-size:9.5px;letter-spacing:.1em;color:var(--muted);
+  text-transform:uppercase;font-weight:400}
+.field{display:grid;grid-template-columns:88px minmax(0,1fr) 52px;gap:7px;align-items:center;margin-bottom:8px}
+.field label{font-size:11.5px;color:var(--muted)}
+.field .u{font-family:var(--f-mono);font-size:10.5px;color:var(--muted);text-align:left}
+input,select{font-family:var(--f-mono);font-size:15px;color:var(--ink);background:var(--panel2);
+  border:1px solid var(--line2);border-radius:3px;padding:8px 9px;width:100%;text-align:right;
+  font-variant-numeric:tabular-nums}
+input[type=text],select{text-align:left}
+input[type=date]{text-align:left;font-size:13.5px}
+input:focus,select:focus{outline:2px solid var(--acc2);outline-offset:0;border-color:var(--acc)}
+.hd{display:grid;grid-template-columns:minmax(0,1fr) 66px 66px 28px;gap:6px;margin:0 0 5px}
+.hd span{font-family:var(--f-mono);font-size:9.5px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;text-align:right}
+.hd span:first-child{text-align:left}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 66px 66px 28px;gap:6px;margin-bottom:6px}
+.row input{padding:7px 8px;font-size:14px}
+.del{border:1px solid var(--line2);background:var(--panel2);color:var(--muted);border-radius:3px;
+  font-size:14px;line-height:1;cursor:pointer;padding:0;height:100%}
+.del:hover{color:var(--bad);border-color:var(--bad)}
+.brk{border:0;border-top:1px dashed var(--line2);margin:13px 0 11px}
+.readout{display:grid;gap:6px;margin-top:12px}
+.readout .r{display:flex;align-items:baseline;gap:8px;padding:7px 0;border-bottom:1px dotted var(--line2)}
+.readout .r:last-child{border-bottom:0}
+.readout .r span{font-size:11.5px;color:var(--muted);flex:1}
+.readout .r b{font-family:var(--f-num);font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+.readout .r b small{font-family:var(--f-body);font-size:11px;color:var(--muted);font-weight:400;margin-left:3px}
+.readout .r.hi b{color:var(--acc)}
+.readout .r.warm b{color:var(--warm)}
+.big{text-align:center;padding:6px 0 2px}
+.big .v{font-family:var(--f-num);font-size:40px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.big .v small{font-size:14px;font-family:var(--f-body);color:var(--muted);font-weight:400;margin-left:3px}
+.big .k{font-family:var(--f-mono);font-size:10px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;margin-top:4px}
+.hint{font-size:10.5px;color:var(--muted);line-height:1.55;margin:8px 0 0}
+.msg{font-size:12px;padding:8px 10px;border-radius:3px;margin-top:10px;background:var(--panel2);
+  border-left:3px solid var(--acc);color:var(--ink2)}
+.msg.ok{border-left-color:var(--ok)}
+.msg.bad{border-left-color:var(--bad)}
+.msg.warn{border-left-color:var(--warm)}
+.btns{display:flex;gap:7px;margin-top:11px;flex-wrap:wrap}
+button{font-family:inherit;font-size:12px;padding:8px 11px;border-radius:3px;border:1px solid var(--line2);
+  background:var(--panel2);color:var(--ink);cursor:pointer}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+button:active{transform:translateY(1px)}
+table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:2px}
+th,td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left;color:var(--ink2)}
+th{font-size:9.5px;letter-spacing:.06em;color:var(--muted);font-weight:600;text-transform:uppercase}
+td{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+footer{margin:6px 0 0;padding-top:11px;border-top:1px solid var(--line);
+  font-size:11px;color:var(--muted);line-height:1.6}
+footer b{color:var(--ink2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="back" href="../">← 무료 도구함</a>
+  <span class="tag"><s></s>10대 · 학생</span>
+  <h1>내신·공부 계획 계산기</h1>
+  <p class="sub">단위수와 등급으로 내신 평균을 내고, 목표까지 필요한 등급과 남은 기간 공부 시간을 나눕니다. 발표 대본 길이도 확인.</p>
+</header>
+
+<div class="panels">
+  <section class="panel" data-no="01 내신">
+    <div class="panel-b">
+      <h2>내신 가중 평균 <em>석차등급 기준</em></h2>
+      <div class="hd"><span>과목</span><span>단위수</span><span>등급</span><span></span></div>
+      <div id="rows"></div>
+      <div class="btns"><button type="button" id="addSub">+ 과목 추가</button></div>
+      <div class="big" style="margin-top:12px">
+        <div class="v" id="avgBig">-</div>
+        <div class="k">총 <span id="unitSum">0</span>단위 가중 평균</div>
+      </div>
+      <p class="hint">석차등급(1~9등급)에 이수단위를 곱해 더한 뒤 총 단위수로 나눕니다. 학교마다 1등급 인원 비율이 달라 실제 내신 등급과는 조금 다를 수 있습니다.</p>
+    </div>
+  </section>
+
+  <section class="panel" data-no="02 목표">
+    <div class="panel-b">
+      <h2>목표까지 역산 <em>남은 과목</em></h2>
+      <div class="field"><label for="target">목표 평균</label><input type="number" id="target" value="2" step="0.1" min="1" max="9"><span class="u">등급</span></div>
+      <div class="field"><label for="restUnits">남은 단위수</label><input type="number" id="restUnits" value="6" step="1" min="0"><span class="u">단위</span></div>
+      <div class="readout">
+        <div class="r hi"><span>남은 과목에서 필요한 평균</span><b id="needAvg">-</b></div>
+        <div class="r"><span>전부 1등급이면 최종 평균</span><b id="bestAvg">-</b></div>
+        <div class="r"><span>전부 9등급이면 최종 평균</span><b id="worstAvg">-</b></div>
+      </div>
+      <div class="msg" id="needMsg">값을 넣으면 계산됩니다.</div>
+      <hr class="brk">
+      <h2>발표 시간 <em>대본 글자수</em></h2>
+      <div class="field"><label for="chars">대본 글자수</label><input type="number" id="chars" value="1200" step="50" min="0"><span class="u">자</span></div>
+      <div class="field"><label for="speed">말하는 속도</label>
+        <select id="speed">
+          <option value="240">느리게 (분당 240자)</option>
+          <option value="300" selected>보통 (분당 300자)</option>
+          <option value="360">빠르게 (분당 360자)</option>
+        </select><span class="u"></span></div>
+      <div class="readout">
+        <div class="r hi"><span>예상 발표 시간</span><b id="speakTime">-</b></div>
+        <div class="r"><span>3분 채우려면</span><b id="needChars">-<small>자</small></b></div>
+      </div>
+      <p class="hint">낭독 기준입니다. 문장이 길거나 숫자가 많으면 실제로는 더 느려집니다.</p>
+    </div>
+  </section>
+</div>
+
+<section class="panel" data-no="03 공부 계획">
+  <div class="panel-b">
+    <h2>시험 대비 공부 시간 배분 <em>남은 날 × 하루 시간 × 비중</em></h2>
+    <div class="panels" style="gap:16px">
+      <div>
+        <div class="field"><label for="exam">시험 첫날</label><input type="date" id="exam"><span class="u"></span></div>
+        <div class="field"><label for="perDay">하루 공부</label><input type="number" id="perDay" value="3" step="0.5" min="0" max="16"><span class="u">시간</span></div>
+        <div class="hd" style="grid-template-columns:minmax(0,1fr) 70px 28px"><span>과목</span><span>비중 %</span><span></span></div>
+        <div id="planRows"></div>
+        <div class="btns"><button type="button" id="addPlan">+ 과목 추가</button></div>
+      </div>
+      <div>
+        <div class="readout" style="margin-top:0">
+          <div class="r"><span>남은 날 (오늘 포함)</span><b id="daysLeft">-</b></div>
+          <div class="r hi"><span>쓸 수 있는 총 시간</span><b id="totalH">-</b></div>
+        </div>
+        <table>
+          <thead><tr><th>과목</th><th>비중</th><th>총 시간</th><th>하루</th></tr></thead>
+          <tbody id="planOut"></tbody>
+        </table>
+        <div class="msg" id="planMsg">시험 날짜를 넣으면 남은 날짜와 과목별 시간이 계산됩니다.</div>
+      </div>
+    </div>
+    <p class="hint">비중은 취약한 과목에 크게 주세요. 합이 100이 아니어도 입력한 비율대로 나눕니다. 하루 계획은 총 시간을 남은 날로 나눈 값입니다.</p>
+  </div>
+</section>
+
+<footer>
+  <b>내신·공부 계획 계산기</b> — 모든 계산은 이 브라우저에서만 합니다. 내신 = Σ(단위수×등급) ÷ Σ(단위수), 발표 시간 = 글자수 ÷ 분당 글자수. 입력한 성적은 저장하거나 전송하지 않습니다.
+</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+  function num(v){ var n = parseFloat(v); return isFinite(n) ? n : 0; }
+  function f2(x){ return (Math.round(x * 100) / 100).toFixed(2); }
+  function f1(x){ return (Math.round(x * 10) / 10).toFixed(1); }
+  function hms(sec){
+    sec = Math.max(0, Math.round(sec));
+    var m = Math.floor(sec / 60), s = sec % 60;
+    if (m >= 60) return Math.floor(m / 60) + "시간 " + (m % 60) + "분";
+    return m + "분 " + s + "초";
+  }
+
+  /* ===== CALC:START ===== */
+  var CALC = {
+    weighted: function(list){
+      var u = 0, g = 0;
+      for (var i = 0; i < list.length; i++){
+        var w = num(list[i].u), gr = num(list[i].g);
+        if (w <= 0 || gr <= 0) continue;
+        u += w; g += w * gr;
+      }
+      return { units: u, sum: g, avg: u > 0 ? g / u : 0 };
+    },
+    need: function(units, sum, target, rest){
+      if (rest <= 0) return null;
+      return (target * (units + rest) - sum) / rest;
+    },
+    finalAvg: function(units, sum, rest, grade){
+      if (units + rest <= 0) return 0;
+      return (sum + rest * grade) / (units + rest);
+    },
+    speechSec: function(chars, perMin){
+      if (!(perMin > 0)) return 0;
+      return num(chars) / perMin * 60;
+    },
+    charsFor: function(minutes, perMin){ return Math.round(num(minutes) * num(perMin)); },
+    daysUntil: function(dateStr, today){
+      if (!dateStr) return null;
+      var p = String(dateStr).split("-");
+      if (p.length !== 3) return null;
+      var a = new Date(+p[0], +p[1] - 1, +p[2]);
+      var b = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+      return Math.round((a - b) / 86400000);
+    }
+  };
+  /* ===== CALC:END ===== */
+
+  /* ---- 01 내신 ---- */
+  var SUBS = [
+    { n:"국어", u:4, g:2 },
+    { n:"영어", u:4, g:2 },
+    { n:"수학", u:4, g:3 },
+    { n:"한국사", u:3, g:1 },
+    { n:"통합과학", u:3, g:2 }
+  ];
+
+  function drawSubs(){
+    var h = "";
+    for (var i = 0; i < SUBS.length; i++){
+      h += '<div class="row">' +
+        '<input type="text" data-i="' + i + '" data-k="n" value="' + esc(SUBS[i].n) + '" aria-label="과목 이름 ' + (i + 1) + '">' +
+        '<input type="number" data-i="' + i + '" data-k="u" value="' + SUBS[i].u + '" min="0" max="40" step="1" aria-label="단위수">' +
+        '<input type="number" data-i="' + i + '" data-k="g" value="' + SUBS[i].g + '" min="1" max="9" step="0.1" aria-label="석차등급">' +
+        '<button type="button" class="del" data-del="' + i + '" aria-label="과목 삭제">×</button>' +
+        '</div>';
+    }
+    $("rows").innerHTML = h;
+  }
+
+  $("rows").addEventListener("input", function(e){
+    var t = e.target;
+    if (!t || !t.getAttribute) return;
+    var i = +t.getAttribute("data-i"), k = t.getAttribute("data-k");
+    if (isNaN(i) || !k || !SUBS[i]) return;
+    SUBS[i][k] = (k === "n") ? t.value : num(t.value);
+    calcScore();
+  });
+  $("rows").addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest("button[data-del]") : null;
+    if (!b) return;
+    var i = +b.getAttribute("data-del");
+    if (SUBS.length <= 1) return;
+    SUBS.splice(i, 1);
+    drawSubs(); calcScore();
+  });
+  $("addSub").addEventListener("click", function(){
+    SUBS.push({ n:"", u:2, g:2 });
+    drawSubs(); calcScore();
+  });
+
+  function calcScore(){
+    var w = CALC.weighted(SUBS);
+    $("unitSum").textContent = w.units;
+    $("avgBig").innerHTML = w.units > 0 ? f2(w.avg) + '<small>등급</small>' : "-";
+    var target = num($("target").value), rest = num($("restUnits").value);
+    var need = CALC.need(w.units, w.sum, target, rest);
+    var msg = $("needMsg");
+    if (w.units <= 0){ $("needAvg").textContent = "-"; $("bestAvg").textContent = "-"; $("worstAvg").textContent = "-";
+      msg.className = "msg"; msg.textContent = "과목과 단위수를 넣으면 계산됩니다."; return; }
+    $("bestAvg").innerHTML = rest > 0 ? f2(CALC.finalAvg(w.units, w.sum, rest, 1)) + '<small>등급</small>' : "-";
+    $("worstAvg").innerHTML = rest > 0 ? f2(CALC.finalAvg(w.units, w.sum, rest, 9)) + '<small>등급</small>' : "-";
+    if (need === null){
+      $("needAvg").textContent = "-";
+      msg.className = "msg"; msg.textContent = "남은 단위수를 1 이상으로 넣어 주세요.";
+      return;
+    }
+    $("needAvg").innerHTML = f2(need) + '<small>등급</small>';
+    if (need <= 1){
+      msg.className = "msg ok";
+      msg.textContent = "남은 과목에서 1등급만 받아도 목표(" + f1(target) + "등급)를 넘깁니다. 이미 여유가 있어요.";
+    } else if (need > 9){
+      msg.className = "msg bad";
+      msg.textContent = "남은 과목을 모두 1등급 받아도 목표에 닿지 않습니다. 목표를 " + f2(CALC.finalAvg(w.units, w.sum, rest, 1)) + "등급 안팎으로 조정하거나 단위수를 늘려 보세요.";
+    } else if (need >= 8){
+      msg.className = "msg warn";
+      msg.textContent = "남은 과목 평균 " + f2(need) + "등급이 필요합니다. 거의 9등급까지 허용되는 빠듯한 조건이에요.";
+    } else {
+      msg.className = "msg ok";
+      msg.textContent = "남은 " + rest + "단위에서 평균 " + f2(need) + "등급을 받으면 최종 " + f2(target) + "등급이 됩니다.";
+    }
+  }
+
+  /* ---- 02 발표 ---- */
+  function calcSpeech(){
+    var chars = num($("chars").value), sp = num($("speed").value) || 300;
+    var sec = CALC.speechSec(chars, sp);
+    $("speakTime").innerHTML = chars > 0 ? hms(sec) : "-";
+    $("needChars").innerHTML = CALC.charsFor(3, sp) + "<small>자</small>";
+  }
+
+  /* ---- 03 공부 계획 ---- */
+  var PLAN = [
+    { n:"국어", w:30 },
+    { n:"영어", w:30 },
+    { n:"수학", w:40 }
+  ];
+
+  function drawPlan(){
+    var h = "";
+    for (var i = 0; i < PLAN.length; i++){
+      h += '<div class="row" style="grid-template-columns:minmax(0,1fr) 70px 28px">' +
+        '<input type="text" data-pi="' + i + '" data-pk="n" value="' + esc(PLAN[i].n) + '" aria-label="계획 과목 이름">' +
+        '<input type="number" data-pi="' + i + '" data-pk="w" value="' + PLAN[i].w + '" min="0" max="100" step="5" aria-label="비중 퍼센트">' +
+        '<button type="button" class="del" data-pdel="' + i + '" aria-label="과목 삭제">×</button>' +
+        '</div>';
+    }
+    $("planRows").innerHTML = h;
+  }
+
+  $("planRows").addEventListener("input", function(e){
+    var t = e.target;
+    if (!t || !t.getAttribute) return;
+    var i = +t.getAttribute("data-pi"), k = t.getAttribute("data-pk");
+    if (isNaN(i) || !k || !PLAN[i]) return;
+    PLAN[i][k] = (k === "n") ? t.value : num(t.value);
+    calcPlan();
+  });
+  $("planRows").addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest("button[data-pdel]") : null;
+    if (!b) return;
+    if (PLAN.length <= 1) return;
+    PLAN.splice(+b.getAttribute("data-pdel"), 1);
+    drawPlan(); calcPlan();
+  });
+  $("addPlan").addEventListener("click", function(){
+    PLAN.push({ n:"", w:10 });
+    drawPlan(); calcPlan();
+  });
+
+  function calcPlan(){
+    var d = CALC.daysUntil($("exam").value, new Date());
+    var perDay = num($("perDay").value);
+    var msg = $("planMsg");
+    var wsum = 0, i;
+    for (i = 0; i < PLAN.length; i++) wsum += num(PLAN[i].w);
+    if (d === null){
+      $("daysLeft").textContent = "-"; $("totalH").textContent = "-";
+      $("planOut").innerHTML = "";
+      msg.className = "msg"; msg.textContent = "시험 첫날 날짜를 넣으면 남은 날짜와 과목별 시간이 계산됩니다.";
+      return;
+    }
+    $("daysLeft").innerHTML = d > 0 ? d + '<small>일</small>' : (d === 0 ? '오늘' : '지난 날짜');
+    if (d <= 0 || perDay <= 0 || wsum <= 0){
+      $("totalH").textContent = "-";
+      $("planOut").innerHTML = "";
+      msg.className = "msg warn";
+      msg.textContent = d < 0 ? "이미 지난 날짜입니다. 시험 날짜를 다시 확인해 주세요." :
+        (perDay <= 0 ? "하루 공부 시간을 1시간 이상으로 넣어 주세요." : "과목 비중을 하나 이상 넣어 주세요.");
+      return;
+    }
+    var total = d * perDay;
+    $("totalH").innerHTML = (Math.round(total * 10) / 10) + '<small>시간</small>';
+    var h = "";
+    for (i = 0; i < PLAN.length; i++){
+      var share = num(PLAN[i].w) / wsum;
+      if (share <= 0) continue;
+      var t = total * share, dayMin = Math.round(perDay * share * 60);
+      h += "<tr><td>" + esc(PLAN[i].n || "과목 " + (i + 1)) + "</td><td>" + Math.round(num(PLAN[i].w) / wsum * 100) + "%</td><td>" +
+        (Math.round(t * 10) / 10) + "시간</td><td>" + Math.floor(dayMin / 60) + "시간 " + (dayMin % 60) + "분</td></tr>";
+    }
+    $("planOut").innerHTML = h;
+    msg.className = "msg ok";
+    msg.textContent = "오늘부터 시험 전날까지 " + d + "일, 하루 " + perDay + "시간씩이면 총 " + (Math.round(total * 10) / 10) + "시간입니다.";
+  }
+
+  ["target", "restUnits"].forEach(function(id){ $(id).addEventListener("input", calcScore); });
+  ["chars", "speed"].forEach(function(id){ $(id).addEventListener("input", calcSpeech); });
+  ["exam", "perDay"].forEach(function(id){ $(id).addEventListener("input", calcPlan); });
+
+  drawSubs(); drawPlan();
+  calcScore(); calcSpeech(); calcPlan();
+})();
+</script>
+</body>
+</html>

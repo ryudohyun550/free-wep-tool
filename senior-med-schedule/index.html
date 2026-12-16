@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>약 복용 시간표 만들기 – 큰 글씨 인쇄용</title>
+<meta name="description" content="먹는 약과 시간(아침·점심·저녁·취침)을 넣으면 한 장으로 인쇄되는 복용표를 만듭니다. 큰 글씨로 볼 수 있고, 부모님 냉장고에 붙일 표로 바로 출력됩니다.">
+<style>
+html{font-size:16px}
+html[data-big="1"]{font-size:18px}
+html[data-big="2"]{font-size:20.5px}
+*{box-sizing:border-box}
+html,body{margin:0}
+:root{
+  --bg:#f4f6f8; --panel:#ffffff; --panel2:#eef2f5; --ink:#161d24; --ink2:#3a4a56;
+  --muted:#6f7f8c; --line:#dfe6eb; --line2:#c6d2da; --acc:#1d6b8a; --acc2:#9cc7d8;
+  --ok:#1f7a4f; --bad:#b1342b; --warm:#a85a10;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#101519; --panel:#171f25; --panel2:#1e282f; --ink:#ecf2f6; --ink2:#c3d0da;
+    --muted:#8b9aa6; --line:#25313a; --line2:#34434e; --acc:#63b9d8; --acc2:#2e657a;
+    --ok:#5fca94; --bad:#f0837a; --warm:#e0a161; }
+}
+body{background:var(--bg);color:var(--ink);
+  font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  font-size:1rem;line-height:1.55;padding:0 0 calc(2rem + env(safe-area-inset-bottom))}
+.wrap{max-width:880px;margin:0 auto;padding:0 .875rem}
+header{padding:1.1rem 0 .7rem;display:flex;flex-wrap:wrap;gap:.6rem;align-items:flex-start}
+header .hx{flex:1 1 17rem;min-width:0}
+.back{display:inline-block;font-size:.72rem;color:var(--muted);text-decoration:none;margin-bottom:.5rem}
+.tag{display:inline-block;font-size:.7rem;letter-spacing:.12em;color:var(--acc);font-weight:700}
+h1{margin:.25rem 0 .2rem;font-size:1.5rem;line-height:1.25;letter-spacing:-.02em}
+.sub{margin:0;color:var(--muted);font-size:.85rem}
+.sizebar{display:flex;gap:.4rem;align-items:center;flex:0 0 auto;padding-top:.2rem}
+.sizebar span{font-size:.7rem;color:var(--muted)}
+.sizebar button{font-family:inherit;border:1px solid var(--line2);background:var(--panel);color:var(--ink2);
+  border-radius:.35rem;cursor:pointer;padding:.3rem .55rem;font-weight:700;line-height:1}
+.sizebar button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
+.s0{font-size:.82rem}.s1{font-size:.95rem}.s2{font-size:1.1rem}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:.6rem;margin-bottom:.9rem;overflow:hidden}
+.panel-h{padding:.75rem .9rem .5rem;border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:.5rem;flex-wrap:wrap}
+.panel-h h2{margin:0;font-size:1rem}
+.panel-h em{font-style:normal;font-size:.72rem;color:var(--muted)}
+.panel-b{padding:.9rem}
+.med{border:1px solid var(--line);border-radius:.5rem;padding:.6rem;margin-bottom:.55rem;background:var(--panel2)}
+.med-h{display:flex;gap:.4rem;align-items:center;margin-bottom:.45rem}
+.med-h input{flex:1;font-size:1.05rem;font-weight:700;background:var(--panel);border:1px solid var(--line2);
+  border-radius:.35rem;padding:.5rem .55rem;font-family:inherit;color:var(--ink)}
+.med-h .del{border:1px solid var(--line2);background:var(--panel);color:var(--muted);border-radius:.35rem;
+  width:2.2rem;height:2.2rem;font-size:1.1rem;line-height:1;cursor:pointer;flex:0 0 auto}
+.med-h .del:hover{color:var(--bad);border-color:var(--bad)}
+.med-row{display:flex;gap:.45rem;flex-wrap:wrap;align-items:center;margin-bottom:.45rem}
+.med-row label{font-size:.82rem;color:var(--muted);display:flex;gap:.3rem;align-items:center}
+.med-row input[type=text]{width:5.5rem;font-size:.95rem;background:var(--panel);border:1px solid var(--line2);
+  border-radius:.35rem;padding:.4rem .45rem;font-family:inherit;color:var(--ink)}
+.med-row input.wide{width:auto;flex:1;min-width:8rem}
+.times{display:flex;gap:.3rem;flex-wrap:wrap}
+.times label{border:1px solid var(--line2);background:var(--panel);border-radius:99px;padding:.32rem .6rem;
+  font-size:.85rem;color:var(--ink2);cursor:pointer;display:flex;gap:.3rem;align-items:center}
+.times input{width:1rem;height:1rem;accent-color:var(--acc)}
+.times label:has(input:checked){background:color-mix(in srgb,var(--acc) 14%,transparent);border-color:var(--acc);font-weight:700}
+input:focus{outline:2px solid var(--acc2);outline-offset:0}
+.btns{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.7rem}
+button.b{font-family:inherit;font-size:.88rem;padding:.55rem .85rem;border-radius:.45rem;
+  border:1px solid var(--line2);background:var(--panel2);color:var(--ink);cursor:pointer}
+button.b.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+.status{font-size:.78rem;color:var(--muted);margin-top:.5rem;min-height:1.2em}
+.hint{font-size:.75rem;color:var(--muted);line-height:1.55;margin:.55rem 0 0}
+table{width:100%;border-collapse:collapse;font-size:.82rem}
+th,td{border:1px solid var(--line);padding:.4rem .3rem;text-align:center;vertical-align:middle}
+th{background:var(--panel2);font-size:.76rem;font-weight:700;color:var(--ink2)}
+td.name{text-align:left;font-weight:700;font-size:.92rem}
+.mark{font-size:1.15rem;color:var(--acc);font-weight:800}
+.sheet-title{font-size:1.15rem;font-weight:800;margin:0 0 .2rem}
+.sheet-sub{font-size:.78rem;color:var(--muted);margin:0 0 .6rem}
+.timegrid{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.6rem}
+.timegrid label{font-size:.8rem;color:var(--muted);display:flex;gap:.3rem;align-items:center}
+.timegrid input[type=time]{font-family:inherit;font-size:.9rem;background:var(--panel2);border:1px solid var(--line2);
+  border-radius:.35rem;padding:.3rem .4rem;color:var(--ink)}
+.empty{font-size:.85rem;color:var(--muted);padding:.6rem 0}
+footer{padding-top:.7rem;border-top:1px solid var(--line);font-size:.75rem;color:var(--muted);line-height:1.6}
+@media print{
+  html{font-size:14px}
+  body{background:#fff;color:#000;padding:0}
+  .noprint{display:none!important}
+  .panel{border:1px solid #777;break-inside:avoid;margin:0}
+  .panel-h{border-bottom:1px solid #777}
+  th{background:#eee;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .mark{color:#000}
+  @page{margin:12mm}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="hx">
+    <a class="back noprint" href="../">← 무료 도구함</a>
+    <div class="tag">60대+ · 시니어</div>
+    <h1>약 복용 시간표</h1>
+    <p class="sub">먹는 약과 시간을 넣으면 한 장으로 인쇄됩니다. 부모님 집 냉장고에 붙여 두기 좋은 표.</p>
+  </div>
+  <div class="sizebar noprint" role="group" aria-label="글씨 크기">
+    <span>글씨</span>
+    <button type="button" class="s0" data-big="0" aria-pressed="false">가</button>
+    <button type="button" class="s1" data-big="1" aria-pressed="false">가+</button>
+    <button type="button" class="s2" data-big="2" aria-pressed="false">가++</button>
+  </div>
+</header>
+
+<section class="panel noprint">
+  <div class="panel-h"><h2>약 넣기</h2><em>이름 · 1회 용량 · 먹는 시간</em></div>
+  <div class="panel-b">
+    <div id="meds"></div>
+    <div class="btns">
+      <button type="button" class="b" id="addMed">+ 약 추가</button>
+      <button type="button" class="b" id="saveBtn">이 브라우저에 저장</button>
+      <button type="button" class="b" id="clearBtn">전부 지우기</button>
+      <button type="button" class="b pri" id="printBtn">인쇄 / PDF 저장</button>
+    </div>
+    <div class="status" id="status"></div>
+    <p class="hint">입력한 내용은 저장 버튼을 누를 때만 이 브라우저에 남고, 서버로 보내지 않습니다. 공용 컴퓨터에서는 저장하지 마세요. 약 이름·용량은 처방전이나 약봉투 그대로 적고, 헷갈리면 약사에게 확인하는 게 안전합니다.</p>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="panel-h"><h2>복용표</h2><em id="sheetCount">0개</em></div>
+  <div class="panel-b">
+    <p class="sheet-title">약 복용 시간표</p>
+    <p class="sheet-sub" id="sheetDate"></p>
+    <div class="timegrid noprint">
+      <label>아침 <input type="time" id="tAm" value="08:00"></label>
+      <label>점심 <input type="time" id="tNoon" value="12:30"></label>
+      <label>저녁 <input type="time" id="tEve" value="18:30"></label>
+      <label>취침 <input type="time" id="tNight" value="22:00"></label>
+    </div>
+    <table>
+      <thead><tr><th style="text-align:left">약 이름</th><th>1회</th><th id="hAm">아침</th><th id="hNoon">점심</th><th id="hEve">저녁</th><th id="hNight">취침</th><th>메모</th></tr></thead>
+      <tbody id="sheet"></tbody>
+    </table>
+    <div class="empty" id="emptyNote">약을 추가하면 이 표에 정리됩니다.</div>
+    <p class="hint">표에 있는 시간에 맞춰 드시고, 빠뜨렸을 때는 임의로 두 배 먹지 말고 처방한 병원·약국에 물어보세요.</p>
+  </div>
+</section>
+
+<footer>
+  <b>약 복용 시간표</b> — 모든 입력과 인쇄는 이 브라우저에서만 처리합니다. 저장한 내용은 '전부 지우기'로 삭제할 수 있습니다.
+</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+  var SLOTS = [
+    { k: "am", label: "아침" },
+    { k: "noon", label: "점심" },
+    { k: "eve", label: "저녁" },
+    { k: "night", label: "취침" }
+  ];
+
+  var MEDS = [
+    { n: "", dose: "1정", memo: "", am: 1, noon: 0, eve: 0, night: 0 }
+  ];
+
+  var STORE = "freetools_med_sheet_v1";
+
+  function drawMeds(){
+    var h = "";
+    for (var i = 0; i < MEDS.length; i++){
+      var m = MEDS[i], t = "";
+      for (var j = 0; j < SLOTS.length; j++){
+        var s = SLOTS[j];
+        t += '<label><input type="checkbox" data-i="' + i + '" data-k="' + s.k + '"' + (m[s.k] ? " checked" : "") + ">" + s.label + "</label>";
+      }
+      h += '<div class="med">' +
+        '<div class="med-h"><input type="text" data-i="' + i + '" data-k="n" value="' + esc(m.n) + '" placeholder="약 이름 (예: 혈압약)">' +
+        '<button type="button" class="del" data-del="' + i + '" aria-label="약 삭제">×</button></div>' +
+        '<div class="med-row"><label>1회 <input type="text" data-i="' + i + '" data-k="dose" value="' + esc(m.dose) + '" placeholder="1정"></label></div>' +
+        '<div class="med-row"><div class="times">' + t + '</div></div>' +
+        '<div class="med-row"><input type="text" class="wide" data-i="' + i + '" data-k="memo" value="' + esc(m.memo) + '" placeholder="메모 (예: 식후 30분)"></div>' +
+        '</div>';
+    }
+    $("meds").innerHTML = h;
+  }
+
+  $("meds").addEventListener("input", function(e){
+    var t = e.target;
+    if (!t || !t.getAttribute) return;
+    var i = +t.getAttribute("data-i"), k = t.getAttribute("data-k");
+    if (isNaN(i) || !k || !MEDS[i]) return;
+    if (t.type === "checkbox") MEDS[i][k] = t.checked ? 1 : 0;
+    else MEDS[i][k] = t.value;
+    drawSheet(); setStatus("저장하지 않은 변경이 있습니다.");
+  });
+  $("meds").addEventListener("change", function(e){
+    var t = e.target;
+    if (!t || t.type !== "checkbox") return;
+    var i = +t.getAttribute("data-i"), k = t.getAttribute("data-k");
+    if (isNaN(i) || !k || !MEDS[i]) return;
+    MEDS[i][k] = t.checked ? 1 : 0;
+    drawSheet(); setStatus("저장하지 않은 변경이 있습니다.");
+  });
+  $("meds").addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest("button[data-del]") : null;
+    if (!b) return;
+    var i = +b.getAttribute("data-del");
+    MEDS.splice(i, 1);
+    if (!MEDS.length) MEDS.push({ n:"", dose:"1정", memo:"", am:0, noon:0, eve:0, night:0 });
+    drawMeds(); drawSheet(); setStatus("저장하지 않은 변경이 있습니다.");
+  });
+
+  $("addMed").addEventListener("click", function(){
+    MEDS.push({ n:"", dose:"1정", memo:"", am:0, noon:0, eve:0, night:0 });
+    drawMeds(); drawSheet();
+  });
+
+  function slotTime(k){
+    var el = { am: $("tAm"), noon: $("tNoon"), eve: $("tEve"), night: $("tNight") }[k];
+    return el && el.value ? el.value : "";
+  }
+
+  function drawSheet(){
+    var now = new Date();
+    $("sheetDate").textContent = now.getFullYear() + "년 " + (now.getMonth() + 1) + "월 " + now.getDate() + "일 기준";
+    for (var j = 0; j < SLOTS.length; j++){
+      var s = SLOTS[j], tv = slotTime(s.k);
+      $("h" + s.k.charAt(0).toUpperCase() + s.k.slice(1)).textContent = s.label + (tv ? " " + tv : "");
+    }
+    var h = "", count = 0;
+    for (var i = 0; i < MEDS.length; i++){
+      var m = MEDS[i];
+      if (!m.n && !m.am && !m.noon && !m.eve && !m.night) continue;
+      count++;
+      h += "<tr><td class=\"name\">" + (esc(m.n) || "(이름 없음)") + "</td><td>" + esc(m.dose || "-") + "</td>";
+      for (var k = 0; k < SLOTS.length; k++){
+        h += '<td class="mark">' + (m[SLOTS[k].k] ? "✓" : "") + "</td>";
+      }
+      h += "<td style=\"font-size:.78rem\">" + esc(m.memo || "") + "</td></tr>";
+    }
+    $("sheet").innerHTML = h;
+    $("emptyNote").style.display = count ? "none" : "block";
+    $("sheetCount").textContent = count + "개";
+  }
+
+  function setStatus(msg){ $("status").textContent = msg || ""; }
+
+  $("saveBtn").addEventListener("click", function(){
+    var data = { meds: MEDS, times: { am: $("tAm").value, noon: $("tNoon").value, eve: $("tEve").value, night: $("tNight").value } };
+    try {
+      localStorage.setItem(STORE, JSON.stringify(data));
+      setStatus("이 브라우저에 저장했습니다. 같은 기기에서 다시 열면 그대로 나옵니다.");
+    } catch (e){
+      setStatus("저장하지 못했습니다(브라우저 저장 공간이 막혀 있을 수 있습니다). 인쇄는 그대로 할 수 있습니다.");
+    }
+  });
+
+  $("clearBtn").addEventListener("click", function(){
+    try { localStorage.removeItem(STORE); } catch (e){}
+    MEDS = [{ n:"", dose:"1정", memo:"", am:0, noon:0, eve:0, night:0 }];
+    drawMeds(); drawSheet(); setStatus("저장된 내용과 입력을 모두 지웠습니다.");
+  });
+
+  $("printBtn").addEventListener("click", function(){ window.print(); });
+
+  ["tAm","tNoon","tEve","tNight"].forEach(function(id){ $(id).addEventListener("input", drawSheet); });
+
+  /* 저장된 값 불러오기 */
+  (function load(){
+    try {
+      var raw = localStorage.getItem(STORE);
+      if (!raw) return;
+      var d = JSON.parse(raw);
+      if (d && d.meds && d.meds.length){
+        MEDS = d.meds;
+        if (d.times){
+          if (d.times.am) $("tAm").value = d.times.am;
+          if (d.times.noon) $("tNoon").value = d.times.noon;
+          if (d.times.eve) $("tEve").value = d.times.eve;
+          if (d.times.night) $("tNight").value = d.times.night;
+        }
+        drawMeds();
+        setStatus("저장해 둔 내용을 불러왔습니다.");
+      }
+    } catch (e){}
+  })();
+
+  /* 글씨 크기 */
+  function setBig(v){
+    document.documentElement.setAttribute("data-big", v);
+    var bs = document.querySelectorAll(".sizebar button");
+    for (var i = 0; i < bs.length; i++){
+      bs[i].setAttribute("aria-pressed", bs[i].getAttribute("data-big") === String(v) ? "true" : "false");
+    }
+    try { localStorage.setItem(STORE + "_size", v); } catch (e){}
+  }
+  (function initBig(){
+    var v = "0";
+    try { v = localStorage.getItem(STORE + "_size") || "0"; } catch (e){}
+    if (["0","1","2"].indexOf(v) < 0) v = "0";
+    setBig(v);
+  })();
+  var sb = document.querySelectorAll(".sizebar button");
+  for (var i = 0; i < sb.length; i++){
+    sb[i].addEventListener("click", function(){ setBig(this.getAttribute("data-big")); });
+  }
+
+  drawMeds(); drawSheet();
+})();
+</script>
+</body>
+</html>
