@@ -4,7 +4,7 @@
 나이대(10대·학생 / 20~30대 / 40~50대 / 60대+)별로 골라 쓸 수 있습니다.
 모든 계산과 파일 처리는 사용자의 브라우저 안에서만 이루어지며, 서버로 전송되지 않습니다.
 
-사이트: https://ryudohyun550.github.io/free-wep-tool/
+사이트: https://yudo-webtools.pages.dev/ (Cloudflare Pages) · https://ryudohyun550.github.io/free-wep-tool/ (GitHub Pages)
 
 ## 도구
 
@@ -33,3 +33,11 @@
 - 각 도구는 `도구이름/index.html` 한 파일로 동작합니다.
 - GitHub Pages(`gh-pages` 브랜치 루트)로 배포됩니다. `main`과 `gh-pages`를 함께 푸시해야 반영됩니다.
 - 예시값에는 실명·전화번호·주소를 넣지 않습니다.
+
+## 검색·통계 설정 (2026-12-18 정비)
+
+- **canonical / og:url**: 이 저장소 파일은 `https://ryudohyun550.github.io/free-wep-tool/...` 기준입니다. Cloudflare Pages 배포본은 도메인만 `https://yudo-webtools.pages.dev/`로 치환해 올립니다(`python3 tools/build_cf.py . ../dist-cf` 후 그 폴더를 Pages에 직접 업로드).
+- **robots.txt / sitemap.xml**: 저장소 루트에 있고 GitHub Pages 주소 기준입니다. Cloudflare Pages 쪽은 위 스크립트가 pages.dev 주소로 바꿔 줍니다.
+- **Cloudflare Web Analytics**: github.io 방문자 통계는 각 페이지 `</body>` 앞 `<!-- cwa:github-io -->` 스크립트(토큰은 Cloudflare 계정 > Web analytics의 `ryudohyun550.github.io` 사이트). pages.dev는 Pages가 자체 비콘을 자동 삽입하므로 이 스크립트를 넣으면 안 됩니다(스크립트가 자동 제거합니다).
+- **구글 서치 콘솔**: `googled81f0ca263d11ddf.html`(소유권 확인 파일)과 각 페이지의 `google-site-verification` 메타태그를 지우지 마세요. 지우면 소유권 확인이 풀립니다.
+- **채널 배너**: 페이지 하단 `.ch-banner`(네이버 블로그·유튜브). 인쇄 시에는 숨겨집니다.
