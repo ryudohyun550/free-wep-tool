@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ryudohyun550.github.io/free-wep-tool/sitemap.xml

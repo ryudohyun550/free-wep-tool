@@ -74,7 +74,27 @@ button.act.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-wei
 button:active{transform:translateY(1px)}
 footer{margin:16px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:10.5px;color:var(--muted);line-height:1.6}
 footer b{color:var(--ink2)}
+
+/* 채널 안내 배너 (네이버 블로그·유튜브) */
+.ch-banner{margin:20px 0 14px;padding:13px 15px;border:1px solid rgba(128,128,128,.35);border-radius:12px;
+  background:rgba(128,128,128,.07);display:flex;flex-wrap:wrap;gap:9px 12px;align-items:center;justify-content:space-between;
+  font-size:13px;line-height:1.45}
+.ch-banner p{margin:0;flex:1 1 200px;font-weight:700;color:inherit;opacity:.92}
+.ch-banner .ch-links{display:flex;flex-wrap:wrap;gap:7px}
+.ch-banner a{display:inline-flex;align-items:center;gap:5px;padding:7px 12px;border-radius:999px;
+  border:1px solid rgba(128,128,128,.42);background:rgba(128,128,128,.12);
+  font-size:12.5px;font-weight:700;text-decoration:none;color:inherit;white-space:nowrap;line-height:1.2}
+.ch-banner a:hover{background:rgba(128,128,128,.22)}
+@media(max-width:480px){.ch-banner{padding:12px 13px;gap:8px}.ch-banner p{flex:1 1 100%;font-size:12.5px}
+  .ch-banner .ch-links{width:100%}.ch-banner a{font-size:12px;padding:7px 11px}}
+
+@media print{.ch-banner{display:none!important}}
 </style>
+<link rel="canonical" href="https://ryudohyun550.github.io/free-wep-tool/margin-fee-calc/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="무료 도구함">
+<meta property="og:url" content="https://ryudohyun550.github.io/free-wep-tool/margin-fee-calc/">
+<meta property="og:title" content="판매 마진·수수료 계산기">
 </head>
 <body>
 <div class="wrap">
@@ -124,6 +144,13 @@ footer b{color:var(--ink2)}
   </div>
 </section>
 
+<aside class="ch-banner" aria-label="운영 채널 안내">
+  <p>새 도구와 생활 계산 팁은 이 채널에 먼저 올립니다</p>
+  <span class="ch-links">
+    <a href="https://blog.naver.com/yudo_hyun" target="_blank" rel="noopener">네이버 블로그</a>
+    <a href="https://www.youtube.com/channel/UCh8gCpfV8OZ4JHo1-bCNzsQ" target="_blank" rel="noopener">유튜브 · 팩트 가전</a>
+  </span>
+</aside>
 <footer>
   <b>판매 마진·수수료 계산기</b> — 입력값은 이 기기에 남고 어디로도 전송되지 않습니다.
   수수료율은 플랫폼 정책과 카테고리에 따라 다르니, 판매 전에 정산 안내에서 실제 요율을 확인하세요.

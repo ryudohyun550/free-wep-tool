@@ -71,7 +71,27 @@ pre{margin:0;padding:12px;background:var(--bg);border:1px solid var(--line);bord
   font-family:var(--f-mono);font-size:12px;line-height:1.6;white-space:pre-wrap;max-height:260px;overflow:auto;color:var(--ink2)}
 footer{margin:26px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted)}
 footer b{color:var(--ink2);font-weight:600}
+
+/* 채널 안내 배너 (네이버 블로그·유튜브) */
+.ch-banner{margin:20px 0 14px;padding:13px 15px;border:1px solid rgba(128,128,128,.35);border-radius:12px;
+  background:rgba(128,128,128,.07);display:flex;flex-wrap:wrap;gap:9px 12px;align-items:center;justify-content:space-between;
+  font-size:13px;line-height:1.45}
+.ch-banner p{margin:0;flex:1 1 200px;font-weight:700;color:inherit;opacity:.92}
+.ch-banner .ch-links{display:flex;flex-wrap:wrap;gap:7px}
+.ch-banner a{display:inline-flex;align-items:center;gap:5px;padding:7px 12px;border-radius:999px;
+  border:1px solid rgba(128,128,128,.42);background:rgba(128,128,128,.12);
+  font-size:12.5px;font-weight:700;text-decoration:none;color:inherit;white-space:nowrap;line-height:1.2}
+.ch-banner a:hover{background:rgba(128,128,128,.22)}
+@media(max-width:480px){.ch-banner{padding:12px 13px;gap:8px}.ch-banner p{flex:1 1 100%;font-size:12.5px}
+  .ch-banner .ch-links{width:100%}.ch-banner a{font-size:12px;padding:7px 11px}}
+
+@media print{.ch-banner{display:none!important}}
 </style>
+<link rel="canonical" href="https://ryudohyun550.github.io/free-wep-tool/shorts-caption-timer/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="무료 도구함">
+<meta property="og:url" content="https://ryudohyun550.github.io/free-wep-tool/shorts-caption-timer/">
+<meta property="og:title" content="쇼츠 자막 타임라인 계산기">
 </head>
 <body>
 <div class="wrap">
@@ -144,6 +164,13 @@ footer b{color:var(--ink2);font-weight:600}
   </div>
 </section>
 
+<aside class="ch-banner" aria-label="운영 채널 안내">
+  <p>새 도구와 생활 계산 팁은 이 채널에 먼저 올립니다</p>
+  <span class="ch-links">
+    <a href="https://blog.naver.com/yudo_hyun" target="_blank" rel="noopener">네이버 블로그</a>
+    <a href="https://www.youtube.com/channel/UCh8gCpfV8OZ4JHo1-bCNzsQ" target="_blank" rel="noopener">유튜브 · 팩트 가전</a>
+  </span>
+</aside>
 <footer>
   <b>쇼츠 자막 타임라인 계산기</b> — 설치·로그인·결제 없이 브라우저에서만 동작합니다. 입력한 대본은 이 기기 밖으로 나가지 않습니다(서버로 보내지 않음).
   계산식: 한글 1글자 = 1음절, 영문·숫자는 3자당 1음절, 문장부호 제외. 최소 컷 길이 0.8초.

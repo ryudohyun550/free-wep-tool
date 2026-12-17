@@ -268,7 +268,25 @@ details p{margin:10px 0 0;font-size:13.5px;color:var(--ink-soft)}
   .q-table tr{page-break-inside:avoid}
   .q-notes,.q-foot{page-break-inside:avoid}
 }
+
+/* 채널 안내 배너 (네이버 블로그·유튜브) */
+.ch-banner{margin:20px 0 14px;padding:13px 15px;border:1px solid rgba(128,128,128,.35);border-radius:12px;
+  background:rgba(128,128,128,.07);display:flex;flex-wrap:wrap;gap:9px 12px;align-items:center;justify-content:space-between;
+  font-size:13px;line-height:1.45}
+.ch-banner p{margin:0;flex:1 1 200px;font-weight:700;color:inherit;opacity:.92}
+.ch-banner .ch-links{display:flex;flex-wrap:wrap;gap:7px}
+.ch-banner a{display:inline-flex;align-items:center;gap:5px;padding:7px 12px;border-radius:999px;
+  border:1px solid rgba(128,128,128,.42);background:rgba(128,128,128,.12);
+  font-size:12.5px;font-weight:700;text-decoration:none;color:inherit;white-space:nowrap;line-height:1.2}
+.ch-banner a:hover{background:rgba(128,128,128,.22)}
+@media(max-width:480px){.ch-banner{padding:12px 13px;gap:8px}.ch-banner p{flex:1 1 100%;font-size:12.5px}
+  .ch-banner .ch-links{width:100%}.ch-banner a{font-size:12px;padding:7px 11px}}
+
+@media print{.ch-banner{display:none!important}}
 </style>
+<link rel="canonical" href="https://ryudohyun550.github.io/free-wep-tool/freelance-quote-tax/">
+<meta property="og:site_name" content="무료 도구함">
+<meta property="og:url" content="https://ryudohyun550.github.io/free-wep-tool/freelance-quote-tax/">
 </head>
 <body>
 
@@ -524,6 +542,13 @@ details p{margin:10px 0 0;font-size:13.5px;color:var(--ink-soft)}
   </article>
 </div>
 
+<aside class="ch-banner" aria-label="운영 채널 안내">
+  <p>새 도구와 생활 계산 팁은 이 채널에 먼저 올립니다</p>
+  <span class="ch-links">
+    <a href="https://blog.naver.com/yudo_hyun" target="_blank" rel="noopener">네이버 블로그</a>
+    <a href="https://www.youtube.com/channel/UCh8gCpfV8OZ4JHo1-bCNzsQ" target="_blank" rel="noopener">유튜브 · 팩트 가전</a>
+  </span>
+</aside>
 <footer class="site-foot">
   <div class="wrap in">
     <div>
