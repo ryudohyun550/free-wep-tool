@@ -40,4 +40,5 @@
 - **robots.txt / sitemap.xml**: 저장소 루트에 있고 GitHub Pages 주소 기준입니다. Cloudflare Pages 쪽은 위 스크립트가 pages.dev 주소로 바꿔 줍니다.
 - **Cloudflare Web Analytics**: github.io 방문자 통계는 각 페이지 `</body>` 앞 `<!-- cwa:github-io -->` 스크립트(토큰은 Cloudflare 계정 > Web analytics의 `ryudohyun550.github.io` 사이트). pages.dev는 Pages가 자체 비콘을 자동 삽입하므로 이 스크립트를 넣으면 안 됩니다(스크립트가 자동 제거합니다).
 - **구글 서치 콘솔**: `googled81f0ca263d11ddf.html`(소유권 확인 파일)과 각 페이지의 `google-site-verification` 메타태그를 지우지 마세요. 지우면 소유권 확인이 풀립니다.
+- **네이버 서치어드바이저**: 각 페이지의 `naver-site-verification` 메타태그(`4dabb1f59e7d4c4abcac872125d6a086f0eb3bb9`)를 지우지 마세요. 지우면 소유 확인이 풀립니다.
 - **채널 배너**: 페이지 하단 `.ch-banner`(네이버 블로그·유튜브). 인쇄 시에는 숨겨집니다.
