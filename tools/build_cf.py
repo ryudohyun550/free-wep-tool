@@ -21,7 +21,7 @@ os.makedirs(out)
 
 n = 0
 for entry in sorted(os.listdir(root)):
-    if entry in (".git", "README.md"):
+    if entry in (".git", "README.md", "tools"):
         continue
     src = os.path.join(root, entry)
     if os.path.isdir(src):
