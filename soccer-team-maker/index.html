@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>축구·풋살 밸런스 팀 짜기 – 실력 공정 자동 배정 | 무료 도구함</title>
+<meta name="description" content="이름과 실력(상·중·하 또는 1~10점)만 넣으면 실력 합이 가장 비슷한 2팀·3팀을 자동으로 짜 줍니다. 카톡 공유용 텍스트 복사까지. 설치·로그인 없이 브라우저에서 무료.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="무료 도구함">
+<meta property="og:title" content="축구·풋살 밸런스 팀 짜기">
+<meta property="og:description" content="이름과 실력만 넣으면 2팀·3팀을 공정하게 자동 배정! 카톡 공유용 텍스트 복사까지.">
+<meta name="theme-color" content="#15803d">
+<style>
+:root{
+  --bg:#f3f7f1; --surface:#ffffff; --surface2:#edf3ea; --ink:#12251a; --ink-soft:#3c5345; --muted:#6b8173;
+  --line:#dbe6da; --line2:#c3d3c1; --accent:#15803d; --accent-ink:#ffffff; --accent-soft:#dcfce7;
+  --gold:#eab308; --red:#e11d48; --blue:#2563eb; --purple:#7c3aed;
+  --font:-apple-system,BlinkMacSystemFont,"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --shadow:0 1px 2px rgba(16,40,25,.05),0 10px 26px rgba(16,40,25,.07);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0b1410; --surface:#131f18; --surface2:#1a2a20; --ink:#ecf5ee; --ink-soft:#c1d3c6; --muted:#8ba393;
+    --line:#24372b; --line2:#33493b; --accent:#34d399; --accent-ink:#052014; --accent-soft:#123324;
+    --shadow:0 1px 2px rgba(0,0,0,.35),0 12px 28px rgba(0,0,0,.4); }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.55;
+  padding:0 0 calc(40px + env(safe-area-inset-bottom));-webkit-text-size-adjust:100%}
+.wrap{max-width:900px;margin:0 auto;padding:0 14px}
+header{padding:22px 0 14px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.brand{display:flex;align-items:center;gap:8px;font-size:11.5px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+.brand i{display:block;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+h1{margin:8px 0 4px;font-size:23px;line-height:1.25;letter-spacing:-.02em;font-weight:800}
+.sub{margin:0;color:var(--muted);font-size:12.5px}
+section{margin:14px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+.card-h{display:flex;align-items:center;gap:8px;padding:11px 14px;border-bottom:1px solid var(--line);background:var(--surface2);font-size:12px;letter-spacing:.03em;color:var(--ink-soft)}
+.card-h b{font-weight:700;color:var(--ink)}
+.card-h .tag{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--muted)}
+.card-b{padding:14px}
+label{display:block;font-size:12px;color:var(--muted);margin:0 0 5px}
+input[type=text],input[type=number],textarea{width:100%;padding:10px 11px;border-radius:10px;border:1px solid var(--line2);
+  background:var(--bg);color:var(--ink);font-family:inherit;font-size:15px}
+textarea{min-height:96px;resize:vertical;line-height:1.6}
+input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+button{cursor:pointer;font-family:inherit;font-size:13.5px;padding:9px 13px;border-radius:10px;border:1px solid var(--line2);
+  background:var(--surface2);color:var(--ink);-webkit-tap-highlight-color:transparent}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+button.big{width:100%;padding:14px 16px;font-size:16px;border-radius:12px}
+button.link{border:0;background:transparent;color:var(--accent);padding:4px 2px;font-size:12.5px;font-weight:600;text-decoration:underline;text-underline-offset:2px}
+.hint{font-size:11.5px;color:var(--muted);margin-top:6px;line-height:1.5}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.ok-msg{font-size:12px;color:var(--accent);align-self:center;font-weight:600}
+.row{display:flex;gap:8px;align-items:stretch}
+.row > input{flex:1 1 auto;min-width:0}
+.row > button{flex:0 0 auto;white-space:nowrap}
+.seg{display:inline-flex;border:1px solid var(--line2);border-radius:10px;padding:3px;gap:3px;background:var(--bg)}
+.seg button{border:0;background:transparent;padding:7px 13px;border-radius:8px;font-weight:600;color:var(--ink-soft);font-size:13px}
+.seg button.on{background:var(--accent);color:var(--accent-ink)}
+.skill-box{display:flex;align-items:center;gap:10px;margin-top:10px}
+.skill-box input[type=range]{flex:1;accent-color:var(--accent);height:28px;min-width:0}
+.skill-val{flex:0 0 auto;min-width:66px;text-align:center;font-family:var(--mono);font-weight:700;font-size:14px;
+  background:var(--accent-soft);color:var(--accent);border-radius:9px;padding:6px 8px}
+.qchips{display:flex;gap:6px;margin-top:8px}
+.qchips button{flex:1;padding:7px 6px;font-size:12.5px;font-weight:600}
+.qchips button.on{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.plist{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:12px}
+@media (max-width:480px){ .plist{grid-template-columns:1fr} }
+.prow{display:flex;align-items:center;gap:8px;padding:7px 9px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.pname{flex:1 1 auto;min-width:0;font-weight:600;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pbadge{flex:0 0 auto;font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px;font-family:var(--mono)}
+.s-high{background:rgba(225,29,72,.12);color:#e11d48}
+.s-mid{background:rgba(37,99,235,.12);color:#2563eb}
+.s-low{background:rgba(107,129,115,.15);color:var(--muted)}
+.px{border:0;background:transparent;color:var(--muted);padding:2px 6px;font-size:13px;line-height:1.4;border-radius:6px}
+.px:hover{background:rgba(225,29,72,.12);color:#e11d48}
+.empty-line{font-size:12.5px;color:var(--muted);padding:14px;text-align:center;border:1.5px dashed var(--line);border-radius:10px;margin-top:12px}
+.setrow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.meter{height:10px;border-radius:99px;background:var(--surface2);border:1px solid var(--line);overflow:hidden;margin-top:8px}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),#86efac);transition:width .35s ease}
+.bal-line{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--ink-soft);font-weight:600;flex-wrap:wrap}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
+.tcard{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:11px 11px 8px;border-top:4px solid var(--tc,#15803d)}
+.tcard.t0{--tc:#e11d48}
+.tcard.t1{--tc:#2563eb}
+.tcard.t2{--tc:#7c3aed}
+.thead{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.thead b{font-size:15px}
+.thead .tsum{margin-left:auto;font-size:11px;font-family:var(--mono);color:var(--muted)}
+.thead .tdot{width:10px;height:10px;border-radius:50%;background:var(--tc);display:inline-block}
+.tcard ul{list-style:none;margin:0;padding:0}
+.tcard li{display:flex;justify-content:space-between;gap:6px;align-items:center;padding:5px 0;border-top:1px dashed var(--line);font-size:13.5px}
+.tcard li span{font-family:var(--mono);font-size:11px;color:var(--muted);white-space:nowrap}
+.out-pre{margin:12px 0 0;padding:12px;background:var(--bg);border:1px solid var(--line);border-radius:10px;
+  font-family:var(--mono);font-size:12px;line-height:1.6;white-space:pre-wrap;word-break:break-word;color:var(--ink-soft)}
+footer{margin:26px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted);line-height:1.6}
+footer b{color:var(--ink-soft);font-weight:600}
+
+/* 채널 안내 배너 (네이버 블로그·유튜브) */
+.ch-banner{margin:20px 0 14px;padding:13px 15px;border:1px solid rgba(128,128,128,.35);border-radius:12px;
+  background:rgba(128,128,128,.07);display:flex;flex-wrap:wrap;gap:9px 12px;align-items:center;justify-content:space-between;
+  font-size:13px;line-height:1.45}
+.ch-banner p{margin:0;flex:1 1 200px;font-weight:700;color:inherit;opacity:.92}
+.ch-banner .ch-links{display:flex;flex-wrap:wrap;gap:7px}
+.ch-banner a{display:inline-flex;align-items:center;gap:5px;padding:7px 12px;border-radius:999px;
+  border:1px solid rgba(128,128,128,.42);background:rgba(128,128,128,.12);
+  font-size:12.5px;font-weight:700;text-decoration:none;color:inherit;white-space:nowrap;line-height:1.2}
+.ch-banner a:hover{background:rgba(128,128,128,.22)}
+@media(max-width:480px){.ch-banner{padding:12px 13px;gap:8px}.ch-banner p{flex:1 1 100%;font-size:12.5px}
+  .ch-banner .ch-links{width:100%}.ch-banner a{font-size:12px;padding:7px 11px}}
+@media print{.ch-banner{display:none!important}}
+</style>
+<meta name="google-site-verification" content="x7bCWBQZ4RIo9Fh2r9HrEstTLqEPsi5Pe-eCdfZSqpQ">
+<meta name="naver-site-verification" content="4dabb1f59e7d4c4abcac872125d6a086f0eb3bb9" />
+<link rel="canonical" href="https://ryudohyun550.github.io/free-wep-tool/soccer-team-maker/">
+<meta property="og:url" content="https://ryudohyun550.github.io/free-wep-tool/soccer-team-maker/">
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand"><i></i>SOCCER TEAM MAKER</div>
+  <h1>축구·풋살 밸런스 팀 짜기</h1>
+  <p class="sub">이름과 실력만 넣으면 실력 합이 가장 비슷한 2팀·3팀을 자동으로 짜 줍니다. 결과는 카톡 공유용 텍스트로 복사!</p>
+</header>
+
+<section class="card">
+  <div class="card-h"><b>1. 인원 넣기</b><span class="tag" id="cntTag">0명</span></div>
+  <div class="card-b">
+    <label for="pName">이름</label>
+    <div class="row">
+      <input type="text" id="pName" placeholder="예: 지훈" maxlength="12" autocomplete="off" enterkeyhint="done">
+      <button type="button" class="primary" id="addBtn">+ 추가</button>
+    </div>
+    <div class="skill-box">
+      <span style="font-size:12px;color:var(--muted);flex:0 0 auto">실력</span>
+      <input type="range" id="pSkill" min="1" max="10" step="1" value="5" aria-label="실력 1~10점">
+      <span class="skill-val" id="skillVal">5 · 중</span>
+    </div>
+    <div class="qchips" id="qchips">
+      <button type="button" data-s="3">하 (3)</button>
+      <button type="button" data-s="6">중 (6)</button>
+      <button type="button" data-s="9">상 (9)</button>
+    </div>
+    <div class="hint" id="skillHint">1~3 하 · 4~7 중 · 8~10 상 — 슬라이더로 세밀하게 조절할 수도 있어요.</div>
+
+    <div style="margin-top:10px"><button type="button" class="link" id="bulkToggle" aria-expanded="false">여러 명 한 번에 붙여넣기 ▾</button></div>
+    <div id="bulkBox" hidden style="margin-top:8px">
+      <label for="bulkText">한 줄에 한 명씩 — "이름,실력" (실력 생략 시 5점)</label>
+      <textarea id="bulkText" spellcheck="false" placeholder="지훈, 9&#10;민수, 6&#10;서준"></textarea>
+      <div class="btns"><button type="button" id="bulkAdd">줄 단위로 추가</button></div>
+    </div>
+
+    <div class="btns">
+      <button type="button" id="sampleBtn">예시 8명 채우기</button>
+      <button type="button" id="clearBtn">전체 비우기</button>
+    </div>
+    <div id="playerList" class="plist"></div>
+  </div>
+</section>
+
+<section class="card">
+  <div class="card-h"><b>2. 팀 수 정하고 짜기</b><span class="tag">공정 자동 배정</span></div>
+  <div class="card-b">
+    <div class="setrow">
+      <div>
+        <label>몇 팀으로 나눌까요?</label>
+        <div class="seg" id="kSeg" role="group" aria-label="팀 수">
+          <button type="button" data-k="2" class="on">2팀</button>
+          <button type="button" data-k="3">3팀</button>
+        </div>
+      </div>
+      <div class="hint" style="margin:0;text-align:right">실력 합 차이가<br>가장 적은 조합을 찾아요</div>
+    </div>
+    <div class="btns">
+      <button type="button" class="primary big" id="makeBtn">🎲 팀 짜기</button>
+    </div>
+    <div class="hint">인원이 팀 수보다 적으면 짤 수 없어요. 같은 실력끼리는 무작위로 섞여서 누를 때마다 결과가 조금씩 달라집니다.</div>
+  </div>
+</section>
+
+<section class="card" id="resultCard" hidden>
+  <div class="card-h"><b>3. 팀 결과</b><span class="tag" id="resTag"></span></div>
+  <div class="card-b">
+    <div class="bal-line"><span id="balLeft">실력 합 차이 0점</span><span id="balRight">밸런스 100%</span></div>
+    <div class="meter"><i id="balBar"></i></div>
+    <div class="tgrid" id="tgrid"></div>
+    <div class="btns">
+      <button type="button" class="primary" id="copyBtn">📋 카톡 공유용 텍스트 복사</button>
+      <button type="button" id="shareBtn" hidden>📤 공유하기</button>
+    </div>
+    <div class="ok-msg" id="copyMsg" style="display:inline-block;margin-top:6px"></div>
+    <pre class="out-pre" id="outPre"></pre>
+  </div>
+</section>
+
+<aside class="ch-banner" aria-label="운영 채널 안내">
+  <p>새 도구와 생활 계산 팁은 이 채널에 먼저 올립니다</p>
+  <span class="ch-links">
+    <a href="https://blog.naver.com/yudo_hyun" target="_blank" rel="noopener">네이버 블로그</a>
+    <a href="https://www.youtube.com/channel/UCh8gCpfV8OZ4JHo1-bCNzsQ" target="_blank" rel="noopener">유튜브 · 팩트 가전</a>
+  </span>
+</aside>
+
+<footer>
+  <b>축구·풋살 밸런스 팀 짜기</b> — 설치·로그인·결제 없이 브라우저에서만 동작합니다. 입력한 이름은 이 기기 밖으로 나가지 않습니다(서버로 보내지 않음).<br>
+  계산식: 실력 점수 1~10점(하=3·중=6·상=9 프리셋) → 600번의 무작위 배정을 시도해 <b>팀별 실력 합의 최댓값−최솟값</b>이 가장 작고 인원 차이가 1명 이하인 조합을 고릅니다. 밸런스 % = 100 − (실력 합 차이 ÷ 팀 평균 합 × 100).
+</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var CANON = (document.querySelector('link[rel=canonical]') || {}).href || location.href;
+  var STORE = "stm.players.v1";
+  var KSTORE = "stm.k.v1";
+  var SAMPLE = [["지훈",9],["민수",6],["서준",8],["도윤",4],["하은",7],["시우",5],["지우",3],["준서",6]];
+  var players = [];
+  var k = 2;
+  var lastResult = null;
+
+  function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+  function clampSkill(v){ v = Math.round(Number(v)); if (!isFinite(v)) v = 5; return Math.max(1, Math.min(10, v)); }
+  function skillTag(v){ return v >= 8 ? "상" : v >= 4 ? "중" : "하"; }
+  function skillClass(v){ return v >= 8 ? "s-high" : v >= 4 ? "s-mid" : "s-low"; }
+  function teamEmoji(i){ return ["🔴","🔵","🟣"][i] || "⚪"; }
+
+  function save(){
+    try {
+      localStorage.setItem(STORE, JSON.stringify(players));
+      localStorage.setItem(KSTORE, String(k));
+    } catch(e){}
+  }
+  function load(){
+    try {
+      var raw = localStorage.getItem(STORE);
+      if (raw){
+        var arr = JSON.parse(raw);
+        if (Array.isArray(arr)){
+          players = arr.filter(function(p){ return p && typeof p.name === "string" && p.name.trim(); })
+            .map(function(p){ return { name: p.name.trim().slice(0,12), skill: clampSkill(p.skill) }; });
+        }
+      } else {
+        players = SAMPLE.map(function(x){ return { name: x[0], skill: x[1] }; });
+      }
+      var ks = localStorage.getItem(KSTORE);
+      if (ks === "3") k = 3;
+    } catch(e){
+      players = SAMPLE.map(function(x){ return { name: x[0], skill: x[1] }; });
+    }
+  }
+
+  function syncSkillUI(){
+    var v = clampSkill($("pSkill").value);
+    $("skillVal").textContent = v + " · " + skillTag(v);
+    var btns = $("qchips").querySelectorAll("button");
+    for (var i=0;i<btns.length;i++){
+      var s = Number(btns[i].getAttribute("data-s"));
+      btns[i].className = (s === v) ? "on" : "";
+    }
+  }
+
+  function renderPlayers(){
+    var h = "";
+    for (var i=0;i<players.length;i++){
+      var p = players[i];
+      h += '<div class="prow"><span class="pname">' + esc(p.name) + '</span>' +
+        '<span class="pbadge ' + skillClass(p.skill) + '">' + p.skill + ' · ' + skillTag(p.skill) + '</span>' +
+        '<button type="button" class="px" data-del="' + i + '" aria-label="' + esc(p.name) + ' 삭제">✕</button></div>';
+    }
+    $("playerList").innerHTML = players.length ? h :
+      '<div class="empty-line" style="grid-column:1/-1">아직 인원이 없어요. 위에서 이름을 추가하거나 "예시 8명 채우기"를 눌러 보세요.</div>';
+    $("cntTag").textContent = players.length + "명";
+  }
+
+  function addPlayer(name, skill){
+    name = String(name || "").trim().slice(0,12);
+    if (!name) { $("pName").focus(); return false; }
+    players.push({ name: name, skill: clampSkill(skill) });
+    save(); renderPlayers();
+    return true;
+  }
+
+  function renderK(){
+    var btns = $("kSeg").querySelectorAll("button");
+    for (var i=0;i<btns.length;i++){
+      btns[i].className = (Number(btns[i].getAttribute("data-k")) === k) ? "on" : "";
+    }
+  }
+
+  /* 공정 배정: 무작위 노이즈를 준 정렬 + 그리디(현재 합이 가장 낮은 팀) 배정을 600번 시도해
+     실력 합 차이(가중 10) + 인원 차이(가중 50)가 최소인 조합을 선택 */
+  function pickTeams(list, teamsN){
+    var n = list.length;
+    var base = Math.floor(n / teamsN), rem = n % teamsN;
+    var best = null;
+    for (var t=0; t<600; t++){
+      var arr = list.map(function(p){ return { p: p, key: p.skill + (Math.random()*1.8 - 0.9) }; });
+      arr.sort(function(a,b){ return b.key - a.key; });
+      var teams = [];
+      for (var i=0;i<teamsN;i++) teams.push({ members: [], sum: 0 });
+      for (var j=0;j<arr.length;j++){
+        var pick = -1, bestScore = Infinity;
+        for (var c=0;c<teamsN;c++){
+          var maxSize = base + (c < rem ? 1 : 0);
+          if (teams[c].members.length >= maxSize) continue;
+          var sc = teams[c].sum + Math.random()*2.4;
+          if (sc < bestScore){ bestScore = sc; pick = c; }
+        }
+        teams[pick].members.push(arr[j].p);
+        teams[pick].sum += arr[j].p.skill;
+      }
+      var sums = teams.map(function(x){ return x.sum; });
+      var sizes = teams.map(function(x){ return x.members.length; });
+      var diff = Math.max.apply(null, sums) - Math.min.apply(null, sums);
+      var sizeDiff = Math.max.apply(null, sizes) - Math.min.apply(null, sizes);
+      var score = diff * 10 + sizeDiff * 50 + Math.random() * 0.01;
+      if (!best || score < best.score){ best = { teams: teams, diff: diff, sizeDiff: sizeDiff, score: score }; }
+    }
+    return best;
+  }
+
+  function buildShare(res){
+    var lines = [];
+    lines.push("⚽ 축구·풋살 팀 짰어! (" + res.teams.length + "팀)");
+    lines.push("실력 합 차이 " + res.diff + "점 · 밸런스 " + res.balance + "%");
+    lines.push("");
+    for (var i=0;i<res.teams.length;i++){
+      var T = res.teams[i];
+      lines.push(teamEmoji(i) + " " + (i+1) + "팀 · 합 " + T.sum + " (평균 " + (T.sum / T.members.length).toFixed(1) + ")");
+      var mem = T.members.slice().sort(function(a,b){ return b.skill - a.skill; });
+      for (var j=0;j<mem.length;j++){
+        lines.push("· " + mem[j].name + " (" + skillTag(mem[j].skill) + " " + mem[j].skill + ")");
+      }
+      lines.push("");
+    }
+    lines.push("👉 나도 팀 짜기: " + CANON);
+    return lines.join("\n");
+  }
+
+  function makeTeams(){
+    if (players.length < 2 || players.length < k){
+      $("resultCard").hidden = false;
+      $("resTag").textContent = "인원 부족";
+      $("tgrid").innerHTML = '<div class="empty-line" style="grid-column:1/-1">' +
+        (players.length < 2 ? "인원을 2명 이상 넣어 주세요." : k + "팀으로 나누려면 " + k + "명 이상이 필요해요. 지금은 " + players.length + "명이에요.") +
+        '</div>';
+      $("balLeft").textContent = "실력 합 차이 —"; $("balRight").textContent = "밸런스 —";
+      $("balBar").style.width = "0%";
+      $("copyBtn").disabled = true; $("shareBtn").hidden = true; $("outPre").textContent = "";
+      lastResult = null;
+      $("resultCard").scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+    var res = pickTeams(players, k);
+    var sums = res.teams.map(function(t){ return t.sum; });
+    var total = sums.reduce(function(a,b){ return a + b; }, 0);
+    var avgTeam = total / k;
+    res.balance = Math.max(0, Math.round(100 - (res.diff / Math.max(1, avgTeam)) * 100));
+    res.text = buildShare(res);
+    res.at = new Date();
+    lastResult = res;
+
+    $("resultCard").hidden = false;
+    $("resTag").textContent = k + "팀 · " + players.length + "명";
+    $("balLeft").textContent = "실력 합 차이 " + res.diff + "점";
+    $("balRight").textContent = "밸런스 " + res.balance + "%";
+    $("balBar").style.width = res.balance + "%";
+
+    var h = "";
+    for (var i=0;i<res.teams.length;i++){
+      var T = res.teams[i];
+      var mem = T.members.slice().sort(function(a,b){ return b.skill - a.skill; });
+      h += '<div class="tcard t' + i + '">' +
+        '<div class="thead"><span class="tdot"></span><b>' + (i+1) + '팀</b>' +
+        '<span class="tsum">합 ' + T.sum + ' · 평 ' + (T.sum / T.members.length).toFixed(1) + '</span></div><ul>';
+      for (var j=0;j<mem.length;j++){
+        h += '<li><span style="font-family:inherit;font-size:13.5px;color:var(--ink)">' + esc(mem[j].name) + '</span>' +
+          '<span>' + skillTag(mem[j].skill) + ' · ' + mem[j].skill + '</span></li>';
+      }
+      h += '</ul></div>';
+    }
+    $("tgrid").innerHTML = h;
+    $("copyBtn").disabled = false;
+    $("copyBtn").textContent = "📋 카톡 공유용 텍스트 복사";
+    $("shareBtn").hidden = !(navigator.share);
+    $("copyMsg").textContent = "";
+    $("outPre").textContent = res.text;
+    $("makeBtn").textContent = "🎲 팀 다시 짜기";
+    save();
+    $("resultCard").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function copyText(){
+    if (!lastResult) return;
+    var text = lastResult.text;
+    var done = function(){
+      $("copyMsg").textContent = "복사됐어요! 카톡에 붙여넣으세요.";
+      $("copyBtn").textContent = "✅ 복사됨";
+      setTimeout(function(){ $("copyMsg").textContent = ""; $("copyBtn").textContent = "📋 카톡 공유용 텍스트 복사"; }, 2200);
+    };
+    var fallback = function(){
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = text; ta.setAttribute("readonly",""); ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        var ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        if (ok) done(); else $("copyMsg").textContent = "복사가 막혔어요. 아래 미리보기를 길게 눌러 복사하세요.";
+      } catch(e){ $("copyMsg").textContent = "복사가 막혔어요. 아래 미리보기를 길게 눌러 복사하세요."; }
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else fallback();
+  }
+
+  $("pSkill").addEventListener("input", syncSkillUI);
+  $("qchips").addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest("button") : null;
+    if (!b) return;
+    $("pSkill").value = b.getAttribute("data-s");
+    syncSkillUI();
+  });
+  $("addBtn").addEventListener("click", function(){
+    if (addPlayer($("pName").value, $("pSkill").value)){
+      $("pName").value = ""; $("pName").focus();
+    }
+  });
+  $("pName").addEventListener("keydown", function(e){
+    if (e.key === "Enter"){ e.preventDefault(); $("addBtn").click(); }
+  });
+  $("playerList").addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest("[data-del]") : null;
+    if (!b) return;
+    players.splice(Number(b.getAttribute("data-del")), 1);
+    save(); renderPlayers();
+  });
+  $("bulkToggle").addEventListener("click", function(){
+    var box = $("bulkBox");
+    box.hidden = !box.hidden;
+    $("bulkToggle").setAttribute("aria-expanded", box.hidden ? "false" : "true");
+    $("bulkToggle").textContent = box.hidden ? "여러 명 한 번에 붙여넣기 ▾" : "여러 명 한 번에 붙여넣기 ▴";
+    if (!box.hidden) $("bulkText").focus();
+  });
+  $("bulkAdd").addEventListener("click", function(){
+    var lines = $("bulkText").value.split(/\r?\n/);
+    var added = 0;
+    for (var i=0;i<lines.length;i++){
+      var line = lines[i].trim();
+      if (!line) continue;
+      var name = line, skill = 5;
+      var m = line.match(/^(.+?)[\s,]+(\d{1,2})\s*점?$/);
+      if (m){ name = m[1].trim(); skill = clampSkill(m[2]); }
+      if (name){ players.push({ name: name.slice(0,12), skill: skill }); added++; }
+    }
+    if (added){ $("bulkText").value = ""; save(); renderPlayers(); $("cntTag").textContent = players.length + "명 (+" + added + ")"; }
+  });
+  $("sampleBtn").addEventListener("click", function(){
+    players = SAMPLE.map(function(x){ return { name: x[0], skill: x[1] }; });
+    save(); renderPlayers();
+  });
+  $("clearBtn").addEventListener("click", function(){
+    players = []; save(); renderPlayers();
+    $("resultCard").hidden = true; lastResult = null;
+    $("makeBtn").textContent = "🎲 팀 짜기";
+  });
+  $("kSeg").addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest("button") : null;
+    if (!b) return;
+    k = Number(b.getAttribute("data-k"));
+    renderK(); save();
+  });
+  $("makeBtn").addEventListener("click", makeTeams);
+  $("copyBtn").addEventListener("click", copyText);
+  $("shareBtn").addEventListener("click", function(){
+    if (!lastResult || !navigator.share) return;
+    navigator.share({ title: "축구·풋살 밸런스 팀 짜기", text: lastResult.text }).catch(function(){});
+  });
+
+  load();
+  $("pSkill").value = 5;
+  syncSkillUI();
+  renderK();
+  renderPlayers();
+})();
+</script>
+<!-- cwa:github-io --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ba8af2101e5f4355bcf58f8ac2e3f560"}'></script><!-- /cwa:github-io -->
+</body>
+</html>

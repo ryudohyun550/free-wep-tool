@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>리그 순위·득실차 계산기 – 승점 자동 순위표 | 무료 도구함</title>
+<meta name="description" content="우리 반·동호회 4~8팀 경기 결과만 입력하면 승점(3·1·0)·득실차·다득점으로 순위표를 자동 정렬! 순위표를 텍스트·이미지로 복사해 카톡·단체방에 공유하세요. 설치·로그인 없는 무료 리그 계산기.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="무료 도구함">
+<meta property="og:title" content="리그 순위·득실차 계산기">
+<meta property="og:description" content="4~8팀 경기 결과를 넣으면 승점·득실차·다득점으로 자동 순위 정렬. 순위표 이미지·텍스트 복사까지.">
+<meta name="theme-color" content="#15803d">
+<style>
+:root{
+  --bg:#f3f7f1; --surface:#ffffff; --surface2:#edf3ea; --ink:#12251a; --ink-soft:#3c5345; --muted:#6b8173;
+  --line:#dbe6da; --line2:#c3d3c1; --accent:#15803d; --accent-ink:#ffffff; --accent-soft:#dcfce7;
+  --gold:#eab308; --red:#e11d48; --blue:#2563eb;
+  --font:-apple-system,BlinkMacSystemFont,"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --shadow:0 1px 2px rgba(16,40,25,.05),0 10px 26px rgba(16,40,25,.07);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0b1410; --surface:#131f18; --surface2:#1a2a20; --ink:#ecf5ee; --ink-soft:#c1d3c6; --muted:#8ba393;
+    --line:#24372b; --line2:#33493b; --accent:#34d399; --accent-ink:#052014; --accent-soft:#123324;
+    --shadow:0 1px 2px rgba(0,0,0,.35),0 12px 28px rgba(0,0,0,.4); }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.55;
+  padding:0 0 calc(40px + env(safe-area-inset-bottom));-webkit-text-size-adjust:100%}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px}
+header{padding:22px 0 14px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.brand{display:flex;align-items:center;gap:8px;font-size:11.5px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+.brand i{display:block;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+h1{margin:8px 0 4px;font-size:23px;line-height:1.25;letter-spacing:-.02em;font-weight:800}
+.sub{margin:0;color:var(--muted);font-size:12.5px}
+section{margin:14px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+.card-h{display:flex;align-items:center;gap:8px;padding:11px 14px;border-bottom:1px solid var(--line);background:var(--surface2);font-size:12px;letter-spacing:.03em;color:var(--ink-soft)}
+.card-h b{font-weight:700;color:var(--ink)}
+.card-h .tag{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--muted)}
+.card-b{padding:14px}
+label{display:block;font-size:12px;color:var(--muted);margin:0 0 4px}
+input[type=text],input[type=number]{width:100%;padding:10px 11px;border-radius:10px;border:1px solid var(--line2);
+  background:var(--bg);color:var(--ink);font-family:inherit;font-size:15px}
+input:focus,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+button{cursor:pointer;font-family:inherit;font-size:13.5px;padding:9px 13px;border-radius:10px;border:1px solid var(--line2);
+  background:var(--surface2);color:var(--ink);-webkit-tap-highlight-color:transparent}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+.hint{font-size:11.5px;color:var(--muted);margin-top:6px;line-height:1.5}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btns > button{flex:1 1 auto}
+.ok-msg{font-size:12px;color:var(--accent);align-self:center;font-weight:600;min-height:18px;display:block;margin-top:4px}
+.seg{display:inline-flex;border:1px solid var(--line2);border-radius:10px;padding:3px;gap:3px;background:var(--bg);flex-wrap:wrap}
+.seg button{border:0;background:transparent;padding:7px 12px;border-radius:8px;font-weight:600;color:var(--ink-soft);font-size:13px}
+.seg button.on{background:var(--accent);color:var(--accent-ink)}
+.ngrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}
+@media (min-width:560px){ .ngrid{grid-template-columns:repeat(4,1fr)} }
+.match{display:flex;align-items:center;gap:6px;padding:6px 0;border-top:1px solid var(--line)}
+.match:first-child{border-top:0}
+.match .mn{flex:1 1 0;min-width:0;font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.match .mn.h{text-align:right}
+.match input{flex:0 0 46px;width:46px;padding:7px 2px;text-align:center;font-family:var(--mono);font-size:15px;font-weight:700;
+  -moz-appearance:textfield}
+.match input::-webkit-outer-spin-button,.match input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.match .colon{color:var(--muted);font-weight:700}
+.sum-line{font-size:12.5px;font-weight:700;color:var(--ink-soft);margin-bottom:4px}
+.warn-line{font-size:11.5px;color:#b45309;min-height:16px;margin-bottom:4px}
+@media (prefers-color-scheme: dark){ .warn-line{color:#fbbf24} }
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table.rank{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums;table-layout:auto}
+table.rank th{font-size:10.5px;color:var(--muted);font-weight:700;padding:7px 2px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+table.rank td{padding:9px 2px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+table.rank tr:last-child td{border-bottom:0}
+table.rank th.tm,table.rank td.tm{text-align:left;padding-left:4px;max-width:92px;overflow:hidden;text-overflow:ellipsis}
+table.rank td.tm{font-weight:700;font-size:13px}
+table.rank td.rk{font-weight:800;font-family:var(--mono);width:24px;color:var(--muted)}
+table.rank td.pts{font-weight:800;font-family:var(--mono);font-size:13.5px}
+table.rank td.gpos{color:var(--accent);font-weight:700}
+table.rank td.gneg{color:#e11d48;font-weight:700}
+table.rank tr.first td{background:var(--accent-soft)}
+table.rank tr.first td.rk{color:#b45309}
+table.rank tr.first td.tm{color:var(--accent)}
+#preview{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);margin-top:12px;background:#fff}
+footer{margin:26px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted);line-height:1.6}
+footer b{color:var(--ink-soft);font-weight:600}
+
+/* 채널 안내 배너 (네이버 블로그·유튜브) */
+.ch-banner{margin:20px 0 14px;padding:13px 15px;border:1px solid rgba(128,128,128,.35);border-radius:12px;
+  background:rgba(128,128,128,.07);display:flex;flex-wrap:wrap;gap:9px 12px;align-items:center;justify-content:space-between;
+  font-size:13px;line-height:1.45}
+.ch-banner p{margin:0;flex:1 1 200px;font-weight:700;color:inherit;opacity:.92}
+.ch-banner .ch-links{display:flex;flex-wrap:wrap;gap:7px}
+.ch-banner a{display:inline-flex;align-items:center;gap:5px;padding:7px 12px;border-radius:999px;
+  border:1px solid rgba(128,128,128,.42);background:rgba(128,128,128,.12);
+  font-size:12.5px;font-weight:700;text-decoration:none;color:inherit;white-space:nowrap;line-height:1.2}
+.ch-banner a:hover{background:rgba(128,128,128,.22)}
+@media(max-width:480px){.ch-banner{padding:12px 13px;gap:8px}.ch-banner p{flex:1 1 100%;font-size:12.5px}
+  .ch-banner .ch-links{width:100%}.ch-banner a{font-size:12px;padding:7px 11px}}
+@media print{.ch-banner{display:none!important}}
+</style>
+<meta name="google-site-verification" content="x7bCWBQZ4RIo9Fh2r9HrEstTLqEPsi5Pe-eCdfZSqpQ">
+<meta name="naver-site-verification" content="4dabb1f59e7d4c4abcac872125d6a086f0eb3bb9" />
+<link rel="canonical" href="https://ryudohyun550.github.io/free-wep-tool/league-calc/">
+<meta property="og:url" content="https://ryudohyun550.github.io/free-wep-tool/league-calc/">
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand"><i></i>LEAGUE TABLE CALCULATOR</div>
+  <h1>리그 순위·득실차 계산기</h1>
+  <p class="sub">우리 반·동호회 4~8팀 경기 결과만 넣으면 승점·득실차·다득점으로 순위표를 자동 정렬! 텍스트·이미지로 복사해 단체방에 공유하세요.</p>
+</header>
+
+<section class="card">
+  <div class="card-h"><b>1. 팀 설정</b><span class="tag" id="teamTag">4팀</span></div>
+  <div class="card-b">
+    <label>팀 수</label>
+    <div class="seg" id="nSeg" role="group" aria-label="팀 수">
+      <button type="button" data-n="4" class="on">4팀</button>
+      <button type="button" data-n="5">5팀</button>
+      <button type="button" data-n="6">6팀</button>
+      <button type="button" data-n="7">7팀</button>
+      <button type="button" data-n="8">8팀</button>
+    </div>
+    <div class="ngrid" id="nameGrid"></div>
+    <div class="hint">팀 이름은 자유롭게 바꿔 보세요 (예: 1반, 공대FC, 형들).</div>
+  </div>
+</section>
+
+<section class="card">
+  <div class="card-h"><b>2. 경기 결과 입력</b><span class="tag" id="sumTag">입력 0/6경기</span></div>
+  <div class="card-b">
+    <div class="sum-line" id="sumLine">✅ 0경기 반영 · 총 0골</div>
+    <div class="warn-line" id="warnLine"></div>
+    <div id="matchList"></div>
+    <div class="btns">
+      <button type="button" id="sampleBtn">예시 결과 넣기</button>
+      <button type="button" id="clearScoresBtn">결과 지우기</button>
+    </div>
+    <div class="hint">처음 열면 예시 점수가 들어 있어요. 숫자를 바꾸거나 [결과 지우기] 후 실제 점수를 입력하세요. 빈칸은 아직 안 한 경기로 계산에서 빠집니다.</div>
+  </div>
+</section>
+
+<section class="card">
+  <div class="card-h"><b>3. 순위표</b><span class="tag" id="standTag">4팀</span></div>
+  <div class="card-b" style="padding:8px 8px 14px">
+    <div class="tblwrap">
+      <table class="rank">
+        <thead><tr>
+          <th>순위</th><th class="tm">팀</th><th>경기</th><th>승</th><th>무</th><th>패</th><th>득실</th><th>다득</th><th>승점</th>
+        </tr></thead>
+        <tbody id="standBody"></tbody>
+      </table>
+    </div>
+    <div style="padding:0 6px">
+      <div class="hint" style="margin-top:8px">정렬: ① 승점(승 3·무 1·패 0) ② 득실차(득점−실점) ③ 다득점 ④ 승수. 모두 같으면 공동 순위로 표시합니다.</div>
+    </div>
+    <div style="padding:0 6px">
+      <canvas id="preview" width="960" height="500" aria-label="공유용 순위표 이미지 미리보기"></canvas>
+      <div class="btns">
+        <button type="button" class="primary" id="copyTextBtn">📋 텍스트 복사</button>
+        <button type="button" id="copyImgBtn">🖼️ 이미지 복사</button>
+        <button type="button" id="saveImgBtn">💾 PNG 저장</button>
+      </div>
+      <span class="ok-msg" id="copyMsg"></span>
+    </div>
+  </div>
+</section>
+
+<aside class="ch-banner" aria-label="운영 채널 안내">
+  <p>새 도구와 생활 계산 팁은 이 채널에 먼저 올립니다</p>
+  <span class="ch-links">
+    <a href="https://blog.naver.com/yudo_hyun" target="_blank" rel="noopener">네이버 블로그</a>
+    <a href="https://www.youtube.com/channel/UCh8gCpfV8OZ4JHo1-bCNzsQ" target="_blank" rel="noopener">유튜브 · 팩트 가전</a>
+  </span>
+</aside>
+
+<footer>
+  <b>리그 순위·득실차 계산기</b> — 설치·로그인·결제 없이 브라우저에서만 동작합니다. 입력한 팀 이름과 점수는 이 기기 밖으로 나가지 않습니다(서버로 보내지 않음).<br>
+  계산식: 승 3점 · 무 1점 · 패 0점. 득실차 = 총 득점 − 총 실점, 다득점 = 총 득점. 정렬은 승점 → 득실차 → 다득점 → 승수 순이며, 두 팀이 모두 점수를 넣은 경기만 반영합니다.
+</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var CANON = (document.querySelector('link[rel=canonical]') || {}).href || location.href;
+  var HOSTPATH = CANON.replace(/^https?:\/\//, "").replace(/\/$/, "");
+  var STORE = "lc.state.v1";
+  var DEFAULTS = ["1팀","2팀","3팀","4팀","5팀","6팀","7팀","8팀"];
+  var SAMPLE = { "0-1":["2","1"], "0-2":["1","1"], "0-3":["3","0"], "1-2":["2","2"], "1-3":["2","1"], "2-3":["2","0"] };
+
+  var st = { n: 4, names: DEFAULTS.slice(), scores: {} };
+  var lastRows = [];
+  var lastCanvas = null;
+
+  function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+  function pad(n){ return n < 10 ? "0" + n : String(n); }
+  function cloneSample(){
+    var o = {};
+    for (var k in SAMPLE){ if (Object.prototype.hasOwnProperty.call(SAMPLE, k)) o[k] = SAMPLE[k].slice(); }
+    return o;
+  }
+  function teamName(i){ return (st.names[i] || DEFAULTS[i] || ((i+1) + "팀")).trim() || DEFAULTS[i]; }
+  function save(){
+    try { localStorage.setItem(STORE, JSON.stringify(st)); } catch(e){}
+  }
+  function load(){
+    try {
+      var raw = localStorage.getItem(STORE);
+      if (raw){
+        var o = JSON.parse(raw);
+        if (o && typeof o === "object"){
+          var n = Number(o.n); if (!(n >= 4 && n <= 8)) n = 4;
+          st.n = n;
+          st.names = DEFAULTS.slice();
+          if (Array.isArray(o.names)) for (var i=0;i<8;i++) if (typeof o.names[i] === "string") st.names[i] = o.names[i];
+          st.scores = {};
+          if (o.scores && typeof o.scores === "object"){
+            for (var k in o.scores){
+              if (!Object.prototype.hasOwnProperty.call(o.scores, k)) continue;
+              if (!/^[0-7]-[0-7]$/.test(k)) continue;
+              var v = o.scores[k];
+              if (Array.isArray(v)) st.scores[k] = [ (v[0] == null ? "" : String(v[0])), (v[1] == null ? "" : String(v[1])) ];
+            }
+          }
+          return;
+        }
+      }
+      st.scores = cloneSample();
+    } catch(e){ st.scores = cloneSample(); }
+  }
+
+  function parseScore(v){
+    if (v === null || v === undefined || v === "") return null;
+    var num = Number(v);
+    if (!isFinite(num) || Math.floor(num) !== num || num < 0 || num > 99) return null;
+    return num;
+  }
+
+  function compute(){
+    var n = st.n, rows = [];
+    for (var i=0;i<n;i++) rows.push({ i: i, name: teamName(i), p: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, gd: 0, pts: 0, rank: 0 });
+    for (var a=0;a<n;a++){
+      for (var b=a+1;b<n;b++){
+        var s = st.scores[a + "-" + b];
+        if (!s) continue;
+        var x = parseScore(s[0]), y = parseScore(s[1]);
+        if (x === null || y === null) continue;
+        var R1 = rows[a], R2 = rows[b];
+        R1.p++; R2.p++;
+        R1.gf += x; R1.ga += y; R2.gf += y; R2.ga += x;
+        if (x > y){ R1.w++; R1.pts += 3; R2.l++; }
+        else if (x < y){ R2.w++; R2.pts += 3; R1.l++; }
+        else { R1.d++; R2.d++; R1.pts += 1; R2.pts += 1; }
+      }
+    }
+    for (var r=0;r<rows.length;r++) rows[r].gd = rows[r].gf - rows[r].ga;
+    rows.sort(function(A,B){
+      return (B.pts - A.pts) || (B.gd - A.gd) || (B.gf - A.gf) || (B.w - A.w) || (A.i - B.i);
+    });
+    for (var k=0;k<rows.length;k++){
+      if (k === 0){ rows[k].rank = 1; continue; }
+      var prev = rows[k-1], cur = rows[k];
+      var same = (cur.pts === prev.pts && cur.gd === prev.gd && cur.gf === prev.gf && cur.w === prev.w);
+      cur.rank = same ? prev.rank : k + 1;
+    }
+    return rows;
+  }
+
+  function renderSeg(){
+    var btns = $("nSeg").querySelectorAll("button");
+    for (var i=0;i<btns.length;i++){
+      btns[i].className = (Number(btns[i].getAttribute("data-n")) === st.n) ? "on" : "";
+    }
+    $("teamTag").textContent = st.n + "팀";
+  }
+
+  function renderNameInputs(){
+    var h = "";
+    for (var i=0;i<st.n;i++){
+      h += '<div><label for="tn' + i + '">팀 ' + (i+1) + '</label>' +
+        '<input type="text" id="tn' + i + '" data-ni="' + i + '" maxlength="10" autocomplete="off" value="' + esc(teamName(i)) + '"></div>';
+    }
+    $("nameGrid").innerHTML = h;
+  }
+
+  function renderMatches(){
+    var h = "";
+    for (var i=0;i<st.n;i++){
+      for (var j=i+1;j<st.n;j++){
+        var key = i + "-" + j;
+        var s = st.scores[key] || ["", ""];
+        h += '<div class="match">' +
+          '<span class="mn h" data-tname="' + i + '">' + esc(teamName(i)) + '</span>' +
+          '<input type="number" min="0" max="99" inputmode="numeric" placeholder="-" data-mi="' + i + '" data-mj="' + j + '" data-side="0" value="' + esc(s[0] || "") + '" aria-label="' + esc(teamName(i)) + ' 득점">' +
+          '<span class="colon">:</span>' +
+          '<input type="number" min="0" max="99" inputmode="numeric" placeholder="-" data-mi="' + i + '" data-mj="' + j + '" data-side="1" value="' + esc(s[1] || "") + '" aria-label="' + esc(teamName(j)) + ' 득점">' +
+          '<span class="mn" data-tname="' + j + '">' + esc(teamName(j)) + '</span>' +
+          '</div>';
+      }
+    }
+    $("matchList").innerHTML = h;
+  }
+
+  function updateTeamLabels(idx){
+    var spans = document.querySelectorAll('[data-tname="' + idx + '"]');
+    for (var k=0;k<spans.length;k++) spans[k].textContent = teamName(idx);
+  }
+
+  function drawBoard(rows){
+    var W = 960, topH = 150, headH = 78, rowH = 56, footH = 92;
+    var H = topH + headH + rows.length * rowH + footH;
+    var c = document.createElement("canvas");
+    c.width = W; c.height = H;
+    var g = c.getContext("2d");
+    var FONT = 'Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif';
+    var MONO = '"JetBrains Mono", ui-monospace, Menlo, monospace';
+
+    g.fillStyle = "#ffffff"; g.fillRect(0, 0, W, H);
+    var grad = g.createLinearGradient(0, 0, W, topH);
+    grad.addColorStop(0, "#15803d"); grad.addColorStop(1, "#166534");
+    g.fillStyle = grad; g.fillRect(0, 0, W, topH);
+
+    g.textBaseline = "alphabetic"; g.textAlign = "left";
+    g.fillStyle = "#ffffff"; g.font = "800 50px " + FONT;
+    g.fillText("리그 순위표", 48, 78);
+    var now = new Date();
+    var dstr = now.getFullYear() + "." + pad(now.getMonth() + 1) + "." + pad(now.getDate()) + " 기준";
+    g.fillStyle = "rgba(255,255,255,.88)"; g.font = "600 24px " + FONT;
+    g.fillText(dstr + " · " + rows.length + "팀", 50, 120);
+    g.textAlign = "right"; g.fillStyle = "rgba(255,255,255,.85)"; g.font = "700 22px " + FONT;
+    g.fillText("승점 3 · 1 · 0", W - 48, 82);
+    g.fillText("동점 시 득실차 → 다득점", W - 48, 116);
+
+    var CX = [70, 150, 470, 545, 615, 685, 765, 845, 915];
+    g.fillStyle = "#eef5ee"; g.fillRect(0, topH, W, headH);
+    g.fillStyle = "#3d5a49"; g.font = "700 22px " + FONT; g.textBaseline = "middle";
+    var heads = ["순위", "팀", "경기", "승", "무", "패", "득실", "다득", "승점"];
+    for (var h=0;h<heads.length;h++){
+      if (h === 1){ g.textAlign = "left"; g.fillText(heads[h], CX[h], topH + headH / 2); }
+      else { g.textAlign = "center"; g.fillText(heads[h], CX[h], topH + headH / 2); }
+    }
+
+    for (var i=0;i<rows.length;i++){
+      var r = rows[i];
+      var y = topH + headH + i * rowH;
+      g.fillStyle = (r.rank === 1) ? "#fff7cc" : (i % 2 ? "#ffffff" : "#f7faf6");
+      g.fillRect(0, y, W, rowH);
+      g.strokeStyle = "#e3ebe3"; g.lineWidth = 1;
+      g.beginPath(); g.moveTo(0, y + rowH + 0.5); g.lineTo(W, y + rowH + 0.5); g.stroke();
+      g.textBaseline = "middle";
+
+      g.textAlign = "center";
+      g.fillStyle = (r.rank === 1) ? "#b45309" : "#6b8173";
+      g.font = "800 28px " + MONO;
+      g.fillText(String(r.rank), CX[0], y + rowH / 2);
+
+      g.textAlign = "left"; g.fillStyle = "#12251a"; g.font = "800 28px " + FONT;
+      var nm = r.name.length > 8 ? r.name.slice(0, 8) + "…" : r.name;
+      g.fillText(nm, CX[1], y + rowH / 2);
+
+      g.textAlign = "center"; g.fillStyle = "#22372a"; g.font = "600 26px " + MONO;
+      g.fillText(String(r.p), CX[2], y + rowH / 2);
+      g.fillText(String(r.w), CX[3], y + rowH / 2);
+      g.fillText(String(r.d), CX[4], y + rowH / 2);
+      g.fillText(String(r.l), CX[5], y + rowH / 2);
+
+      g.fillStyle = (r.gd > 0) ? "#15803d" : (r.gd < 0 ? "#be123c" : "#6b8173");
+      g.fillText((r.gd > 0 ? "+" : "") + r.gd, CX[6], y + rowH / 2);
+      g.fillStyle = "#22372a";
+      g.fillText(String(r.gf), CX[7], y + rowH / 2);
+
+      g.font = "800 30px " + MONO; g.fillStyle = (r.rank === 1) ? "#b45309" : "#12251a";
+      g.fillText(String(r.pts), CX[8], y + rowH / 2);
+    }
+
+    var fy = topH + headH + rows.length * rowH;
+    g.fillStyle = "#f7faf6"; g.fillRect(0, fy, W, footH);
+    g.strokeStyle = "#e3ebe3"; g.beginPath(); g.moveTo(0, fy + 0.5); g.lineTo(W, fy + 0.5); g.stroke();
+    g.textAlign = "left"; g.textBaseline = "alphabetic";
+    g.fillStyle = "#6b8173"; g.font = "600 22px " + FONT;
+    g.fillText("무료 리그 순위·득실차 계산기 · " + HOSTPATH, 48, fy + 38);
+    g.fillStyle = "#8ba393"; g.font = "500 19px " + FONT;
+    g.fillText("승점 = 승 3 · 무 1 · 패 0  |  정렬: 승점 → 득실차 → 다득점 → 승수", 48, fy + 68);
+    return c;
+  }
+
+  function renderStandings(){
+    var rows = compute();
+    lastRows = rows;
+
+    var played = 0, goals = 0, partial = 0;
+    for (var i=0;i<st.n;i++){
+      for (var j=i+1;j<st.n;j++){
+        var s = st.scores[i + "-" + j];
+        if (!s) continue;
+        var a = parseScore(s[0]), b = parseScore(s[1]);
+        if (a === null && b === null) continue;
+        if (a === null || b === null){ partial++; continue; }
+        played++; goals += a + b;
+      }
+    }
+    var total = st.n * (st.n - 1) / 2;
+    $("sumTag").textContent = "입력 " + played + "/" + total + "경기";
+    $("sumLine").textContent = "✅ " + played + "경기 반영 · 총 " + goals + "골" + (played ? " (경기당 " + (goals / played).toFixed(1) + "골)" : "");
+    $("warnLine").textContent = partial ? "⚠️ 한쪽 점수만 입력된 경기 " + partial + "개는 계산에서 빠져요." : "";
+
+    var h = "";
+    for (var r=0;r<rows.length;r++){
+      var R = rows[r];
+      var gdTxt = (R.gd > 0 ? "+" : "") + R.gd;
+      h += '<tr class="' + (R.rank === 1 ? "first" : "") + '">' +
+        '<td class="rk">' + R.rank + '</td>' +
+        '<td class="tm">' + esc(R.name) + '</td>' +
+        '<td>' + R.p + '</td><td>' + R.w + '</td><td>' + R.d + '</td><td>' + R.l + '</td>' +
+        '<td class="' + (R.gd > 0 ? "gpos" : R.gd < 0 ? "gneg" : "") + '">' + gdTxt + '</td>' +
+        '<td>' + R.gf + '</td>' +
+        '<td class="pts">' + R.pts + '</td></tr>';
+    }
+    $("standBody").innerHTML = h;
+    $("standTag").textContent = st.n + "팀 · " + played + "경기";
+
+    var c = drawBoard(rows);
+    lastCanvas = c;
+    var p = $("preview");
+    p.width = c.width; p.height = c.height;
+    p.getContext("2d").drawImage(c, 0, 0);
+  }
+
+  function textResult(){
+    var rows = lastRows.length ? lastRows : compute();
+    var now = new Date();
+    var lines = ["🏆 리그 순위표 (" + now.getFullYear() + "." + pad(now.getMonth() + 1) + "." + pad(now.getDate()) + " 기준)"];
+    for (var i=0;i<rows.length;i++){
+      var R = rows[i];
+      lines.push(R.rank + ". " + R.name + " — " + R.p + "경기 " + R.w + "승 " + R.d + "무 " + R.l + "패 · 득실 " +
+        (R.gd > 0 ? "+" : "") + R.gd + " · 다득 " + R.gf + " · 승점 " + R.pts);
+    }
+    lines.push("승점 3·1·0 / 동점 시 득실차 → 다득점 → 승수");
+    lines.push("👉 우리 반·동호회 리그 계산기: " + CANON);
+    return lines.join("\n");
+  }
+
+  function showMsg(text){
+    $("copyMsg").textContent = text;
+    clearTimeout(showMsg._t);
+    showMsg._t = setTimeout(function(){ if ($("copyMsg").textContent === text) $("copyMsg").textContent = ""; }, 3200);
+  }
+
+  function copyText(){
+    var text = textResult();
+    var done = function(){ showMsg("📋 텍스트가 복사됐어요! 단체방에 붙여넣으세요."); };
+    var fallback = function(){
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = text; ta.setAttribute("readonly",""); ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        var ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        if (ok) done(); else showMsg("복사가 막혔어요. 미리보기 이미지를 길게 눌러 저장하세요.");
+      } catch(e){ showMsg("복사가 막혔어요. 미리보기 이미지를 길게 눌러 저장하세요."); }
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else fallback();
+  }
+
+  function canvasBlob(c){
+    return new Promise(function(res){ try { c.toBlob(function(b){ res(b); }, "image/png"); } catch(e){ res(null); } });
+  }
+  function downloadCanvas(c){
+    c.toBlob(function(blob){
+      if (!blob){ showMsg("PNG 저장에 실패했어요. 미리보기를 길게 눌러 저장해 주세요."); return; }
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      var now = new Date();
+      a.href = url; a.download = "리그순위표_" + now.getFullYear() + pad(now.getMonth() + 1) + pad(now.getDate()) + ".png";
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+      showMsg("💾 순위표 PNG를 저장했어요.");
+    }, "image/png");
+  }
+  function copyImage(){
+    var c = lastCanvas || drawBoard(compute());
+    canvasBlob(c).then(function(blob){
+      if (!blob){ showMsg("이미지 변환에 실패했어요."); return; }
+      if (navigator.clipboard && window.ClipboardItem && window.ClipboardItem.supports && window.ClipboardItem.supports("image/png")){
+        navigator.clipboard.write([ new ClipboardItem({ "image/png": blob }) ]).then(function(){
+          showMsg("🖼️ 순위표 이미지가 복사됐어요! 카톡에 붙여넣으세요.");
+        }, function(){
+          downloadCanvas(c);
+        });
+      } else if (navigator.clipboard && window.ClipboardItem){
+        navigator.clipboard.write([ new ClipboardItem({ "image/png": blob }) ]).then(function(){
+          showMsg("🖼️ 순위표 이미지가 복사됐어요! 카톡에 붙여넣으세요.");
+        }, function(){
+          downloadCanvas(c);
+        });
+      } else {
+        downloadCanvas(c);
+        showMsg("이 브라우저는 이미지 복사를 지원하지 않아 PNG로 저장했어요.");
+      }
+    });
+  }
+
+  function rerenderScores(){
+    save();
+    renderStandings();
+  }
+
+  $("nSeg").addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest("button[data-n]") : null;
+    if (!b) return;
+    var n = Number(b.getAttribute("data-n"));
+    if (n === st.n) return;
+    st.n = n;
+    save();
+    renderSeg(); renderNameInputs(); renderMatches(); renderStandings();
+  });
+  $("nameGrid").addEventListener("input", function(e){
+    var el = e.target;
+    if (!el || !el.hasAttribute || !el.hasAttribute("data-ni")) return;
+    var i = Number(el.getAttribute("data-ni"));
+    st.names[i] = el.value.slice(0, 10);
+    save();
+    updateTeamLabels(i);
+    renderStandings();
+  });
+  $("nameGrid").addEventListener("blur", function(e){
+    var el = e.target;
+    if (!el || !el.hasAttribute || !el.hasAttribute("data-ni")) return;
+    var i = Number(el.getAttribute("data-ni"));
+    if (!el.value.trim()){ st.names[i] = DEFAULTS[i]; el.value = DEFAULTS[i]; save(); updateTeamLabels(i); renderStandings(); }
+  }, true);
+  $("matchList").addEventListener("input", function(e){
+    var el = e.target;
+    if (!el || !el.hasAttribute || !el.hasAttribute("data-mi")) return;
+    var i = el.getAttribute("data-mi"), j = el.getAttribute("data-mj"), side = Number(el.getAttribute("data-side"));
+    var key = i + "-" + j;
+    if (!st.scores[key]) st.scores[key] = ["", ""];
+    var v = el.value.trim();
+    if (v !== ""){
+      var num = Number(v);
+      if (!isFinite(num)) v = "";
+      else { num = Math.max(0, Math.min(99, Math.floor(num))); v = String(num); if (el.value !== v) el.value = v; }
+    }
+    st.scores[key][side] = v;
+    rerenderScores();
+  });
+  $("sampleBtn").addEventListener("click", function(){
+    st.n = 4; st.names = DEFAULTS.slice(); st.scores = cloneSample();
+    save(); renderSeg(); renderNameInputs(); renderMatches(); renderStandings();
+    showMsg("예시 결과를 넣었어요.");
+  });
+  $("clearScoresBtn").addEventListener("click", function(){
+    st.scores = {};
+    save();
+    var inputs = $("matchList").querySelectorAll("input");
+    for (var i=0;i<inputs.length;i++) inputs[i].value = "";
+    renderStandings();
+    showMsg("점수를 모두 비웠어요.");
+  });
+  $("copyTextBtn").addEventListener("click", copyText);
+  $("copyImgBtn").addEventListener("click", copyImage);
+  $("saveImgBtn").addEventListener("click", function(){ downloadCanvas(lastCanvas || drawBoard(compute())); });
+
+  load();
+  renderSeg();
+  renderNameInputs();
+  renderMatches();
+  renderStandings();
+})();
+</script>
+<!-- cwa:github-io --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ba8af2101e5f4355bcf58f8ac2e3f560"}'></script><!-- /cwa:github-io -->
+</body>
+</html>

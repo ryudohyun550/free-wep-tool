@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>무료 도구함 – 나이대별 계산기·정리 도구 16종 (설치 없음)</title>
-<meta name="description" content="회원가입 없이 브라우저에서 바로 쓰는 무료 도구 16종. 10대 학생(내신·공부 계획), 20~30대(월세 vs 전세, 마진, 평수), 40~50대(대출 원리금, 영수증 정리), 60대+(만 나이·연금·복지 체크, 약 복용표)까지 나이대별로 골라 씁니다.">
-<meta name="keywords" content="무료 계산기, 내신 계산기, 공부 계획, 월세 전세 비교, 대출 이자 계산기, 만 나이 계산, 국민연금 수령 나이, 기초연금, 약 복용표, 영수증 정리, 평수 계산, 주휴수당">
+<title>무료 도구함 – 계산·정리·축구·게임 무료 도구 20종 (설치 없음)</title>
+<meta name="description" content="회원가입 없이 브라우저에서 바로 쓰는 무료 도구 20종. 10대 학생(내신·공부 계획, 축구·풋살 팀 짜기, 반응속도 테스트, 풋살 룰렛, 리그 순위 계산기), 20~30대(월세 vs 전세, 마진, 평수), 40~50대(대출 원리금, 영수증 정리), 60대+(만 나이·연금·복지 체크, 약 복용표)까지 나이대별로 골라 씁니다.">
+<meta name="keywords" content="무료 계산기, 내신 계산기, 공부 계획, 축구 팀 짜기, 풋살 팀 나누기, 반응속도 테스트, 풋살 룰렛, 리그 순위 계산기, 득실차 계산기, 월세 전세 비교, 대출 이자 계산기, 만 나이 계산, 국민연금 수령 나이, 기초연금, 약 복용표, 영수증 정리, 평수 계산, 주휴수당">
 <meta name="theme-color" content="#f6f7f5">
-<meta property="og:title" content="무료 도구함 – 나이대별 도구 16종">
-<meta property="og:description" content="10대부터 60대까지, 나이대별로 골라 쓰는 무료 계산·정리 도구 16종. 설치 없음, 로그인 없음, 입력한 내용은 브라우저 밖으로 나가지 않습니다.">
+<meta property="og:title" content="무료 도구함 – 나이대별 계산·정리·게임 도구 20종">
+<meta property="og:description" content="10대부터 60대까지, 나이대별로 골라 쓰는 무료 계산·정리·게임 도구 20종. 설치 없음, 로그인 없음, 입력한 내용은 브라우저 밖으로 나가지 않습니다.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23162b3f'/%3E%3Crect x='14' y='14' width='16' height='16' rx='3' fill='%23fff'/%3E%3Crect x='34' y='14' width='16' height='16' rx='3' fill='%238fd8c9'/%3E%3Crect x='14' y='34' width='16' height='16' rx='3' fill='%238fd8c9'/%3E%3Crect x='34' y='34' width='16' height='16' rx='3' fill='%23fff'/%3E%3C/svg%3E">
 <style>
@@ -93,18 +93,18 @@ a{color:inherit;text-decoration:none}
 </head>
 <body>
 <header class="top">
-  <div class="wrap top-in"><span class="mark" aria-hidden="true">▦</span> 무료 도구함 <span class="n" id="cnt">16 tools</span></div>
+  <div class="wrap top-in"><span class="mark" aria-hidden="true">▦</span> 무료 도구함 <span class="n" id="cnt">20 tools</span></div>
 </header>
 
 <div class="wrap">
   <section class="hero">
-    <h1>회원가입 없이, 브라우저에서 바로 쓰는 도구 16종.</h1>
-    <p>10대 학생부터 60대 어르신까지, 나이대에 맞는 계산·정리 도구를 골라 쓰세요. 파일과 글은 서버로 보내지 않고 내 브라우저에서만 처리합니다. 설치도 결제도 없습니다.</p>
+    <h1>회원가입 없이, 브라우저에서 바로 쓰는 도구 20종.</h1>
+    <p>10대 학생부터 60대 어르신까지, 나이대에 맞는 계산·정리·게임 도구를 골라 쓰세요. 파일과 글은 서버로 보내지 않고 내 브라우저에서만 처리합니다. 설치도 결제도 없습니다.</p>
     <div class="meta">2026년 12월 기준 · 모바일 지원 · 광고 외 수익 없음</div>
   </section>
 
   <div class="searchbar">
-    <input type="text" id="q" placeholder="무엇을 찾으세요? (예: 내신, 전세, 대출, 만 나이, 영수증)">
+    <input type="text" id="q" placeholder="무엇을 찾으세요? (예: 내신, 축구 팀, 반응속도, 리그 순위, 대출)">
   </div>
 
   <div class="fgroup"><span class="fl">나이</span><div class="chips" id="ageChips"></div></div>
@@ -116,7 +116,7 @@ a{color:inherit;text-decoration:none}
     <h3>이 사이트에 대해</h3>
     <p>정산·증빙·정리처럼 매달 반복되는 일과, 나이대마다 한 번쯤 계산해 봐야 하는 일을 줄이려고 만든 작은 도구들입니다. 모든 계산과 이미지 처리는 브라우저 안에서 이뤄지고, 입력한 내용은 서버로 전송되지 않습니다.</p>
     <h3>나이대는 어떻게 나눴나요</h3>
-    <p>10대·학생(내신·공부·알바), 20~30대(자취·전월세·부업 정산), 40~50대(대출·가계·경비 증빙), 60대+(만 나이·연금·복지·약 복용)로 묶었습니다. 한 도구가 여러 나이대에 걸치면 그만큼 함께 표시됩니다. '전체'에서 검색해도 됩니다.</p>
+    <p>10대·학생(내신·공부·알바·축구·게임), 20~30대(자취·전월세·부업 정산·축구·게임), 40~50대(대출·가계·경비 증빙), 60대+(만 나이·연금·복지·약 복용)로 묶었습니다. 한 도구가 여러 나이대에 걸치면 그만큼 함께 표시됩니다. '전체'에서 검색해도 됩니다.</p>
     <h3>결과를 믿어도 되나요</h3>
     <p>계산식은 각 도구 하단에 적어 두었습니다. 세금·수수료·연금·복지 기준은 제도와 정책에 따라 달라지므로, 신고·계약·신청에 쓰기 전에 원문 기준을 한 번 더 확인하세요. 최종 판단은 사용자에게 있습니다.</p>
     <h3>개인정보</h3>
@@ -136,7 +136,7 @@ a{color:inherit;text-decoration:none}
 
 <footer class="foot">
   <div class="wrap in">
-    <span>무료 도구함 · 계산 9종 / 정리 5종 / 변환 2종</span>
+    <span>무료 도구함 · 계산 10종 / 정리 5종 / 변환 2종 / 게임 3종</span>
     <span>모든 처리는 이 브라우저에서 · 2026-12-18 갱신</span>
   </div>
 </footer>
@@ -146,6 +146,18 @@ a{color:inherit;text-decoration:none}
   "use strict";
   /* a: 나이대 코드 (10 / 2030 / 4050 / 60) */
   var TOOLS = [
+    { t:"축구·풋살 밸런스 팀 짜기", c:"게임", u:"./soccer-team-maker/", a:["10","2030"], nw:1,
+      d:"이름과 실력만 넣으면 2팀·3팀으로 실력 합이 비슷하게 자동 배정. 카톡 공유용 텍스트 복사까지.",
+      k:"축구 풋살 팀 짜기 팀 나누기 편성 밸런스 밸런싱 게임 풋살팀" },
+    { t:"반응속도 테스트", c:"게임", u:"./reaction-speed/", a:["10","2030"], nw:1,
+      d:"빨간 화면이 초록으로 바뀌는 순간 터치! 5회 평균 ms와 티어 판정, 결과 텍스트 복사.",
+      k:"반응속도 순발력 테스트 ms 게임 프로게이머 축구선수 티어" },
+    { t:"풋살 포지션·등번호 룰렛", c:"게임", u:"./futsal-roulette/", a:["10","2030"], nw:1,
+      d:"돌리면 골레이로·픽소·아라·피보 포지션과 등번호가 랜덤 배정. 벌칙·당번 룰렛도.",
+      k:"풋살 포지션 룰렛 등번호 골레이로 픽소 아라 피보 벌칙 당번" },
+    { t:"리그 순위·득실차 계산기", c:"계산", u:"./league-calc/", a:["10","2030"], nw:1,
+      d:"4~8팀 경기 결과를 넣으면 승점·득실차·다득점으로 자동 순위 정렬. 순위표 이미지·텍스트 복사.",
+      k:"리그 순위표 득실차 승점 풋살 축구 동호회 반 대회 계산기" },
     { t:"내신·공부 계획 계산기", c:"계산", u:"./study-score-planner/", a:["10"], nw:1,
       d:"단위수·등급으로 내신 평균, 목표까지 필요한 등급, 남은 날 공부 시간 배분, 발표 시간까지.",
       k:"내신 등급 평균 공부 계획 시험 발표 시간 글자수 학생 단위수" },
@@ -204,7 +216,7 @@ a{color:inherit;text-decoration:none}
     { code:"60", label:"60대+" }
   ];
   var AGE_SHORT = { "10":"10대", "2030":"20·30대", "4050":"40·50대", "60":"60대+" };
-  var CATS = ["전체", "계산", "정리", "변환"];
+  var CATS = ["전체", "계산", "정리", "변환", "게임"];
 
   var curCat = "전체", curAge = "전체", q = "";
   var $ = function(id){ return document.getElementById(id); };

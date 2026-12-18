@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>풋살 포지션·등번호 룰렛 – 벌칙·당번 룰렛 | 무료 도구함</title>
+<meta name="description" content="인원 이름만 넣고 룰렛을 돌리면 골레이로·픽소·아라·피보 풋살 포지션과 등번호가 랜덤 배정! 벌칙·당번 룰렛 애니메이션까지. 설치·로그인 없는 무료 풋살 룰렛.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="무료 도구함">
+<meta property="og:title" content="풋살 포지션·등번호 룰렛">
+<meta property="og:description" content="룰렛을 돌리면 골레이로·픽소·아라·피보 포지션과 등번호가 랜덤 배정! 벌칙·당번 룰렛도.">
+<meta name="theme-color" content="#15803d">
+<style>
+:root{
+  --bg:#f3f7f1; --surface:#ffffff; --surface2:#edf3ea; --ink:#12251a; --ink-soft:#3c5345; --muted:#6b8173;
+  --line:#dbe6da; --line2:#c3d3c1; --accent:#15803d; --accent-ink:#ffffff; --accent-soft:#dcfce7;
+  --gold:#eab308; --red:#e11d48; --blue:#2563eb;
+  --font:-apple-system,BlinkMacSystemFont,"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --shadow:0 1px 2px rgba(16,40,25,.05),0 10px 26px rgba(16,40,25,.07);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0b1410; --surface:#131f18; --surface2:#1a2a20; --ink:#ecf5ee; --ink-soft:#c1d3c6; --muted:#8ba393;
+    --line:#24372b; --line2:#33493b; --accent:#34d399; --accent-ink:#052014; --accent-soft:#123324;
+    --shadow:0 1px 2px rgba(0,0,0,.35),0 12px 28px rgba(0,0,0,.4); }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.55;
+  padding:0 0 calc(40px + env(safe-area-inset-bottom));-webkit-text-size-adjust:100%}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px}
+header{padding:22px 0 14px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.brand{display:flex;align-items:center;gap:8px;font-size:11.5px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+.brand i{display:block;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+h1{margin:8px 0 4px;font-size:23px;line-height:1.25;letter-spacing:-.02em;font-weight:800}
+.sub{margin:0;color:var(--muted);font-size:12.5px}
+section{margin:14px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+.card-h{display:flex;align-items:center;gap:8px;padding:11px 14px;border-bottom:1px solid var(--line);background:var(--surface2);font-size:12px;letter-spacing:.03em;color:var(--ink-soft)}
+.card-h b{font-weight:700;color:var(--ink)}
+.card-h .tag{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--muted)}
+.card-b{padding:14px}
+label{display:block;font-size:12px;color:var(--muted);margin:0 0 5px}
+input[type=text],textarea{width:100%;padding:10px 11px;border-radius:10px;border:1px solid var(--line2);
+  background:var(--bg);color:var(--ink);font-family:inherit;font-size:15px}
+textarea{min-height:120px;resize:vertical;line-height:1.7}
+input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+button{cursor:pointer;font-family:inherit;font-size:13.5px;padding:9px 13px;border-radius:10px;border:1px solid var(--line2);
+  background:var(--surface2);color:var(--ink);-webkit-tap-highlight-color:transparent}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+button.big{width:100%;padding:14px 16px;font-size:16px;border-radius:12px}
+button.link{border:0;background:transparent;color:var(--accent);padding:4px 2px;font-size:12.5px;font-weight:600;text-decoration:underline;text-underline-offset:2px}
+.hint{font-size:11.5px;color:var(--muted);margin-top:6px;line-height:1.5}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.ok-msg{font-size:12px;color:var(--accent);align-self:center;font-weight:600}
+.row{display:flex;gap:8px;align-items:stretch}
+.row > input{flex:1 1 auto;min-width:0}
+.row > button{flex:0 0 auto;white-space:nowrap}
+.nlist{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.nchip{display:inline-flex;align-items:center;gap:6px;padding:6px 8px 6px 11px;border:1px solid var(--line);border-radius:999px;
+  background:var(--bg);font-size:13.5px;font-weight:600}
+.nchip button{border:0;background:transparent;color:var(--muted);padding:0 3px;font-size:12px;line-height:1}
+.nchip button:hover{color:var(--red)}
+.empty-line{font-size:12.5px;color:var(--muted);padding:14px;text-align:center;border:1.5px dashed var(--line);border-radius:10px;margin-top:12px}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media (max-width:480px){ .legend{grid-template-columns:1fr} }
+.lg{display:flex;gap:9px;align-items:flex-start;padding:9px 11px;border-radius:11px;border:1px solid var(--line);border-left:5px solid var(--pc);background:var(--bg)}
+.lg .lge{font-size:20px;line-height:1.2}
+.lg b{font-size:13.5px;display:block}
+.lg b small{font-weight:500;color:var(--muted);font-size:10.5px;margin-left:3px}
+.lg p{margin:1px 0 0;font-size:11.5px;color:var(--muted)}
+.wheel-wrap{position:relative;width:min(300px,74vw);aspect-ratio:1/1;margin:8px auto 6px}
+#wheelSvg{width:100%;height:100%;display:block;transform-origin:50% 50%;will-change:transform;filter:drop-shadow(0 6px 14px rgba(0,0,0,.18))}
+.ptr{position:absolute;top:-4px;left:50%;transform:translateX(-50%);width:0;height:0;z-index:3;
+  border-left:12px solid transparent;border-right:12px solid transparent;border-top:24px solid var(--gold);
+  filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
+.hub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:78px;height:78px;border-radius:50%;
+  background:var(--surface);border:2px solid var(--line2);display:flex;align-items:center;justify-content:center;
+  text-align:center;font-size:12px;font-weight:800;line-height:1.2;padding:6px;z-index:2;box-shadow:var(--shadow);word-break:keep-all}
+.status{text-align:center;font-size:12.5px;color:var(--ink-soft);font-weight:600;margin-top:4px;min-height:20px}
+.rgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+@media (max-width:480px){ .rgrid{grid-template-columns:1fr} }
+.rcard{display:flex;align-items:center;gap:9px;border:1px solid var(--line);border-left:5px solid var(--pc);
+  border-radius:10px;background:var(--bg);padding:8px 11px}
+.rcard .remoji{font-size:19px;line-height:1}
+.rcard .rwho{display:flex;flex-direction:column;min-width:0}
+.rcard .rwho b{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rcard .rwho span{font-size:11.5px;color:var(--muted);font-weight:600}
+.rcard .rnum{margin-left:auto;font-family:var(--mono);font-weight:800;font-size:18px;letter-spacing:-.02em;white-space:nowrap}
+.reel{position:relative;height:72px;border:1px solid var(--line2);border-radius:12px;background:var(--bg);overflow:hidden;
+  display:flex;align-items:center}
+.reel::before,.reel::after{content:"";position:absolute;top:0;bottom:0;width:48px;z-index:2;pointer-events:none}
+.reel::before{left:0;background:linear-gradient(90deg,var(--bg),transparent)}
+.reel::after{right:0;background:linear-gradient(270deg,var(--bg),transparent)}
+.reel-mark{position:absolute;left:50%;top:3px;bottom:3px;width:3px;background:var(--accent);transform:translateX(-50%);z-index:3;opacity:.55;border-radius:2px}
+.reel-track{position:relative;display:inline-flex;gap:8px;padding:0 8px;will-change:transform;white-space:nowrap}
+.reel-item{display:inline-flex;align-items:center;height:50px;padding:0 18px;border-radius:10px;border:1px solid var(--line2);
+  background:var(--surface);font-weight:700;font-size:15px;color:var(--ink);white-space:nowrap}
+.reel-item.win{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.pen-result{margin-top:12px;padding:13px 14px;border-radius:12px;border:1.5px dashed var(--line2);background:var(--bg);
+  text-align:center;font-size:13px;color:var(--muted)}
+.pen-result.on{border-style:solid;border-color:var(--accent);background:var(--accent-soft);color:var(--ink)}
+.pen-result .plabel{font-size:11px;font-weight:800;color:var(--accent);display:block;letter-spacing:.05em;margin-bottom:2px}
+.pen-result b{font-size:20px;font-weight:800;letter-spacing:-.02em}
+footer{margin:26px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted);line-height:1.6}
+footer b{color:var(--ink-soft);font-weight:600}
+
+/* 채널 안내 배너 (네이버 블로그·유튜브) */
+.ch-banner{margin:20px 0 14px;padding:13px 15px;border:1px solid rgba(128,128,128,.35);border-radius:12px;
+  background:rgba(128,128,128,.07);display:flex;flex-wrap:wrap;gap:9px 12px;align-items:center;justify-content:space-between;
+  font-size:13px;line-height:1.45}
+.ch-banner p{margin:0;flex:1 1 200px;font-weight:700;color:inherit;opacity:.92}
+.ch-banner .ch-links{display:flex;flex-wrap:wrap;gap:7px}
+.ch-banner a{display:inline-flex;align-items:center;gap:5px;padding:7px 12px;border-radius:999px;
+  border:1px solid rgba(128,128,128,.42);background:rgba(128,128,128,.12);
+  font-size:12.5px;font-weight:700;text-decoration:none;color:inherit;white-space:nowrap;line-height:1.2}
+.ch-banner a:hover{background:rgba(128,128,128,.22)}
+@media(max-width:480px){.ch-banner{padding:12px 13px;gap:8px}.ch-banner p{flex:1 1 100%;font-size:12.5px}
+  .ch-banner .ch-links{width:100%}.ch-banner a{font-size:12px;padding:7px 11px}}
+@media print{.ch-banner{display:none!important}}
+</style>
+<meta name="google-site-verification" content="x7bCWBQZ4RIo9Fh2r9HrEstTLqEPsi5Pe-eCdfZSqpQ">
+<meta name="naver-site-verification" content="4dabb1f59e7d4c4abcac872125d6a086f0eb3bb9" />
+<link rel="canonical" href="https://ryudohyun550.github.io/free-wep-tool/futsal-roulette/">
+<meta property="og:url" content="https://ryudohyun550.github.io/free-wep-tool/futsal-roulette/">
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand"><i></i>FUTSAL ROULETTE</div>
+  <h1>풋살 포지션·등번호 룰렛</h1>
+  <p class="sub">인원 이름만 넣고 룰렛을 돌리면 골레이로·픽소·아라·피보 포지션과 등번호가 랜덤 배정! 벌칙·당번도 룰렛으로 정하세요.</p>
+</header>
+
+<section class="card">
+  <div class="card-h"><b>1. 인원 넣기</b><span class="tag" id="cntTag">0명</span></div>
+  <div class="card-b">
+    <div class="row">
+      <input type="text" id="pName" placeholder="예: 지훈" maxlength="12" autocomplete="off" enterkeyhint="done">
+      <button type="button" class="primary" id="addBtn">+ 추가</button>
+    </div>
+    <div style="margin-top:6px"><button type="button" class="link" id="bulkToggle" aria-expanded="false">여러 명 한 번에 붙여넣기 ▾</button></div>
+    <div id="bulkBox" hidden style="margin-top:8px">
+      <label for="bulkText">한 줄에 한 명씩 이름만 적어 주세요</label>
+      <textarea id="bulkText" spellcheck="false" style="min-height:90px" placeholder="지훈&#10;민수&#10;서준"></textarea>
+      <div class="btns"><button type="button" id="bulkAdd">줄 단위로 추가</button></div>
+    </div>
+    <div class="btns">
+      <button type="button" id="sampleBtn">예시 6명 채우기</button>
+      <button type="button" id="clearBtn">전체 비우기</button>
+    </div>
+    <div id="nlist" class="nlist"></div>
+  </div>
+</section>
+
+<section class="card">
+  <div class="card-h"><b>포지션 한눈에 보기</b><span class="tag">풋살 4포지션</span></div>
+  <div class="card-b"><div class="legend" id="legend"></div></div>
+</section>
+
+<section class="card">
+  <div class="card-h"><b>2. 포지션·등번호 룰렛</b><span class="tag">랜덤 배정</span></div>
+  <div class="card-b">
+    <div class="wheel-wrap">
+      <svg id="wheelSvg" viewBox="0 0 200 200" role="img" aria-label="풋살 포지션 룰렛판"></svg>
+      <div class="ptr" aria-hidden="true"></div>
+      <div class="hub" id="hub">GO!</div>
+    </div>
+    <div class="status" id="rouStatus">인원을 넣고 아래 버튼을 누르세요!</div>
+    <div class="btns" style="margin-top:10px">
+      <button type="button" class="primary big" id="spinBtn">🎡 포지션 룰렛 돌리기</button>
+    </div>
+    <div class="btns" style="margin-top:8px">
+      <button type="button" id="quickBtn" style="flex:1">⚡ 결과만 바로 뽑기</button>
+      <button type="button" id="copyPosBtn" style="flex:1" disabled>📋 결과 복사</button>
+    </div>
+    <div class="ok-msg" id="posMsg" style="display:inline-block;margin-top:6px"></div>
+    <div class="rgrid" id="posResults"></div>
+  </div>
+</section>
+
+<section class="card">
+  <div class="card-h"><b>3. 벌칙·당번 룰렛</b><span class="tag">한 줄에 하나씩</span></div>
+  <div class="card-b">
+    <label for="penText">벌칙·당번 항목 (한 줄에 하나)</label>
+    <textarea id="penText" spellcheck="false">물 사기
+공 옮기기
+음료 사기
+골대 정리
+초코우유 사기
+유니폼 세탁</textarea>
+    <div class="reel" id="reel" style="margin-top:12px">
+      <div class="reel-mark" aria-hidden="true"></div>
+      <div class="reel-track" id="reelTrack"><span class="reel-item">룰렛을 돌려 보세요!</span></div>
+    </div>
+    <div class="pen-result" id="penResult">버튼을 누르면 오늘의 당번이 정해져요!</div>
+    <div class="btns">
+      <button type="button" class="primary big" id="penBtn">🎰 벌칙·당번 룰렛 돌리기</button>
+    </div>
+    <div class="btns" style="margin-top:8px">
+      <button type="button" id="copyPenBtn" style="flex:1" disabled>📋 당번 결과 복사</button>
+    </div>
+    <div class="ok-msg" id="penMsg" style="display:inline-block;margin-top:6px"></div>
+  </div>
+</section>
+
+<aside class="ch-banner" aria-label="운영 채널 안내">
+  <p>새 도구와 생활 계산 팁은 이 채널에 먼저 올립니다</p>
+  <span class="ch-links">
+    <a href="https://blog.naver.com/yudo_hyun" target="_blank" rel="noopener">네이버 블로그</a>
+    <a href="https://www.youtube.com/channel/UCh8gCpfV8OZ4JHo1-bCNzsQ" target="_blank" rel="noopener">유튜브 · 팩트 가전</a>
+  </span>
+</aside>
+
+<footer>
+  <b>풋살 포지션·등번호 룰렛</b> — 설치·로그인·결제 없이 브라우저에서만 동작합니다. 입력한 이름은 이 기기 밖으로 나가지 않습니다(서버로 보내지 않음).<br>
+  배정 규칙: 5명 이상이면 <b>골레이로 1 · 픽소 1 · 피보 1 + 나머지 아라</b>, 4명 이하면 4개 포지션 중 랜덤. 등번호는 1~99 중 겹치지 않게 랜덤(골레이로는 1번). 룰렛은 실제 결과를 미리 정한 뒤 그 칸에서 멈추도록 돌아갑니다.
+</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var CANON = (document.querySelector('link[rel=canonical]') || {}).href || location.href;
+  var NSTORE = "fr.names.v1", PSTORE = "fr.pen.v1";
+  var ORDER = ["goleiro","fixo","ala","pivo"];
+  var POS = {
+    goleiro: { name: "골레이로", en: "Goleiro · GK", emoji: "🧤", color: "#eab308", ink: "#3a2a00", desc: "골문을 지키는 최후의 방어자" },
+    fixo:    { name: "픽소", en: "Fixo", emoji: "🛡️", color: "#2563eb", ink: "#ffffff", desc: "후방에서 경기를 조율하는 수비수" },
+    ala:     { name: "아라", en: "Ala", emoji: "⚡", color: "#16a34a", ink: "#ffffff", desc: "좌우 측면을 누비는 윙어" },
+    pivo:    { name: "피보", en: "Pivô", emoji: "🎯", color: "#e11d48", ink: "#ffffff", desc: "골대 앞에서 마무리하는 공격수" }
+  };
+  var SAMPLE = ["지훈","민수","서준","도윤","시우","지우"];
+  var DEFAULT_PEN = "물 사기\n공 옮기기\n음료 사기\n골대 정리\n초코우유 사기\n유니폼 세탁";
+
+  var names = [];
+  var results = [];
+  var penaltyResult = null;
+  var rot = 0;
+  var spinning = false;
+  var penSpinning = false;
+
+  function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+  function shuffle(a){
+    for (var i=a.length-1;i>0;i--){ var j = Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; }
+    return a;
+  }
+  function sleep(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
+
+  function save(){
+    try { localStorage.setItem(NSTORE, JSON.stringify(names)); localStorage.setItem(PSTORE, $("penText").value); } catch(e){}
+  }
+  function load(){
+    try {
+      var raw = localStorage.getItem(NSTORE);
+      if (raw){
+        var arr = JSON.parse(raw);
+        if (Array.isArray(arr)) names = arr.filter(function(x){ return typeof x === "string" && x.trim(); }).map(function(x){ return x.trim().slice(0,12); });
+      } else {
+        names = SAMPLE.slice();
+      }
+      var pen = localStorage.getItem(PSTORE);
+      if (typeof pen === "string" && pen.trim()) $("penText").value = pen;
+    } catch(e){ names = SAMPLE.slice(); }
+  }
+
+  function renderNames(){
+    var h = "";
+    for (var i=0;i<names.length;i++){
+      h += '<span class="nchip">' + esc(names[i]) + '<button type="button" data-del="' + i + '" aria-label="' + esc(names[i]) + ' 삭제">✕</button></span>';
+    }
+    $("nlist").innerHTML = h || '<div class="empty-line" style="width:100%">아직 인원이 없어요. 이름을 추가하거나 "예시 6명 채우기"를 눌러 보세요.</div>';
+    $("cntTag").textContent = names.length + "명";
+  }
+
+  function renderLegend(){
+    var h = "";
+    for (var i=0;i<ORDER.length;i++){
+      var p = POS[ORDER[i]];
+      h += '<div class="lg" style="--pc:' + p.color + '"><span class="lge">' + p.emoji + '</span>' +
+        '<div><b>' + p.name + '<small>' + p.en + '</small></b><p>' + p.desc + '</p></div></div>';
+    }
+    $("legend").innerHTML = h;
+  }
+
+  /* ---------- 룰렛판 그리기 ---------- */
+  function pt(deg, r){
+    var rad = deg * Math.PI / 180;
+    return [100 + r * Math.sin(rad), 100 - r * Math.cos(rad)];
+  }
+  function buildWheel(){
+    var s = '<circle cx="100" cy="100" r="98" fill="none" stroke="rgba(128,128,128,.25)" stroke-width="2"/>';
+    for (var i=0;i<ORDER.length;i++){
+      var p = POS[ORDER[i]];
+      var p1 = pt(i*90, 95), p2 = pt((i+1)*90, 95);
+      s += '<path d="M100 100 L' + p1[0].toFixed(2) + ' ' + p1[1].toFixed(2) +
+        ' A95 95 0 0 1 ' + p2[0].toFixed(2) + ' ' + p2[1].toFixed(2) + ' Z" fill="' + p.color +
+        '" stroke="rgba(255,255,255,.6)" stroke-width="1.5"/>';
+      var mid = i*90 + 45;
+      var lp = pt(mid, 62);
+      s += '<text x="' + lp[0].toFixed(2) + '" y="' + lp[1].toFixed(2) + '" fill="' + p.ink +
+        '" font-size="13.5" font-weight="800" text-anchor="middle" dominant-baseline="central" ' +
+        'transform="rotate(' + mid + ' ' + lp[0].toFixed(2) + ' ' + lp[1].toFixed(2) + ')">' + p.name + '</text>';
+    }
+    $("wheelSvg").innerHTML = s;
+  }
+  function spinWheelTo(key, dur){
+    return new Promise(function(resolve){
+      var idx = ORDER.indexOf(key);
+      var desired = ((-45 - idx * 90) % 360 + 360) % 360;
+      var spins = 4 + Math.floor(Math.random() * 2);
+      var base = rot + spins * 360;
+      var m = ((desired - (base % 360)) % 360 + 360) % 360;
+      var target = base + m;
+      rot = target;
+      var w = $("wheelSvg");
+      w.style.transition = "transform " + dur + "ms cubic-bezier(.15,.75,.15,1)";
+      w.style.transform = "rotate(" + target + "deg)";
+      setTimeout(resolve, dur + 90);
+    });
+  }
+
+  /* ---------- 포지션·등번호 배정 ---------- */
+  function assignPositions(list){
+    var n = list.length;
+    var deck;
+    if (n >= 5){
+      deck = ["goleiro","fixo","pivo"];
+      while (deck.length < n) deck.push("ala");
+    } else {
+      deck = ["goleiro","fixo","ala","pivo"];
+    }
+    shuffle(deck);
+    if (n < 5) deck = deck.slice(0, n);
+    var order = shuffle(list.slice());
+    var gi = deck.indexOf("goleiro");
+    var used = {}, nums = [];
+    for (var i=0;i<n;i++){
+      if (i === gi) continue;
+      var num;
+      do { num = 1 + Math.floor(Math.random() * 99); }
+      while (used[num] || (gi >= 0 && num === 1));
+      used[num] = true; nums[i] = num;
+    }
+    if (gi >= 0) nums[gi] = 1;
+    return order.map(function(name, i){ return { name: name, pos: deck[i], num: nums[i] }; });
+  }
+
+  function renderResults(){
+    var h = "";
+    for (var i=0;i<results.length;i++){
+      var r = results[i], p = POS[r.pos];
+      h += '<div class="rcard" style="--pc:' + p.color + '">' +
+        '<span class="remoji">' + p.emoji + '</span>' +
+        '<div class="rwho"><b>' + esc(r.name) + '</b><span>' + p.name + '</span></div>' +
+        '<span class="rnum">#' + r.num + '</span></div>';
+    }
+    $("posResults").innerHTML = h || '<div class="empty-line" style="grid-column:1/-1">룰렛을 돌리면 여기에 선수별 포지션과 등번호가 나옵니다.</div>';
+    $("copyPosBtn").disabled = results.length === 0;
+  }
+
+  function posShareText(){
+    var lines = ["🎡 풋살 포지션·등번호 룰렛 결과"];
+    for (var i=0;i<results.length;i++){
+      var r = results[i], p = POS[r.pos];
+      lines.push(p.emoji + " " + r.name + " — " + p.name + " (등번호 " + r.num + ")");
+    }
+    if (penaltyResult) lines.push("🎰 오늘의 당번: " + penaltyResult);
+    lines.push("👉 나도 돌려보기: " + CANON);
+    return lines.join("\n");
+  }
+
+  async function spinPositions(){
+    if (spinning) return;
+    if (!names.length){ $("rouStatus").textContent = "먼저 1) 인원을 한 명 이상 넣어 주세요!"; $("pName").focus(); return; }
+    spinning = true;
+    $("spinBtn").disabled = true; $("quickBtn").disabled = true; $("copyPosBtn").disabled = true;
+    var plan = assignPositions(names);
+    results = [];
+    renderResults();
+    for (var i=0;i<plan.length;i++){
+      var it = plan[i];
+      $("hub").textContent = it.name.length > 4 ? it.name.slice(0,4) + "…" : it.name;
+      $("rouStatus").textContent = "🎡 " + it.name + " 룰렛 돌리는 중… (" + (i+1) + "/" + plan.length + ")";
+      await spinWheelTo(it.pos, 1000);
+      results.push(it);
+      renderResults();
+    }
+    $("hub").textContent = "완료!";
+    $("rouStatus").textContent = "✅ " + plan.length + "명 포지션·등번호 배정 완료!";
+    spinning = false;
+    $("spinBtn").disabled = false; $("quickBtn").disabled = false;
+    $("posMsg").textContent = "";
+  }
+
+  function quickPositions(){
+    if (spinning) return;
+    if (!names.length){ $("rouStatus").textContent = "먼저 1) 인원을 한 명 이상 넣어 주세요!"; $("pName").focus(); return; }
+    results = assignPositions(names);
+    renderResults();
+    var last = results[results.length - 1];
+    var idx = ORDER.indexOf(last.pos);
+    var desired = ((-45 - idx * 90) % 360 + 360) % 360;
+    var w = $("wheelSvg");
+    w.style.transition = "none";
+    rot = desired;
+    w.style.transform = "rotate(" + desired + "deg)";
+    $("hub").textContent = "결과!";
+    $("rouStatus").textContent = "✅ " + results.length + "명 포지션·등번호 배정 완료!";
+    $("posMsg").textContent = "";
+  }
+
+  /* ---------- 벌칙·당번 슬롯 ---------- */
+  function getPenaltyItems(){
+    var out = [];
+    var lines = $("penText").value.split(/\r?\n/);
+    for (var i=0;i<lines.length;i++){
+      var t = lines[i].trim();
+      if (t && out.indexOf(t) < 0) out.push(t.slice(0, 24));
+    }
+    return out.slice(0, 40);
+  }
+  function renderPenalty(text){
+    $("penResult").innerHTML = '<span class="plabel">오늘의 당번</span><b>' + esc(text) + '</b>';
+    $("penResult").classList.add("on");
+  }
+  function spinPenalty(){
+    if (penSpinning) return;
+    var items = getPenaltyItems();
+    if (!items.length){ $("penResult").classList.remove("on"); $("penResult").textContent = "벌칙·당번 항목을 한 줄 이상 적어 주세요!"; return; }
+    if (items.length === 1){
+      penaltyResult = items[0];
+      renderPenalty(penaltyResult);
+      $("penBtn").disabled = false; $("copyPenBtn").disabled = false;
+      return;
+    }
+    penSpinning = true;
+    $("penBtn").disabled = true;
+    $("penResult").classList.remove("on");
+    $("penResult").textContent = "🎰 돌리는 중…";
+    $("penMsg").textContent = "";
+    var track = $("reelTrack");
+    var LOOPS = 9, CYCLE = 5;
+    var targetIdx = Math.floor(Math.random() * items.length);
+    var stripTarget = CYCLE * items.length + targetIdx;
+    var html = "";
+    for (var k=0;k<LOOPS;k++){
+      for (var i=0;i<items.length;i++){
+        html += '<span class="reel-item">' + esc(items[i]) + '</span>';
+      }
+    }
+    track.innerHTML = html;
+    track.style.transition = "none";
+    track.style.transform = "translateX(0px)";
+    void track.offsetWidth;
+    var target = track.children[stripTarget];
+    var reelW = $("reel").clientWidth;
+    var x = target.offsetLeft + target.offsetWidth / 2 - reelW / 2;
+    var dur = 2200;
+    track.style.transition = "transform " + dur + "ms cubic-bezier(.12,.78,.12,1)";
+    track.style.transform = "translateX(" + (-x) + "px)";
+    setTimeout(function(){
+      target.classList.add("win");
+      penaltyResult = items[targetIdx];
+      renderPenalty(penaltyResult);
+      penSpinning = false;
+      $("penBtn").disabled = false;
+      $("copyPenBtn").disabled = false;
+    }, dur + 100);
+  }
+
+  /* ---------- 복사 ---------- */
+  function copyText(text, msgEl, btn, label){
+    if (!text) return;
+    var done = function(){
+      msgEl.textContent = "복사됐어요!";
+      btn.textContent = "✅ 복사됨";
+      setTimeout(function(){ msgEl.textContent = ""; btn.textContent = label; }, 2200);
+    };
+    var fallback = function(){
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = text; ta.setAttribute("readonly",""); ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        var ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        if (ok) done(); else msgEl.textContent = "복사가 막혔어요. 결과를 길게 눌러 복사하세요.";
+      } catch(e){ msgEl.textContent = "복사가 막혔어요. 결과를 길게 눌러 복사하세요."; }
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else fallback();
+  }
+
+  /* ---------- 이벤트 ---------- */
+  $("addBtn").addEventListener("click", function(){
+    var v = $("pName").value.trim().slice(0,12);
+    if (!v){ $("pName").focus(); return; }
+    names.push(v); save(); renderNames();
+    $("pName").value = ""; $("pName").focus();
+  });
+  $("pName").addEventListener("keydown", function(e){
+    if (e.key === "Enter"){ e.preventDefault(); $("addBtn").click(); }
+  });
+  $("nlist").addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest("[data-del]") : null;
+    if (!b) return;
+    names.splice(Number(b.getAttribute("data-del")), 1);
+    save(); renderNames();
+  });
+  $("bulkToggle").addEventListener("click", function(){
+    var box = $("bulkBox");
+    box.hidden = !box.hidden;
+    $("bulkToggle").setAttribute("aria-expanded", box.hidden ? "false" : "true");
+    $("bulkToggle").textContent = box.hidden ? "여러 명 한 번에 붙여넣기 ▾" : "여러 명 한 번에 붙여넣기 ▴";
+    if (!box.hidden) $("bulkText").focus();
+  });
+  $("bulkAdd").addEventListener("click", function(){
+    var lines = $("bulkText").value.split(/\r?\n/);
+    var added = 0;
+    for (var i=0;i<lines.length;i++){
+      var t = lines[i].trim();
+      if (t){ names.push(t.slice(0,12)); added++; }
+    }
+    if (added){ $("bulkText").value = ""; save(); renderNames(); }
+  });
+  $("sampleBtn").addEventListener("click", function(){
+    names = SAMPLE.slice(); save(); renderNames();
+  });
+  $("clearBtn").addEventListener("click", function(){
+    names = []; results = []; penaltyResult = null;
+    save(); renderNames(); renderResults();
+    $("rouStatus").textContent = "인원을 넣고 아래 버튼을 누르세요!";
+    $("hub").textContent = "GO!";
+  });
+  $("spinBtn").addEventListener("click", spinPositions);
+  $("quickBtn").addEventListener("click", quickPositions);
+  $("copyPosBtn").addEventListener("click", function(){
+    copyText(posShareText(), $("posMsg"), $("copyPosBtn"), "📋 결과 복사");
+  });
+  $("penText").addEventListener("input", function(){
+    penaltyResult = null;
+    $("copyPenBtn").disabled = true;
+    $("penResult").classList.remove("on");
+    $("penResult").textContent = "내용이 바뀌었어요. 다시 돌려 주세요!";
+    save();
+  });
+  $("penBtn").addEventListener("click", spinPenalty);
+  $("copyPenBtn").addEventListener("click", function(){
+    if (!penaltyResult) return;
+    var text = "🎰 오늘의 풋살 당번: " + penaltyResult + "\n👉 풋살 룰렛: " + CANON;
+    copyText(text, $("penMsg"), $("copyPenBtn"), "📋 당번 결과 복사");
+  });
+
+  load();
+  buildWheel();
+  renderNames();
+  renderLegend();
+  renderResults();
+})();
+</script>
+<!-- cwa:github-io --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ba8af2101e5f4355bcf58f8ac2e3f560"}'></script><!-- /cwa:github-io -->
+</body>
+</html>

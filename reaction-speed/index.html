@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>반응속도 테스트 (ms 측정) – 5회 평균·티어 판정 | 무료 도구함</title>
+<meta name="description" content="빨간 화면이 초록으로 바뀌는 순간 터치해서 반응속도를 ms 단위로 측정! 5회 평균과 최고 기록, 프로게이머·프로 축구선수·일반인 티어 판정, 결과 텍스트 복사까지. 설치·로그인 없는 무료 반응속도 테스트.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="무료 도구함">
+<meta property="og:title" content="반응속도 테스트 (ms 측정)">
+<meta property="og:description" content="빨간 화면이 초록으로 바뀌면 터치! 5회 평균 ms와 티어 판정, 결과 복사까지.">
+<meta name="theme-color" content="#15803d">
+<style>
+:root{
+  --bg:#f3f7f1; --surface:#ffffff; --surface2:#edf3ea; --ink:#12251a; --ink-soft:#3c5345; --muted:#6b8173;
+  --line:#dbe6da; --line2:#c3d3c1; --accent:#15803d; --accent-ink:#ffffff; --accent-soft:#dcfce7;
+  --gold:#eab308; --red:#dc2626; --blue:#2563eb;
+  --font:-apple-system,BlinkMacSystemFont,"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --shadow:0 1px 2px rgba(16,40,25,.05),0 10px 26px rgba(16,40,25,.07);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0b1410; --surface:#131f18; --surface2:#1a2a20; --ink:#ecf5ee; --ink-soft:#c1d3c6; --muted:#8ba393;
+    --line:#24372b; --line2:#33493b; --accent:#34d399; --accent-ink:#052014; --accent-soft:#123324;
+    --shadow:0 1px 2px rgba(0,0,0,.35),0 12px 28px rgba(0,0,0,.4); }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.55;
+  padding:0 0 calc(40px + env(safe-area-inset-bottom));-webkit-text-size-adjust:100%}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px}
+header{padding:22px 0 14px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.brand{display:flex;align-items:center;gap:8px;font-size:11.5px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+.brand i{display:block;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+h1{margin:8px 0 4px;font-size:23px;line-height:1.25;letter-spacing:-.02em;font-weight:800}
+.sub{margin:0;color:var(--muted);font-size:12.5px}
+section{margin:14px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+.card-h{display:flex;align-items:center;gap:8px;padding:11px 14px;border-bottom:1px solid var(--line);background:var(--surface2);font-size:12px;letter-spacing:.03em;color:var(--ink-soft)}
+.card-h b{font-weight:700;color:var(--ink)}
+.card-h .tag{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--muted)}
+.card-b{padding:14px}
+button{cursor:pointer;font-family:inherit;font-size:13.5px;padding:9px 13px;border-radius:10px;border:1px solid var(--line2);
+  background:var(--surface2);color:var(--ink);-webkit-tap-highlight-color:transparent}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+button.big{width:100%;padding:14px 16px;font-size:16px;border-radius:12px}
+.hint{font-size:11.5px;color:var(--muted);margin-top:6px;line-height:1.5}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.ok-msg{font-size:12px;color:var(--accent);align-self:center;font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media (max-width:480px){ .stats{grid-template-columns:1fr 1fr} }
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:9px 10px;box-shadow:var(--shadow)}
+.stat em{display:block;font-style:normal;font-size:10.5px;letter-spacing:.03em;color:var(--muted)}
+.stat b{display:block;font-family:var(--mono);font-size:19px;font-weight:800;margin-top:2px;letter-spacing:-.02em;line-height:1.25}
+.stat b small{font-size:11px;font-weight:500;color:var(--muted);margin-left:1px}
+.arena{position:relative;border-radius:18px;min-height:300px;height:46vh;max-height:440px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;user-select:none;-webkit-user-select:none;touch-action:none;
+  cursor:pointer;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);padding:18px;overflow:hidden;outline:none}
+.arena:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.arena[data-state=wait]{background:#dc2626;border-color:#dc2626;color:#fff}
+.arena[data-state=ready]{background:#16a34a;border-color:#16a34a;color:#fff}
+.arena[data-state=early]{background:#d97706;border-color:#d97706;color:#fff}
+.arena[data-state=hit]{background:var(--surface);color:var(--ink)}
+.arena[data-state=done]{background:var(--surface2);color:var(--ink)}
+.a-emoji{font-size:36px;line-height:1;margin-bottom:10px}
+.a-big{font-size:25px;font-weight:800;letter-spacing:-.02em;line-height:1.25}
+.a-sub{font-size:13px;opacity:.82;margin-top:8px;line-height:1.5;max-width:300px}
+.a-ms{font-family:var(--mono);font-size:70px;font-weight:800;line-height:1;letter-spacing:-.04em}
+.a-ms small{font-size:20px;font-weight:600;margin-left:4px}
+.pills{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.pill{font-family:var(--mono);font-size:11.5px;padding:5px 9px;border-radius:999px;border:1px solid var(--line);
+  background:var(--surface);color:var(--muted);white-space:nowrap}
+.pill.done{border-color:var(--accent);color:var(--accent);background:var(--accent-soft);font-weight:700}
+.pill.now{border-color:var(--line2);color:var(--ink);font-weight:700}
+.tier-hero{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.tier-hero .te{font-size:44px;line-height:1}
+.tier-hero .tn{font-size:20px;font-weight:800;letter-spacing:-.02em}
+.tier-hero .td{font-size:12.5px;color:var(--muted)}
+.tier-avg{font-family:var(--mono);font-size:38px;font-weight:800;letter-spacing:-.03em;line-height:1.1;margin-top:8px}
+.tier-avg small{font-size:15px;font-weight:600;color:var(--muted);margin-left:3px}
+.newrec{display:inline-block;margin-left:8px;font-family:var(--font);font-size:11px;font-weight:800;vertical-align:middle;
+  background:rgba(234,179,8,.18);color:#a16207;border-radius:999px;padding:2px 8px}
+@media (prefers-color-scheme: dark){ .newrec{color:#facc15} }
+.trow{display:flex;align-items:center;gap:10px;padding:9px 14px;border-top:1px solid var(--line);font-size:13px}
+.trow:first-child{border-top:0}
+.trow .trng{flex:0 0 70px;font-family:var(--mono);font-size:11.5px;color:var(--muted);white-space:nowrap}
+.trow .tname{flex:1 1 auto;font-weight:700}
+.trow .tdesc{flex:0 0 100%;font-size:11.5px;color:var(--muted);margin:-2px 0 0 80px}
+.trow.on{background:var(--accent-soft)}
+.trow.on .trng{color:var(--accent);font-weight:700}
+.trow.on .tname{color:var(--accent)}
+.out-pre{margin:12px 0 0;padding:12px;background:var(--bg);border:1px solid var(--line);border-radius:10px;
+  font-family:var(--mono);font-size:12px;line-height:1.6;white-space:pre-wrap;word-break:break-word;color:var(--ink-soft)}
+footer{margin:26px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted);line-height:1.6}
+footer b{color:var(--ink-soft);font-weight:600}
+
+/* 채널 안내 배너 (네이버 블로그·유튜브) */
+.ch-banner{margin:20px 0 14px;padding:13px 15px;border:1px solid rgba(128,128,128,.35);border-radius:12px;
+  background:rgba(128,128,128,.07);display:flex;flex-wrap:wrap;gap:9px 12px;align-items:center;justify-content:space-between;
+  font-size:13px;line-height:1.45}
+.ch-banner p{margin:0;flex:1 1 200px;font-weight:700;color:inherit;opacity:.92}
+.ch-banner .ch-links{display:flex;flex-wrap:wrap;gap:7px}
+.ch-banner a{display:inline-flex;align-items:center;gap:5px;padding:7px 12px;border-radius:999px;
+  border:1px solid rgba(128,128,128,.42);background:rgba(128,128,128,.12);
+  font-size:12.5px;font-weight:700;text-decoration:none;color:inherit;white-space:nowrap;line-height:1.2}
+.ch-banner a:hover{background:rgba(128,128,128,.22)}
+@media(max-width:480px){.ch-banner{padding:12px 13px;gap:8px}.ch-banner p{flex:1 1 100%;font-size:12.5px}
+  .ch-banner .ch-links{width:100%}.ch-banner a{font-size:12px;padding:7px 11px}}
+@media print{.ch-banner{display:none!important}}
+</style>
+<meta name="google-site-verification" content="x7bCWBQZ4RIo9Fh2r9HrEstTLqEPsi5Pe-eCdfZSqpQ">
+<meta name="naver-site-verification" content="4dabb1f59e7d4c4abcac872125d6a086f0eb3bb9" />
+<link rel="canonical" href="https://ryudohyun550.github.io/free-wep-tool/reaction-speed/">
+<meta property="og:url" content="https://ryudohyun550.github.io/free-wep-tool/reaction-speed/">
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand"><i></i>REACTION SPEED TEST</div>
+  <h1>반응속도 테스트</h1>
+  <p class="sub">화면이 초록으로 바뀌는 순간 터치! 5회 평균으로 내 반응속도(ms)와 티어를 알려줍니다. 친구와 1:1 대결해 보세요.</p>
+</header>
+
+<div class="stats">
+  <div class="stat"><em>회차</em><b id="sRound">0/5</b></div>
+  <div class="stat"><em>평균</em><b id="sAvg">--<small>ms</small></b></div>
+  <div class="stat"><em>최고 (가장 빠름)</em><b id="sBest">--<small>ms</small></b></div>
+  <div class="stat"><em>내 최고 평균</em><b id="sRec">--<small>ms</small></b></div>
+</div>
+
+<section style="margin-top:12px">
+  <div class="arena" id="arena" data-state="idle" tabindex="0" role="button" aria-label="반응속도 측정 화면. 터치하거나 스페이스로 시작">
+    <div class="a-emoji">👆</div>
+    <div class="a-big">눌러서 시작하기</div>
+    <div class="a-sub">5번 측정 · 빨간 화면이 초록색으로 바뀌면 최대한 빨리 터치!</div>
+  </div>
+  <div class="pills" id="pills"></div>
+</section>
+
+<section class="card" id="resultCard" hidden>
+  <div class="card-h"><b>결과</b><span class="tag" id="resTag"></span></div>
+  <div class="card-b">
+    <div class="tier-hero">
+      <span class="te" id="rEmoji">⚡</span>
+      <div><div class="tn" id="rTier">티어</div><div class="td" id="rDesc">설명</div></div>
+    </div>
+    <div class="tier-avg"><span id="rAvg">0</span><small>ms 평균</small><span class="newrec" id="rNew" hidden>🎉 신기록!</span></div>
+    <div class="hint" id="rCompare"></div>
+    <div class="btns">
+      <button type="button" class="primary" id="copyBtn">📋 결과 텍스트 복사</button>
+      <button type="button" id="shareBtn" hidden>📤 공유하기</button>
+      <button type="button" id="againBtn">🔄 다시 하기</button>
+    </div>
+    <div class="ok-msg" id="copyMsg" style="display:inline-block;margin-top:6px"></div>
+    <pre class="out-pre" id="outPre"></pre>
+  </div>
+</section>
+
+<section class="card">
+  <div class="card-h"><b>티어 기준</b><span class="tag">5회 평균 ms</span></div>
+  <div id="tierList"></div>
+  <div class="hint" style="padding:0 14px 12px;margin:0">참고: 사람의 시각 반응속도는 보통 250~300ms 안팎이고, 화면 주사율·기기·터치 방식에 따라 ±30ms 정도 차이가 날 수 있어요. 빨간 화면일 때 미리 누르면 그 회차는 다시 합니다.</div>
+</section>
+
+<aside class="ch-banner" aria-label="운영 채널 안내">
+  <p>새 도구와 생활 계산 팁은 이 채널에 먼저 올립니다</p>
+  <span class="ch-links">
+    <a href="https://blog.naver.com/yudo_hyun" target="_blank" rel="noopener">네이버 블로그</a>
+    <a href="https://www.youtube.com/channel/UCh8gCpfV8OZ4JHo1-bCNzsQ" target="_blank" rel="noopener">유튜브 · 팩트 가전</a>
+  </span>
+</aside>
+
+<footer>
+  <b>반응속도 테스트</b> — 설치·로그인·결제 없이 브라우저에서만 동작합니다. 기록은 이 기기에만 저장됩니다(서버로 보내지 않음).<br>
+  측정 방식: 초록색으로 화면이 그려진 직후(browser paint)부터 첫 터치(pointerdown)까지를 <b>performance.now()</b> 밀리초로 잰 뒤 5회 평균을 냅니다. 대기 시간은 1.4~4.0초 사이 무작위라 미리 찍을 수 없어요.
+</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var CANON = (document.querySelector('link[rel=canonical]') || {}).href || location.href;
+  var ROUNDS = 5;
+  var REC_KEY = "rs.bestAvg.v1";
+
+  var TIERS = [
+    { max: 199,  rng: "~199ms",   emoji: "👽", name: "프로게이머급",     desc: "인간 한계 반응속도" },
+    { max: 229,  rng: "200~229ms", emoji: "⚽", name: "프로 축구선수급", desc: "골키퍼 반사신경" },
+    { max: 279,  rng: "230~279ms", emoji: "🏆", name: "게임 고수",       desc: "동네 게임 대회 우승감" },
+    { max: 329,  rng: "280~329ms", emoji: "😎", name: "일반인 상위권",   desc: "평균보다 빠른 편" },
+    { max: 429,  rng: "330~429ms", emoji: "🙂", name: "평균 일반인",     desc: "사람 대부분이 이 구간!" },
+    { max: 599,  rng: "430~599ms", emoji: "🐢", name: "느긋한 타입",     desc: "한 템포 쉬어가는 스타일" },
+    { max: 99999,rng: "600ms~",    emoji: "😴", name: "꿀잠 필요",       desc: "커피 한 잔 마시고 다시!" }
+  ];
+
+  var state = { phase: "idle", results: [], round: 0, armedAt: 0, t0: 0, to: null, nextTo: null, tierIdx: -1, avg: 0 };
+  var record = null;
+  try { var rv = localStorage.getItem(REC_KEY); if (rv) record = Number(rv); } catch(e){}
+
+  var arena = $("arena");
+
+  function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+  function tierFor(ms){
+    for (var i=0;i<TIERS.length;i++) if (ms <= TIERS[i].max) return { idx: i, t: TIERS[i] };
+    return { idx: TIERS.length - 1, t: TIERS[TIERS.length - 1] };
+  }
+
+  function renderTiers(){
+    var h = "";
+    for (var i=0;i<TIERS.length;i++){
+      var t = TIERS[i];
+      h += '<div class="trow' + (state.tierIdx === i ? " on" : "") + '" data-t="' + i + '">' +
+        '<span class="trng">' + t.rng + '</span><span class="tname">' + t.emoji + " " + t.name + '</span>' +
+        '<span class="tdesc">' + t.desc + '</span></div>';
+    }
+    $("tierList").innerHTML = h;
+  }
+
+  function renderPills(){
+    var h = "";
+    for (var i=0;i<ROUNDS;i++){
+      var cls = "pill", txt = (i+1) + "회차 —";
+      if (i < state.results.length){ cls += " done"; txt = (i+1) + "회차 " + state.results[i] + "ms"; }
+      else if (state.phase !== "idle" && state.phase !== "done" && i === state.round){ cls += " now"; txt = (i+1) + "회차 ···"; }
+      h += '<span class="' + cls + '">' + txt + '</span>';
+    }
+    $("pills").innerHTML = h;
+  }
+
+  function renderStats(){
+    var rs = state.results;
+    $("sRound").textContent = (state.phase === "idle" ? 0 : Math.min(state.round + 1, ROUNDS)) + "/" + ROUNDS;
+    if (rs.length){
+      var sum = rs.reduce(function(a,b){ return a + b; }, 0);
+      $("sAvg").innerHTML = Math.round(sum / rs.length) + "<small>ms</small>";
+      $("sBest").innerHTML = Math.min.apply(null, rs) + "<small>ms</small>";
+    } else {
+      $("sAvg").innerHTML = "--<small>ms</small>";
+      $("sBest").innerHTML = "--<small>ms</small>";
+    }
+    $("sRec").innerHTML = (record !== null && isFinite(record)) ? record + "<small>ms</small>" : "--<small>ms</small>";
+  }
+
+  function setArena(html, phase){
+    state.phase = phase;
+    arena.setAttribute("data-state", phase);
+    arena.innerHTML = html;
+  }
+
+  function clearTimers(){
+    if (state.to){ clearTimeout(state.to); state.to = null; }
+    if (state.nextTo){ clearTimeout(state.nextTo); state.nextTo = null; }
+  }
+
+  function showIdle(){
+    clearTimers();
+    state.results = []; state.round = 0; state.tierIdx = -1; state.avg = 0;
+    setArena('<div class="a-emoji">👆</div><div class="a-big">눌러서 시작하기</div>' +
+      '<div class="a-sub">5번 측정 · 빨간 화면이 초록색으로 바뀌면 최대한 빨리 터치!</div>', "idle");
+    renderStats(); renderPills(); renderTiers();
+    $("resultCard").hidden = true;
+    $("copyMsg").textContent = "";
+  }
+
+  function startRound(i){
+    clearTimers();
+    state.round = i;
+    setArena('<div class="a-emoji">🔴</div><div class="a-big">기다리세요…</div>' +
+      '<div class="a-sub">초록색으로 바뀌면 바로 터치! 미리 누르면 다시 해요</div>', "wait");
+    renderStats(); renderPills();
+    var delay = 1400 + Math.random() * 2600;
+    state.to = setTimeout(goGreen, delay);
+  }
+
+  function goGreen(){
+    state.to = null;
+    setArena('<div class="a-emoji">🟢</div><div class="a-big">지금 터치!!</div>', "ready");
+    state.armedAt = performance.now();
+    state.t0 = 0;
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){ state.t0 = performance.now(); });
+    });
+  }
+
+  function earlyTap(){
+    clearTimers();
+    setArena('<div class="a-emoji">⚡</div><div class="a-big">너무 빨랐어요!</div>' +
+      '<div class="a-sub">아직 빨간불이었어요 · 터치해서 다시 도전 (' + (state.round + 1) + '/' + ROUNDS + ')</div>', "early");
+  }
+
+  function hitTap(){
+    clearTimers();
+    var now = performance.now();
+    var delta = Math.max(1, Math.round(now - (state.t0 || state.armedAt)));
+    state.results.push(delta);
+    var quick = delta <= 229 ? "⚡ 엄청 빠름!" : delta <= 329 ? "🔥 빠른 편!" : delta <= 429 ? "🙂 평균 구간" : "🐢 천천히 해도 괜찮아요";
+    setArena('<div class="a-ms">' + delta + '<small>ms</small></div>' +
+      '<div class="a-sub">' + (state.results.length) + '/' + ROUNDS + '회차 기록 · ' + quick + '</div>', "hit");
+    renderStats(); renderPills();
+    state.nextTo = setTimeout(function(){
+      state.nextTo = null;
+      if (state.results.length >= ROUNDS) finish();
+      else startRound(state.results.length);
+    }, 1100);
+  }
+
+  function finish(){
+    var rs = state.results;
+    var sum = rs.reduce(function(a,b){ return a + b; }, 0);
+    var avg = Math.round(sum / rs.length);
+    var best = Math.min.apply(null, rs);
+    var tf = tierFor(avg);
+    state.avg = avg; state.tierIdx = tf.idx;
+    var isNew = (record === null || !isFinite(record) || avg < record);
+    if (isNew){
+      record = avg;
+      try { localStorage.setItem(REC_KEY, String(avg)); } catch(e){}
+    }
+    setArena('<div class="a-emoji">' + tf.t.emoji + '</div>' +
+      '<div class="a-big">평균 ' + avg + 'ms · ' + tf.t.name + '</div>' +
+      '<div class="a-sub">' + tf.t.desc + ' — 아래 결과를 복사해서 친구에게 자랑해 보세요!</div>', "done");
+
+    $("resultCard").hidden = false;
+    $("resTag").textContent = "5회 평균";
+    $("rEmoji").textContent = tf.t.emoji;
+    $("rTier").textContent = tf.t.name;
+    $("rDesc").textContent = tf.t.desc;
+    $("rAvg").textContent = String(avg);
+    $("rNew").hidden = !isNew;
+    var cmp = "최고 기록 " + best + "ms · ";
+    if (avg < 280) cmp += "사람 평균 참고값(280ms)보다 " + (280 - avg) + "ms 빠릅니다.";
+    else if (avg === 280) cmp += "딱 사람 평균 참고값(280ms)이에요.";
+    else cmp += "사람 평균 참고값(280ms)보다 " + (avg - 280) + "ms 느립니다.";
+    $("rCompare").textContent = cmp;
+
+    state.text = "⚡ 반응속도 테스트 결과\n" +
+      "평균 " + avg + "ms · 최고 " + best + "ms\n" +
+      "티어: " + tf.t.emoji + " " + tf.t.name + " — " + tf.t.desc + "\n" +
+      "기록: " + rs.join(" / ") + " ms\n" +
+      "👉 나도 해보기: " + CANON;
+    $("outPre").textContent = state.text;
+    $("copyBtn").textContent = "📋 결과 텍스트 복사";
+    $("copyMsg").textContent = "";
+    $("shareBtn").hidden = !(navigator.share);
+    renderStats(); renderPills(); renderTiers();
+    $("resultCard").scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  function onPress(e){
+    if (e){
+      if (e.cancelable) e.preventDefault();
+      if (e.repeat) return;
+    }
+    if (state.phase === "idle") startRound(0);
+    else if (state.phase === "wait") earlyTap();
+    else if (state.phase === "ready") hitTap();
+    else if (state.phase === "early") startRound(state.round);
+    /* hit / done 상태에서는 잠깐 무시(오터치 방지) */
+  }
+
+  arena.addEventListener("pointerdown", onPress);
+  arena.addEventListener("keydown", function(e){
+    if (e.key === " " || e.key === "Enter"){ e.preventDefault(); onPress(e); }
+  });
+  arena.addEventListener("contextmenu", function(e){ e.preventDefault(); });
+
+  function copyText(){
+    if (!state.text) return;
+    var done = function(){
+      $("copyMsg").textContent = "복사됐어요! 친구에게 보내 보세요.";
+      $("copyBtn").textContent = "✅ 복사됨";
+      setTimeout(function(){ $("copyMsg").textContent = ""; $("copyBtn").textContent = "📋 결과 텍스트 복사"; }, 2200);
+    };
+    var fallback = function(){
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = state.text; ta.setAttribute("readonly",""); ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        var ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        if (ok) done(); else $("copyMsg").textContent = "복사가 막혔어요. 아래 미리보기를 길게 눌러 복사하세요.";
+      } catch(e){ $("copyMsg").textContent = "복사가 막혔어요. 아래 미리보기를 길게 눌러 복사하세요."; }
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(state.text).then(done, fallback);
+    } else fallback();
+  }
+
+  $("copyBtn").addEventListener("click", copyText);
+  $("shareBtn").addEventListener("click", function(){
+    if (!state.text || !navigator.share) return;
+    navigator.share({ title: "반응속도 테스트", text: state.text }).catch(function(){});
+  });
+  $("againBtn").addEventListener("click", function(){ showIdle(); arena.focus(); });
+
+  renderTiers();
+  renderStats();
+  renderPills();
+})();
+</script>
+<!-- cwa:github-io --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ba8af2101e5f4355bcf58f8ac2e3f560"}'></script><!-- /cwa:github-io -->
+</body>
+</html>
