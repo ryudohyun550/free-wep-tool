@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>더치페이·N빵 계산기 (할인 반영) – 1인당 얼마? | 무료 도구함</title>
+<meta name="description" content="총 결제 금액과 인원 수만 넣으면 1인당 얼마씩 내야 하는지 바로 계산하는 더치페이·N빵 계산기. 할인·쿠폰 반영, 1원 단위 나머지 자동 분배, 먼저 결제한 사람에게 보낼 금액과 카톡용 결과 복사까지. 설치·로그인 없이 무료.">
+<meta name="keywords" content="더치페이 계산기, N빵 계산기, 엔빵 계산기, 1/N 계산기, 더치페이, 나눠내기 계산기, 회식비 나누기, 배달비 나누기, 할인 계산기, 쿠폰 계산">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="무료 도구함">
+<meta property="og:title" content="더치페이·N빵 계산기 (할인 반영)">
+<meta property="og:description" content="총 금액·할인·인원만 넣으면 1인당 얼마씩? 1원 나머지 자동 분배, 먼저 결제한 사람에게 보낼 금액과 카톡 복사까지.">
+<meta property="theme-color" content="#0f766e">
+<style>
+:root{
+  --bg:#f1f5f4; --surface:#ffffff; --surface2:#e9f0ee; --ink:#10231f; --ink-soft:#39514a; --muted:#6a817a;
+  --line:#d8e3df; --line2:#bfcfc9; --accent:#0f766e; --accent-ink:#ffffff; --accent-soft:#d5f0ea;
+  --warm:#b4530b;
+  --font:-apple-system,BlinkMacSystemFont,"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --shadow:0 1px 2px rgba(10,35,30,.05),0 10px 26px rgba(10,35,30,.07);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0b1412; --surface:#131f1c; --surface2:#1a2a26; --ink:#ecf5f2; --ink-soft:#c1d3cd; --muted:#8ba39b;
+    --line:#24372f; --line2:#33493f; --accent:#4fd1c5; --accent-ink:#04211d; --accent-soft:#12332e;
+    --warm:#e0a458; --shadow:0 1px 2px rgba(0,0,0,.35),0 12px 28px rgba(0,0,0,.4); }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.55;
+  padding:0 0 calc(40px + env(safe-area-inset-bottom));-webkit-text-size-adjust:100%}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px}
+header{padding:22px 0 14px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.brand{display:flex;align-items:center;gap:8px;font-size:11.5px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+.brand i{display:block;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+h1{margin:8px 0 4px;font-size:23px;line-height:1.25;letter-spacing:-.02em;font-weight:800}
+.sub{margin:0;color:var(--muted);font-size:12.5px}
+section{margin:14px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+.card-h{display:flex;align-items:center;gap:8px;padding:11px 14px;border-bottom:1px solid var(--line);background:var(--surface2);font-size:12px;letter-spacing:.03em;color:var(--ink-soft)}
+.card-h b{font-weight:700;color:var(--ink)}
+.card-h .tag{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--muted)}
+.card-b{padding:14px}
+button{cursor:pointer;font-family:inherit;font-size:13.5px;padding:9px 13px;border-radius:10px;border:1px solid var(--line2);
+  background:var(--surface2);color:var(--ink);-webkit-tap-highlight-color:transparent}
+button:active{transform:translateY(1px)}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+.hint{font-size:11.5px;color:var(--muted);margin-top:6px;line-height:1.5}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.ok-msg{font-size:12px;color:var(--accent);align-self:center;font-weight:600}
+
+/* 결과 */
+.hero{text-align:center;padding:14px 4px 12px;border-bottom:1px dashed var(--line)}
+.hero .hl{font-size:11.5px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
+.hero-amt{font-family:var(--mono);font-size:clamp(30px,9.5vw,42px);font-weight:800;letter-spacing:-.03em;line-height:1.2;margin-top:2px;color:var(--accent);word-break:break-all}
+.hero-note{margin-top:5px;font-size:12px;color:var(--ink-soft)}
+.tbl{width:100%;border-collapse:collapse;margin-top:4px}
+.tbl th,.tbl td{padding:8px 2px;font-size:12.5px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl th{text-align:left;font-weight:500;color:var(--ink-soft);width:56%}
+.tbl td{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl tr:last-child th,.tbl tr:last-child td{border-bottom:0}
+.tbl tr.zero td,.tbl tr.zero th{color:var(--muted)}
+.tbl tr.tot td,.tbl tr.tot th{font-weight:700;color:var(--ink)}
+.tbl tr.tot td{color:var(--accent);font-size:14px}
+.tbl tr.minus td{color:var(--warm)}
+.payer{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--accent-soft);font-size:12.5px;font-weight:600;color:var(--ink);line-height:1.5}
+.payer small{display:block;font-weight:500;font-size:11px;color:var(--ink-soft);margin-top:2px}
+
+/* 입력 */
+.field{margin-bottom:12px}
+.field:last-of-type{margin-bottom:0}
+.field > label,.flabel{display:block;font-size:11.5px;font-weight:700;color:var(--ink-soft);letter-spacing:.02em;margin-bottom:5px}
+.field > label .opt{font-weight:500;color:var(--muted)}
+.money{display:flex;align-items:center;gap:8px;border:1px solid var(--line2);border-radius:10px;background:var(--surface2);padding:0 12px}
+.money:focus-within{outline:2px solid var(--accent);outline-offset:1px}
+.money input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font-family:var(--mono);font-size:20px;font-weight:700;
+  text-align:right;padding:11px 0;letter-spacing:-.01em;-moz-appearance:textfield}
+.money input::-webkit-outer-spin-button,.money input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.money input:focus{outline:none}
+.money .u{font-size:12.5px;color:var(--muted);font-family:var(--mono);flex:0 0 auto}
+.money.sm input{font-size:16px;font-weight:600;padding:9px 0}
+.qchips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.qchips button{padding:6px 10px;font-size:11.5px;border-radius:999px;background:var(--surface);color:var(--ink-soft);font-family:var(--mono)}
+.qchips button.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+.stepper{display:flex;align-items:center;gap:8px}
+.stepper button{width:46px;height:46px;padding:0;font-size:20px;font-weight:700;border-radius:12px;line-height:1;flex:0 0 auto}
+.stepper input{flex:1;min-width:0;height:46px;border:1px solid var(--line2);border-radius:12px;background:var(--surface2);
+  color:var(--ink);font-family:var(--mono);font-size:20px;font-weight:700;text-align:center;-moz-appearance:textfield}
+.stepper input::-webkit-outer-spin-button,.stepper input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.stepper .u{font-size:12.5px;color:var(--muted);flex:0 0 auto}
+.txt{width:100%;padding:11px 12px;border:1px solid var(--line2);border-radius:10px;background:var(--surface2);color:var(--ink);
+  font-family:inherit;font-size:15px}
+.txt:focus{outline:2px solid var(--accent);outline-offset:1px}
+
+/* 안내 */
+.guide{margin:0;padding:0;list-style:none}
+.guide li{padding:9px 0;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--ink-soft);line-height:1.55}
+.guide li:last-child{border-bottom:0;padding-bottom:0}
+.guide b{color:var(--ink)}
+.guide code{font-family:var(--mono);font-size:11.5px;background:var(--surface2);padding:1px 5px;border-radius:4px;color:var(--ink)}
+
+footer{margin:18px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:11px;color:var(--muted);line-height:1.65}
+footer b{color:var(--ink-soft)}
+
+/* 채널 안내 배너 (네이버 블로그·유튜브) */
+.ch-banner{margin:20px 0 14px;padding:13px 15px;border:1px solid rgba(128,128,128,.35);border-radius:12px;
+  background:rgba(128,128,128,.07);display:flex;flex-wrap:wrap;gap:9px 12px;align-items:center;justify-content:space-between;
+  font-size:13px;line-height:1.45}
+.ch-banner p{margin:0;flex:1 1 200px;font-weight:700;color:inherit;opacity:.92}
+.ch-banner .ch-links{display:flex;flex-wrap:wrap;gap:7px}
+.ch-banner a{display:inline-flex;align-items:center;gap:5px;padding:7px 12px;border-radius:999px;
+  border:1px solid rgba(128,128,128,.42);background:rgba(128,128,128,.12);
+  font-size:12.5px;font-weight:700;text-decoration:none;color:inherit;white-space:nowrap;line-height:1.2}
+.ch-banner a:hover{background:rgba(128,128,128,.22)}
+@media(max-width:480px){.ch-banner{padding:12px 13px;gap:8px}.ch-banner p{flex:1 1 100%;font-size:12.5px}
+  .ch-banner .ch-links{width:100%}.ch-banner a{font-size:12px;padding:7px 11px}}
+
+@media print{.ch-banner{display:none!important}}
+</style>
+<meta name="google-site-verification" content="x7bCWBQZ4RIo9Fh2r9HrEstTLqEPsi5Pe-eCdfZSqpQ">
+<meta name="naver-site-verification" content="4dabb1f59e7d4c4abcac872125d6a086f0eb3bb9" />
+<link rel="canonical" href="https://ryudohyun550.github.io/free-wep-tool/dutch-pay-calc/">
+<meta property="og:url" content="https://ryudohyun550.github.io/free-wep-tool/dutch-pay-calc/">
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand"><i></i>DUTCH PAY · 1/N</div>
+  <h1>더치페이·N빵 계산기</h1>
+  <p class="sub">결제 금액과 인원만 넣으면 1인당 얼마씩 내야 하는지 바로 계산. 할인·쿠폰도 빼고 나눠 드립니다.</p>
+</header>
+
+<section class="card" id="resultCard">
+  <div class="card-h"><b>정산 결과</b><span class="tag" id="resTag">30,000원 ÷ 4명</span></div>
+  <div class="card-b">
+    <div class="hero">
+      <div class="hl">1인당</div>
+      <div class="hero-amt" id="perAmt" aria-live="polite">7,500원</div>
+      <div class="hero-note" id="perNote"></div>
+    </div>
+    <table class="tbl">
+      <tbody>
+        <tr><th>결제 금액</th><td id="vTotal">30,000원</td></tr>
+        <tr class="minus zero" id="rowDisc"><th>할인·쿠폰</th><td id="vDisc">−0원</td></tr>
+        <tr class="tot"><th>실제 결제 금액</th><td id="vPay">30,000원</td></tr>
+        <tr><th>인원</th><td id="vPeople">4명</td></tr>
+        <tr><th>나머지</th><td id="vRem">없음</td></tr>
+      </tbody>
+    </table>
+    <div class="payer" id="payerMsg" hidden></div>
+    <div class="btns">
+      <button type="button" class="primary" id="copyBtn">📋 결과 복사 (카톡용)</button>
+      <button type="button" id="resetBtn">초기화</button>
+      <span class="ok-msg" id="copyMsg" aria-live="polite"></span>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <div class="card-h"><b>입력</b><span class="tag">금액 · 인원</span></div>
+  <div class="card-b">
+    <div class="field">
+      <label for="total">결제 금액</label>
+      <div class="money"><input type="number" id="total" inputmode="numeric" min="0" step="100" value="30000" placeholder="0"><span class="u">원</span></div>
+      <div class="qchips" id="amtChips">
+        <button type="button" data-a="10000">1만</button>
+        <button type="button" data-a="20000">2만</button>
+        <button type="button" data-a="30000">3만</button>
+        <button type="button" data-a="50000">5만</button>
+        <button type="button" data-a="100000">10만</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="discount">할인·쿠폰 <span class="opt">(선택)</span></label>
+      <div class="money sm"><input type="number" id="discount" inputmode="numeric" min="0" step="100" value="0" placeholder="0"><span class="u">원</span></div>
+      <p class="hint">쿠폰·할인 금액을 빼고 나눕니다. 배달비·팁은 결제 금액에 더해서 넣으세요.</p>
+    </div>
+
+    <div class="field">
+      <label for="people">인원 수</label>
+      <div class="stepper">
+        <button type="button" id="minusBtn" aria-label="인원 한 명 줄이기">−</button>
+        <input type="number" id="people" inputmode="numeric" min="1" max="99" step="1" value="4">
+        <button type="button" id="plusBtn" aria-label="인원 한 명 늘리기">+</button>
+        <span class="u">명</span>
+      </div>
+      <div class="qchips" id="pplChips">
+        <button type="button" data-p="2">2명</button>
+        <button type="button" data-p="3">3명</button>
+        <button type="button" data-p="4">4명</button>
+        <button type="button" data-p="5">5명</button>
+        <button type="button" data-p="6">6명</button>
+        <button type="button" data-p="8">8명</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="payer">먼저 결제한 사람 <span class="opt">(선택)</span></label>
+      <input type="text" id="payer" class="txt" maxlength="12" placeholder="이름 예: 지훈" autocomplete="off">
+      <p class="hint">이름을 넣으면 나머지 사람이 누구에게 얼마씩 보내면 되는지 알려 줍니다.</p>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <div class="card-h"><b>계산식 · 이용 팁</b><span class="tag">READ ME</span></div>
+  <div class="card-b">
+    <ul class="guide">
+      <li><b>1인당 금액</b> = <code>(결제 금액 − 할인·쿠폰) ÷ 인원 수</code></li>
+      <li><b>1원 단위 나머지</b> — 딱 나눠떨어지지 않으면 기본 금액은 내림으로 계산하고, 나머지 1원은 앞사람 일부가 1원씩 더 냅니다. 예) 10,000원을 3명이 나누면 2명은 3,333원, 1명은 3,334원.</li>
+      <li><b>할인·쿠폰</b> — 금액을 넣으면 할인을 뺀 실제 결제 금액을 인원수로 나눕니다. 할인율(%)이 아니라 할인 <b>금액</b>을 넣는 칸이에요.</li>
+      <li><b>먼저 결제한 사람</b> — 한 명이 전액을 냈다면 이름을 넣어 보세요. 나머지 인원이 그 사람에게 보낼 금액을 문장으로 정리해 줍니다.</li>
+      <li><b>입력한 내용</b>은 이 브라우저에만 저장되고 서버로 보내지 않습니다.</li>
+    </ul>
+  </div>
+</section>
+
+<aside class="ch-banner" aria-label="운영 채널 안내">
+  <p>새 도구와 생활 계산 팁은 이 채널에 먼저 올립니다</p>
+  <span class="ch-links">
+    <a href="https://blog.naver.com/yudo_hyun" target="_blank" rel="noopener">네이버 블로그</a>
+    <a href="https://www.youtube.com/channel/UCh8gCpfV8OZ4JHo1-bCNzsQ" target="_blank" rel="noopener">유튜브 · 팩트 가전</a>
+  </span>
+</aside>
+
+<footer>
+  <b>더치페이·N빵 계산기</b> — 모든 계산은 이 브라우저에서만 합니다. 설치·로그인·결제 없음.<br>
+  계산식: 1인당 = (결제 금액 − 할인·쿠폰) ÷ 인원 수. 나머지는 내림 기본 금액 + 나머지 인원이 1원씩 더 부담하는 방식이라 합계가 실제 결제 금액과 정확히 같습니다.
+</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+
+  /* ===== CALC:START ===== */
+  var CALC = (function(){
+    function split(total, discount, people){
+      total = Math.max(0, Math.floor(+total || 0));
+      discount = Math.max(0, Math.min(total, Math.floor(+discount || 0)));
+      people = Math.max(1, Math.min(99, Math.floor(+people || 1)));
+      var payable = total - discount;
+      var base = Math.floor(payable / people);
+      var rem = payable - base * people;
+      return { total: total, discount: discount, payable: payable, people: people,
+               base: base, rem: rem, high: base + (rem > 0 ? 1 : 0) };
+    }
+    function won(n){
+      var s = String(Math.round(Math.abs(+n || 0)));
+      return s.replace(/\B(?=(\d{3})+(?!\d))/g, ",") + "원";
+    }
+    return { split: split, won: won };
+  })();
+  /* ===== CALC:END ===== */
+
+  var state = { r: null, payer: "" };
+
+  function textOf(){
+    var r = state.r;
+    var lines = ["[더치페이 정산]"];
+    if (r.discount > 0) lines.push("결제 금액 " + CALC.won(r.total) + " · 할인 " + CALC.won(r.discount) + " → " + CALC.won(r.payable));
+    else lines.push("결제 금액 " + CALC.won(r.total));
+    lines.push("인원 " + r.people + "명");
+    if (r.people === 1) lines.push("1인당 " + CALC.won(r.payable));
+    else if (r.rem === 0) lines.push("1인당 " + CALC.won(r.base));
+    else lines.push("1인당 " + CALC.won(r.base) + " (" + r.rem + "명 " + CALC.won(r.high) + " · " + (r.people - r.rem) + "명 " + CALC.won(r.base) + ")");
+    if (state.payer && r.people > 1){
+      lines.push(state.payer + "에게 " + (r.people - 1) + "명이 " + CALC.won(r.base) + "씩 보내면 돼요.");
+      if (r.rem > 0) lines.push("나머지 " + CALC.won(r.rem) + "은 " + r.rem + "명이 1원씩 더 부담.");
+    }
+    return lines.join("\n");
+  }
+
+  function render(){
+    var total = +$("total").value || 0;
+    var disc = +$("discount").value || 0;
+    var ppl = +$("people").value || 1;
+    if (ppl < 1) ppl = 1;
+    if (ppl > 99) ppl = 99;
+    var r = CALC.split(total, disc, ppl);
+    state.r = r;
+    state.payer = ($("payer").value || "").trim();
+
+    $("perAmt").textContent = CALC.won(r.base);
+    if (r.people === 1){
+      $("perNote").textContent = "1명이면 전액 그대로예요.";
+    } else if (r.rem === 0){
+      $("perNote").textContent = r.people + "명이 똑같이 " + CALC.won(r.base) + "씩 내면 딱 맞아요.";
+    } else {
+      $("perNote").textContent = "나머지 " + CALC.won(r.rem) + " → " + r.rem + "명은 " + CALC.won(r.high) + ", " + (r.people - r.rem) + "명은 " + CALC.won(r.base);
+    }
+
+    $("resTag").textContent = CALC.won(r.payable) + " ÷ " + r.people + "명";
+    $("vTotal").textContent = CALC.won(r.total);
+    $("vDisc").textContent = "−" + CALC.won(r.discount);
+    $("rowDisc").className = "minus" + (r.discount === 0 ? " zero" : "");
+    $("vPay").textContent = CALC.won(r.payable);
+    $("vPeople").textContent = r.people + "명";
+    $("vRem").textContent = r.rem === 0 ? "없음" : CALC.won(r.rem);
+
+    var pm = $("payerMsg");
+    pm.textContent = "";
+    if (state.payer && r.people > 1){
+      pm.hidden = false;
+      pm.appendChild(document.createTextNode(state.payer + "에게 " + (r.people - 1) + "명이 " + CALC.won(r.base) + "씩 보내면 돼요."));
+      if (r.rem > 0){
+        var sm = document.createElement("small");
+        sm.textContent = "나머지 " + CALC.won(r.rem) + "은 " + r.rem + "명이 1원씩 더 부담해요.";
+        pm.appendChild(sm);
+      }
+    } else {
+      pm.hidden = true;
+    }
+
+    var ac = $("amtChips").getElementsByTagName("button");
+    for (var i = 0; i < ac.length; i++) ac[i].className = (+ac[i].getAttribute("data-a") === r.total) ? "on" : "";
+    var pc = $("pplChips").getElementsByTagName("button");
+    for (var j = 0; j < pc.length; j++) pc[j].className = (+pc[j].getAttribute("data-p") === r.people) ? "on" : "";
+
+    try {
+      localStorage.setItem("dpc.t", total);
+      localStorage.setItem("dpc.d", disc);
+      localStorage.setItem("dpc.p", ppl);
+      localStorage.setItem("dpc.n", state.payer);
+    } catch(e){}
+  }
+
+  ["total", "discount", "people", "payer"].forEach(function(id){
+    $(id).addEventListener("input", render);
+  });
+  $("total").addEventListener("change", function(){ if ((+$("total").value || 0) < 0) $("total").value = 0; render(); });
+  $("discount").addEventListener("change", function(){ if ((+$("discount").value || 0) < 0) $("discount").value = 0; render(); });
+  $("people").addEventListener("change", function(){
+    var v = Math.floor(+$("people").value || 1);
+    $("people").value = Math.max(1, Math.min(99, v));
+    render();
+  });
+
+  function step(d){
+    var v = Math.floor(+$("people").value || 1) + d;
+    $("people").value = Math.max(1, Math.min(99, v));
+    render();
+  }
+  $("minusBtn").addEventListener("click", function(){ step(-1); });
+  $("plusBtn").addEventListener("click", function(){ step(1); });
+
+  $("amtChips").addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest("button") : null;
+    if (!b) return;
+    $("total").value = b.getAttribute("data-a");
+    render();
+  });
+  $("pplChips").addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest("button") : null;
+    if (!b) return;
+    $("people").value = b.getAttribute("data-p");
+    render();
+  });
+
+  $("resetBtn").addEventListener("click", function(){
+    $("total").value = 30000; $("discount").value = 0; $("people").value = 4; $("payer").value = "";
+    $("copyMsg").textContent = "";
+    render();
+  });
+
+  $("copyBtn").addEventListener("click", function(){
+    var txt = textOf();
+    var msg = $("copyMsg");
+    var done = function(){ msg.textContent = "복사됨!"; setTimeout(function(){ msg.textContent = ""; }, 1800); };
+    var fallback = function(){
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        document.execCommand("copy"); document.body.removeChild(ta);
+      } catch(e){}
+      done();
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(done, fallback);
+    } else fallback();
+  });
+
+  try {
+    if (localStorage.getItem("dpc.t") !== null) $("total").value = localStorage.getItem("dpc.t");
+    if (localStorage.getItem("dpc.d") !== null) $("discount").value = localStorage.getItem("dpc.d");
+    if (localStorage.getItem("dpc.p") !== null) $("people").value = localStorage.getItem("dpc.p");
+    if (localStorage.getItem("dpc.n") !== null) $("payer").value = localStorage.getItem("dpc.n");
+  } catch(e){}
+
+  render();
+})();
+</script>
+<!-- cwa:github-io --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ba8af2101e5f4355bcf58f8ac2e3f560"}'></script><!-- /cwa:github-io -->
+</body>
+</html>
