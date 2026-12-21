@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>AI API 요금 비교 2026 – 18개 모델 토큰 비용 계산기 (Gemini·GPT·Claude·DeepSeek·Qwen) | 무료 도구함</title>
+<meta name="description" content="Gemini Helium, GPT-6.3 Astra, Claude Fable 5.2, DeepSeek V4.1 Flash, Qwen4, Kimi K3, GLM-5.3, Grok 4.7 등 18개 AI 모델의 API 요금을 1M 토큰당 입력·출력 단가로 비교하고 월 토큰 비용을 달러(USD)·원화(KRW)로 즉시 계산. 무료 티어·컨텍스트·29종 A vs B 비교 페이지 포함.">
+<meta name="keywords" content="AI API 요금 비교, 토큰 비용 계산기, LLM 가격 비교, GPT-6.3 Astra 가격, Gemini Helium 가격, Claude 가격, DeepSeek V4.1 Flash 가격, Qwen4 가격, Kimi K3 가격, GLM-5.3 가격, Grok 4.7 가격, AI 비용 계산기, API pricing comparison, token cost calculator, LLM pricing 2026">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="무료 도구함">
+<meta property="og:title" content="AI API 요금 비교 2026 – 18개 모델 토큰 비용 계산기 (Gemini·GPT·Claude·DeepSeek·Qwen) | 무료 도구함">
+<meta property="og:description" content="Gemini Helium, GPT-6.3 Astra, Claude Fable 5.2, DeepSeek V4.1 Flash, Qwen4, Kimi K3, GLM-5.3, Grok 4.7 등 18개 AI 모델의 API 요금을 1M 토큰당 입력·출력 단가로 비교하고 월 토큰 비용을 달러(USD)·원화(KRW)로 즉시 계산. 무료 티어·컨텍스트·29종 A vs B 비교 페이지 포함.">
+<meta property="og:url" content="https://ryudohyun550.github.io/free-wep-tool/ai-compare/">
+<meta property="og:locale" content="ko_KR">
+<meta name="theme-color" content="#f6f7f5">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23162b3f'/%3E%3Crect x='14' y='14' width='16' height='16' rx='3' fill='%23fff'/%3E%3Crect x='34' y='14' width='16' height='16' rx='3' fill='%238fd8c9'/%3E%3Crect x='14' y='34' width='16' height='16' rx='3' fill='%238fd8c9'/%3E%3Crect x='34' y='34' width='16' height='16' rx='3' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f6f7f5;--surface:#fff;--surface2:#eef2f4;--ink:#16202c;--ink-soft:#39485a;--muted:#6b7a8d;
+  --line:#e2e6ea;--line2:#cfd7de;--accent:#162b3f;--accent-2:#0f766e;--accent-soft:#e3f3ef;
+  --warm:#b4530b;--radius:14px;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --font:-apple-system,BlinkMacSystemFont,"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  --shadow:0 1px 2px rgba(16,28,46,.05),0 10px 30px rgba(16,28,46,.06);
+}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#101518;--surface:#181f24;--surface2:#1f2830;--ink:#eaf0f4;--ink-soft:#c2cdd6;--muted:#8796a3;
+    --line:#263036;--line2:#36424c;--accent:#e9eff4;--accent-2:#63c7b8;--accent-soft:#15302c;
+    --warm:#e0a458;--shadow:0 1px 2px rgba(0,0,0,.3),0 12px 30px rgba(0,0,0,.35);}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.62;
+  letter-spacing:-.01em;overflow-wrap:anywhere;padding-bottom:30px}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+.top{border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--surface) 92%,transparent);position:sticky;top:0;z-index:20;backdrop-filter:blur(8px)}
+.top-in{display:flex;align-items:center;gap:8px;min-height:56px;font-weight:700;font-size:14.5px;flex-wrap:nowrap}
+.top-in .brand{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.top-in .mark{width:26px;height:26px;border-radius:7px;background:var(--accent);color:var(--bg);display:grid;place-items:center;font-size:12px;flex:0 0 auto}
+.top-in .crumb{color:var(--muted);font-weight:600;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-in .sep{color:var(--muted);font-weight:400}
+.top-in .spacer{flex:1}
+.top-in .nav-pill{display:inline-flex;align-items:center;gap:4px;padding:6px 10px;border-radius:999px;background:var(--accent);color:var(--bg);font-size:11.5px;font-weight:700;white-space:nowrap;line-height:1.2;flex:0 0 auto}
+.lang-btn{padding:6px 10px;border-radius:999px;border:1px solid var(--line2);background:var(--surface);color:var(--ink-soft);font-family:inherit;font-size:11.5px;font-weight:700;cursor:pointer;flex:0 0 auto;line-height:1.2;white-space:nowrap}
+@media(max-width:520px){.top-in .crumb, .top-in .sep{display:none}}
+/* language */
+.en{display:none}
+html[data-lang="en"] .ko{display:none}
+html[data-lang="en"] .en{display:inline}
+html[data-lang="en"] .en.blk{display:block}
+.crumbs{font-size:12px;color:var(--muted);padding:14px 0 0;line-height:1.5}
+.crumbs a{border-bottom:1px dotted var(--line2)}
+.hero{padding:16px 0 6px}
+.hero .tag{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.12em;color:var(--accent-2);background:var(--accent-soft);border-radius:999px;padding:3px 10px;margin-bottom:8px}
+.hero h1{font-size:clamp(22px,4.8vw,31px);line-height:1.25;margin:0 0 8px;font-weight:800;letter-spacing:-.04em}
+.hero h1 .h1-sub{font-weight:700;color:var(--ink-soft)}
+.hero p{margin:0;color:var(--ink-soft);max-width:730px;font-size:14px}
+.hero .meta{margin-top:10px;font-size:12px;color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);margin:14px 0;overflow:hidden}
+.card-h{display:flex;align-items:center;gap:8px;padding:11px 15px;border-bottom:1px solid var(--line);background:var(--surface2);font-size:12.5px;color:var(--ink-soft);flex-wrap:wrap}
+.card-h b{color:var(--ink);font-weight:800;font-size:13px}
+.card-h .tag{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--muted)}
+.card-b{padding:15px}
+h3{font-size:15px;margin:16px 0 6px;font-weight:800}
+p{margin:0 0 8px}
+.muted{color:var(--muted)}
+/* duel cards */
+.duel{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:stretch;margin:14px 0}
+.mcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:15px;min-width:0}
+.mcard .mk{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.04em}
+.mcard h2{font-size:19px;margin:2px 0 8px;font-weight:800;letter-spacing:-.03em;line-height:1.25}
+.mcard .pbig{font-family:var(--mono);font-size:clamp(20px,5.4vw,26px);font-weight:800;color:var(--accent-2);letter-spacing:-.03em;line-height:1.25}
+.mcard .pbig small{font-size:11.5px;color:var(--muted);font-weight:600;font-family:var(--font);letter-spacing:0}
+.mcard .pline{font-size:12.5px;color:var(--ink-soft);margin-top:2px;font-family:var(--mono)}
+.mcard .chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+.mcard .chip{font-size:10.5px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:2px 8px;color:var(--ink-soft);background:var(--surface2);line-height:1.5}
+.mcard .chip.free{color:var(--accent-2);border-color:color-mix(in srgb,var(--accent-2) 35%,transparent)}
+.mcard .chip.none{color:var(--muted)}
+.duel .vs{display:grid;place-items:center;font-weight:800;font-size:12px;color:var(--muted);letter-spacing:.08em}
+@media(max-width:600px){.duel{grid-template-columns:1fr;gap:6px}.duel .vs{padding:2px 0}}
+/* calculator */
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:720px){.calc-grid{grid-template-columns:1fr;gap:10px}}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:12px;font-weight:700;color:var(--ink-soft);margin-bottom:4px}
+.field .row{display:flex;align-items:center;gap:8px}
+.field input[type=range]{flex:1;min-width:0;width:100%;accent-color:var(--accent-2);height:28px;margin:0}
+.tok{display:flex;align-items:center;gap:4px;border:1px solid var(--line2);border-radius:9px;background:var(--surface2);padding:0 8px;flex:0 0 auto}
+.tok input{width:78px;border:0;background:transparent;color:var(--ink);font-family:var(--mono);font-size:14px;font-weight:700;text-align:right;padding:8px 0;-moz-appearance:textfield;outline:none}
+.tok input::-webkit-outer-spin-button,.tok input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.tok span{font-size:11px;color:var(--muted);font-family:var(--mono)}
+.presets{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 12px}
+.presets button{padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink-soft);font-family:inherit;font-size:11.5px;cursor:pointer;line-height:1.3}
+.presets button:hover{border-color:var(--accent-2);color:var(--accent-2)}
+.rate-row{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);flex-wrap:wrap;margin-top:2px}
+.rate-row input{width:76px;border:1px solid var(--line2);border-radius:8px;background:var(--surface2);color:var(--ink);font-family:var(--mono);font-size:13px;text-align:right;padding:6px 7px;-moz-appearance:textfield}
+.rate-row input::-webkit-outer-spin-button,.rate-row input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.usage{font-size:11.5px;color:var(--muted);margin-top:6px}
+.res-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:520px){.res-grid{grid-template-columns:1fr}}
+.res{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--surface2);min-width:0}
+.res .rn{font-size:12px;font-weight:700;color:var(--ink-soft);display:flex;justify-content:space-between;gap:6px;align-items:baseline;flex-wrap:wrap}
+.badge-cheap{color:var(--accent-2);font-size:10.5px;font-weight:800;white-space:nowrap}
+.res .rusd{font-family:var(--mono);font-size:clamp(22px,6.4vw,28px);font-weight:800;letter-spacing:-.03em;color:var(--accent);line-height:1.25;margin-top:2px}
+.res .rkrw{font-family:var(--mono);font-size:13px;color:var(--muted);font-weight:700}
+.res .rbrk{font-size:11.5px;color:var(--ink-soft);margin-top:6px;line-height:1.5;font-family:var(--mono)}
+.bar{height:7px;border-radius:999px;background:var(--line);overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;border-radius:999px;background:var(--accent-2);transition:width .18s}
+.win{margin-top:12px;padding:11px 13px;border-radius:11px;background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent-2) 30%,transparent);font-size:13px;line-height:1.55;font-weight:600}
+.win b{color:var(--accent-2)}
+/* hub calculator list */
+.mres{margin-top:4px}
+.mrow{display:grid;grid-template-columns:22px minmax(0,1fr) auto 96px;gap:8px;align-items:center;padding:7px 2px;border-bottom:1px solid var(--line);font-size:12.5px}
+.mrow:last-child{border-bottom:0}
+.mrow .rk{font-family:var(--mono);font-size:11px;color:var(--muted);text-align:right}
+.mrow .mn{min-width:0;display:flex;flex-direction:column;line-height:1.3}
+.mrow .mn b{font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mrow .mn em{font-style:normal;font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mrow .mc{text-align:right;display:flex;flex-direction:column;line-height:1.3;font-family:var(--mono)}
+.mrow .mc b{font-size:12.5px;font-weight:700;color:var(--ink)}
+.mrow .mc em{font-style:normal;font-size:10.5px;color:var(--muted)}
+.mrow .mb{height:6px;border-radius:999px;background:var(--line);overflow:hidden}
+.mrow .mb i{display:block;height:100%;border-radius:999px;background:color-mix(in srgb,var(--accent-2) 55%,transparent)}
+.mrow.best .mn b{color:var(--accent-2)}
+.mrow.best .mb i{background:var(--accent-2)}
+@media(max-width:520px){.mrow{grid-template-columns:20px minmax(0,1fr) auto}.mrow .mb{display:none}}
+.summary{font-size:12.5px;color:var(--ink-soft);padding:10px 12px;border-radius:10px;background:var(--surface2);margin-bottom:6px;line-height:1.55}
+.summary b{color:var(--ink)}
+/* tables */
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table.tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+table.tbl th,table.tbl td{padding:8px 7px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.tbl thead th{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.02em;background:var(--surface2);white-space:nowrap}
+table.tbl td.num,table.tbl th.num{text-align:right;font-family:var(--mono);white-space:nowrap;font-variant-numeric:tabular-nums}
+table.tbl tr:last-child td{border-bottom:0}
+table.tbl td.rowh{font-weight:700;color:var(--ink-soft);font-size:12px;white-space:nowrap}
+table.tbl td.mdl b{display:block;font-weight:700}
+table.tbl td.mdl span{color:var(--muted);font-size:11px}
+table.tbl td.mdl a:hover b{color:var(--accent-2)}
+.fcell{font-size:11px;white-space:nowrap}
+.f-free{color:var(--accent-2);font-weight:700}
+.f-credit{color:var(--warm);font-weight:700}
+.f-none{color:var(--muted)}
+table.cmp td{font-size:12px}
+table.cmp td.num,table.cmp th.num{text-align:right}
+table.cmp td.rowh{width:26%}
+table.cmp .win-cell{color:var(--accent-2);font-weight:800}
+table.cmp code{font-family:var(--mono);font-size:10.5px;background:var(--surface2);padding:1px 4px;border-radius:4px;word-break:break-all}
+@media(max-width:680px){.hide-sm{display:none}}
+/* comparison cards */
+.cmpgrid{display:grid;grid-template-columns:1fr 1fr;gap:11px;padding:14px 15px 16px}
+@media(max-width:720px){.cmpgrid{grid-template-columns:1fr}}
+.cmpcard{display:flex;flex-direction:column;gap:4px;border:1px solid var(--line);border-radius:12px;padding:13px;background:var(--surface);transition:.15s;min-width:0}
+.cmpcard:hover{border-color:var(--accent-2);transform:translateY(-1px)}
+.cmpcard .tagpill{align-self:flex-start;font-size:10px;font-weight:800;letter-spacing:.04em;border-radius:999px;padding:2px 8px;background:var(--surface2);color:var(--ink-soft);border:1px solid var(--line)}
+.cmpcard .tagpill.flagship{color:var(--accent-2);border-color:color-mix(in srgb,var(--accent-2) 30%,transparent);background:var(--accent-soft)}
+.cmpcard .tagpill.same{color:var(--warm);border-color:color-mix(in srgb,var(--warm) 30%,transparent);background:color-mix(in srgb,var(--warm) 8%,transparent)}
+.cmpcard h3{margin:2px 0 0;font-size:15px;font-weight:800;letter-spacing:-.02em;line-height:1.3}
+.cmpcard h3 em{font-style:normal;color:var(--muted);font-weight:600;font-size:12px;padding:0 2px}
+.cmpcard .prices{margin:0;font-size:11.5px;color:var(--ink-soft);font-family:var(--mono);line-height:1.5}
+.cmpcard .save{margin:2px 0 0;font-size:11.5px;color:var(--accent-2);font-weight:700}
+.fchips{display:flex;gap:6px;flex-wrap:wrap;padding:12px 15px 0}
+.fchips button{padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink-soft);font-family:inherit;font-size:11.5px;cursor:pointer}
+.fchips button.on{background:var(--accent);color:var(--bg);border-color:var(--accent);font-weight:700}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);font-size:12.5px;padding:20px;border:1.5px dashed var(--line);border-radius:12px}
+/* article bits */
+.picklist{list-style:none;margin:0 0 10px;padding:0}
+.picklist li{padding:8px 0;border-bottom:1px solid var(--line);font-size:13px;color:var(--ink-soft);line-height:1.55}
+.picklist li:last-child{border-bottom:0}
+.picklist b{color:var(--ink)}
+.note{font-size:12px;color:var(--muted);line-height:1.65}
+.srclist{margin:6px 0 0;padding-left:18px;font-size:12px;color:var(--ink-soft);line-height:1.7}
+.srclist a{border-bottom:1px dotted var(--line2);color:var(--accent-2)}
+.faq details{border-bottom:1px solid var(--line);padding:10px 0}
+.faq details:last-child{border-bottom:0}
+.faq summary{font-size:13.5px;font-weight:700;cursor:pointer;line-height:1.45;list-style:none;display:flex;gap:8px;align-items:flex-start}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"Q";font-family:var(--mono);font-size:11px;color:var(--accent-2);font-weight:800;flex:0 0 auto;margin-top:2px}
+.faq details p{margin:7px 0 0 18px;font-size:12.5px;color:var(--ink-soft);line-height:1.65}
+.rellist{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+@media(max-width:620px){.rellist{grid-template-columns:1fr}}
+.rellist a{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--surface);font-size:12.5px;line-height:1.45}
+.rellist a:hover{border-color:var(--accent-2)}
+.rellist b{display:block;font-size:13px}
+.rellist span{color:var(--muted);font-size:11.5px;font-family:var(--mono)}
+.method{font-size:12px;color:var(--muted);line-height:1.65;margin:16px 0 6px}
+.method h3{font-size:13px;color:var(--ink);margin:0 0 5px}
+.method a{color:var(--accent-2);border-bottom:1px dotted var(--line2)}
+/* banner + footer */
+.ch-banner{margin:20px 0 14px;padding:13px 15px;border:1px solid rgba(128,128,128,.35);border-radius:12px;
+  background:rgba(128,128,128,.07);display:flex;flex-wrap:wrap;gap:9px 12px;align-items:center;justify-content:space-between;font-size:13px;line-height:1.45}
+.ch-banner p{margin:0;flex:1 1 200px;font-weight:700;color:inherit;opacity:.92}
+.ch-banner .ch-links{display:flex;flex-wrap:wrap;gap:7px}
+.ch-banner a{display:inline-flex;align-items:center;gap:5px;padding:7px 12px;border-radius:999px;border:1px solid rgba(128,128,128,.42);
+  background:rgba(128,128,128,.12);font-size:12.5px;font-weight:700;text-decoration:none;color:inherit;white-space:nowrap;line-height:1.2}
+.ch-banner a:hover{background:rgba(128,128,128,.22)}
+@media(max-width:480px){.ch-banner{padding:12px 13px;gap:8px}.ch-banner p{flex:1 1 100%;font-size:12.5px}
+  .ch-banner .ch-links{width:100%}.ch-banner a{font-size:12px;padding:7px 11px}}
+.foot{border-top:1px solid var(--line);background:var(--surface);padding:18px 0 26px;font-size:11.5px;color:var(--muted);margin-top:20px}
+.foot .in{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
+@media print{.ch-banner,.top{display:none!important}}
+</style>
+<meta name="google-site-verification" content="x7bCWBQZ4RIo9Fh2r9HrEstTLqEPsi5Pe-eCdfZSqpQ">
+<meta name="naver-site-verification" content="4dabb1f59e7d4c4abcac872125d6a086f0eb3bb9" />
+<link rel="canonical" href="https://ryudohyun550.github.io/free-wep-tool/ai-compare/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "AI API 요금 비교·토큰 비용 계산기", "url": "https://ryudohyun550.github.io/free-wep-tool/ai-compare/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": ["ko", "en"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "Gemini Helium, GPT-6.3 Astra, Claude Fable 5.2, DeepSeek V4.1 Flash, Qwen4, Kimi K3, GLM-5.3, Grok 4.7 등 18개 AI 모델의 API 요금을 1M 토큰당 입력·출력 단가로 비교하고 월 토큰 비용을 달러(USD)·원화(KRW)로 즉시 계산. 무료 티어·컨텍스트·29종 A vs B 비교 페이지 포함."}, {"@type": "ItemList", "name": "AI 모델 A vs B 요금 비교", "numberOfItems": 29, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Gemini Helium vs GPT-6.3 Astra API 요금 비교", "url": "https://ryudohyun550.github.io/free-wep-tool/ai-compare/gemini-helium-vs-gpt-6-3-astra/"}, {"@type": "ListItem", "position": 2, "name": "Gemini Helium vs Claude Sonnet 5.5 API 요금 비교", "url": "https://ryudohyun550.github.io/free-wep-tool/ai-compare/gemini-helium-vs-claude-sonnet-5-5/"}, {"@type": "ListItem", "position": 3, "name": "Gemini Helium vs Claude Fable 5.2 API 요금 비교", "url": "https://ryudohyun550.github.io/free-wep-tool/ai-compare/gemini-helium-vs-claude-fable-5-2/"}, {"@type": "ListItem", "position": 4, "name": "Gemini Helium vs DeepSeek V4.1 Flash API 요금 비교", "url": "https://ryudohyun550.github.io/free-wep-tool/ai-compare/gemini-helium-vs-deepseek-v4-1-flash/"}, {"@type": "ListItem", "position": 5, "name": "Gemini Helium vs Qwen4-Max API 요금 비교", "url": "https://ryudohyun550.github.io/free-wep-tool/ai-compare/gemini-helium-vs-qwen4-max/"}, {"@type": "ListItem", "position": 6, "name": "Gemini Helium vs Muse Glimmer 1.5 API 요금 비교", "url": "https://ryudohyun550.github.io/free-wep-tool/ai-compare/gemini-helium-vs-muse-glimmer-1-5/"}, {"@type": "ListItem", "position": 7, "name": "Gemini Helium vs Grok 4.7 API 요금 비교", "url": "https://ryudohyun550.github.io/free-wep-tool/ai-compare/gemini-helium-vs-grok-4-7/"}, {"@type": "ListItem", "position": 8, "name": "Gemini Helium vs GLM-5.3 API 요금 비교", "url": "https://ryudohyun550.github.io/free-wep-tool/ai-compare/gemini-helium-vs-glm-5-3/"}, {"@type": "ListItem", "position": 9, "name": "GPT-6.3 Astra vs Claude Fable 5.2 API 요금 비교", "url": "https://ryudohyun550.github.io/free-wep-tool/ai-compare/gpt-6-3-astra-vs-claude-fable-5-2/"}, {"@type": "ListItem", "position": 10, "name": "GPT-6.3 Astra vs Claude Opus 5.5 API 요금 비교", "url": "https://ryudohyun550.github.io/free-wep-tool/ai-compare/gpt-6-3-astra-vs-claude-opus-5-5/"}, {"@type": "ListItem", "position": 11, "name": "GPT-6.3 Astra vs Claude Sonnet 5.5 API 요금 비교", "url": "https://ryudohyun550.github.io/free-wep-tool/ai-compare/gpt-6-3-astra-vs-claude-sonnet-5-5/"}, {"@type": "ListItem", "position": 12, "name": "GPT-6.3 Astra vs DeepSeek V4.1 Flash API 요금 비교", "url": "https://ryudohyun550.github.io/free-wep-tool/ai-compare/gpt-6-3-astra-vs-deepseek-v4-1-flash/"}, {"@type": "ListItem", "position": 13, "name": "GPT-6.3 Astra vs Grok 4.7 API 요금 비교", "url": "https://ryudohyun550.github.io/free-wep-tool/ai-compare/gpt-6-3-astra-vs-grok-4-7/"}, {"@type": "ListItem", "position": 14, "name": "GPT-6.3 Astra vs Kimi K3 API 요금 비교", "url": "https://ryudohyun550.github.io/free-wep-tool/ai-compare/gpt-6-3-astra-vs-kimi-k3/"}, {"@type": "ListItem", "position": 15, "name": "GPT-6.3 Astra vs GLM-5.3 API 요금 비교", "url": "https://ryudohyun550.github.io/free-wep-tool/ai-compare/gpt-6-3-astra-vs-glm-5-3/"}, {"@type": "ListItem", "position": 16, "name": "Claude Sonnet 5.5 vs DeepSeek V4.1 Flash API 요금 비교", "url": "https://ryudohyun550.github.io/free-wep-tool/ai-compare/claude-sonnet-5-5-vs-deepseek-v4-1-flash/"}, {"@type": "ListItem", "position": 17, "name": "Claude Sonnet 5.5 vs Qwen4-Max API 요금 비교", "url": "https://ryudohyun550.github.io/free-wep-tool/ai-compare/claude-sonnet-5-5-vs-qwen4-max/"}, {"@type": "ListItem", "position": 18, "name": "Claude Sonnet 5.5 vs GLM-5.3 API 요금 비교", "url": "https://ryudohyun550.github.io/free-wep-tool/ai-compare/claude-sonnet-5-5-vs-glm-5-3/"}, {"@type": "ListItem", "position": 19, "name": "Claude Opus 5.5 vs Claude Fable 5.2 API 요금 비교", "url": "https://ryudohyun550.github.io/free-wep-tool/ai-compare/claude-opus-5-5-vs-claude-fable-5-2/"}, {"@type": "ListItem", "position": 20, "name": "Claude Haiku 5.5 vs Qwen4-35B-A3B API 요금 비교", "url": "https://ryudohyun550.github.io/free-wep-tool/ai-compare/claude-haiku-5-5-vs-qwen4-35b-a3b/"}, {"@type": "ListItem", "position": 21, "name": "DeepSeek V4.1 Flash vs Qwen4-35B-A3B API 요금 비교", "url": "https://ryudohyun550.github.io/free-wep-tool/ai-compare/deepseek-v4-1-flash-vs-qwen4-35b-a3b/"}, {"@type": "ListItem", "position": 22, "name": "DeepSeek V4.1 Flash vs GLM-5.3 Flash API 요금 비교", "url": "https://ryudohyun550.github.io/free-wep-tool/ai-compare/deepseek-v4-1-flash-vs-glm-5-3-flash/"}, {"@type": "ListItem", "position": 23, "name": "DeepSeek V4.1 Flash vs Muse Glimmer 1.5 API 요금 비교", "url": "https://ryudohyun550.github.io/free-wep-tool/ai-compare/deepseek-v4-1-flash-vs-muse-glimmer-1-5/"}, {"@type": "ListItem", "position": 24, "name": "DeepSeek V4 Pro vs DeepSeek V4.1 Flash API 요금 비교", "url": "https://ryudohyun550.github.io/free-wep-tool/ai-compare/deepseek-v4-pro-vs-deepseek-v4-1-flash/"}, {"@type": "ListItem", "position": 25, "name": "Qwen4-35B-A3B vs Muse Glimmer 1.5 API 요금 비교", "url": "https://ryudohyun550.github.io/free-wep-tool/ai-compare/qwen4-35b-a3b-vs-muse-glimmer-1-5/"}, {"@type": "ListItem", "position": 26, "name": "Qwen4-Max vs Qwen4-35B-A3B API 요금 비교", "url": "https://ryudohyun550.github.io/free-wep-tool/ai-compare/qwen4-max-vs-qwen4-35b-a3b/"}, {"@type": "ListItem", "position": 27, "name": "Qwen4-35B-A3B vs GLM-5.3 Flash API 요금 비교", "url": "https://ryudohyun550.github.io/free-wep-tool/ai-compare/qwen4-35b-a3b-vs-glm-5-3-flash/"}, {"@type": "ListItem", "position": 28, "name": "Kimi K3 vs GLM-5.3 API 요금 비교", "url": "https://ryudohyun550.github.io/free-wep-tool/ai-compare/kimi-k3-vs-glm-5-3/"}, {"@type": "ListItem", "position": 29, "name": "Claude Haiku 5.5 vs Gemini 3.8 Flash API 요금 비교", "url": "https://ryudohyun550.github.io/free-wep-tool/ai-compare/claude-haiku-5-5-vs-gemini-3-8-flash/"}]}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap top-in">
+  <a class="brand" href="../"><span class="mark" aria-hidden="true">▦</span> 무료 도구함</a>
+  <span class="sep">/</span>
+  <span class="crumb">AI 요금 비교</span>
+  <span class="spacer"></span>
+  <a class="nav-pill" href="../blog/">📝 블로그</a>
+  <button type="button" class="lang-btn" id="langBtn" aria-label="Language / 언어">EN</button>
+</div></header>
+<div class="wrap">
+  <section class="hero">
+    <div class="tag">AI API PRICING · 2026-12-21</div>
+    <h1><span class="ko">AI API 요금 비교 — 18개 모델 토큰 비용 계산기</span><span class="en">AI API Pricing Comparison — Token Cost Calculator for 18 Models</span></h1>
+    <p><span class="ko">Gemini Helium, GPT-6.3 Astra, Claude, DeepSeek, Qwen, Kimi, GLM, Grok까지. 2026-12-21 기준 공식 API 단가(1M 토큰당 USD)를 한 표에 정리하고, 월 입력·출력 토큰을 넣으면 달러와 원화로 바로 계산해 드립니다.</span><span class="en">Gemini Helium, GPT-6.3 Astra, Claude, DeepSeek, Qwen, Kimi, GLM and Grok. Official list prices per 1M tokens (USD) as of 2026-12-21, with a live monthly cost calculator in USD and KRW.</span></p>
+    <div class="meta"><span class="ko">2026-12-21 요금 확인 · 1M 토큰당 USD · 환율 1,337원/USD · A vs B 비교 29종</span><span class="en">Prices checked 2026-12-21 · USD per 1M tokens · FX 1,337 KRW/USD · 29 head-to-head pages</span></div>
+  </section>
+
+  <section class="card" id="calc">
+    <div class="card-h"><b><span class="ko">월 토큰 비용 계산기 — 18개 모델 한눈에</span><span class="en">Monthly token cost calculator — all 18 models</span></b><span class="tag">USD · KRW</span></div>
+    <div class="card-b">
+      <div class="presets" id="presets">
+        <button type="button" data-in="1" data-out="0.2"><span class="ko">가볍게 1M·0.2M</span><span class="en">Light 1M·0.2M</span></button>
+        <button type="button" data-in="10" data-out="2"><span class="ko">사이드 10M·2M</span><span class="en">Side project 10M·2M</span></button>
+        <button type="button" data-in="50" data-out="10"><span class="ko">콘텐츠 50M·10M</span><span class="en">Content 50M·10M</span></button>
+        <button type="button" data-in="200" data-out="40"><span class="ko">스타트업 200M·40M</span><span class="en">Startup 200M·40M</span></button>
+        <button type="button" data-in="1000" data-out="200"><span class="ko">대규모 1B·200M</span><span class="en">Scale 1B·200M</span></button>
+      </div>
+      <div class="calc-grid">
+        <div>
+          <div class="field">
+            <label for="inNum"><span class="ko">월 입력 토큰 (백만)</span><span class="en">Monthly input tokens (millions)</span></label>
+            <div class="row">
+              <input type="range" id="inRange" min="0" max="1000" step="1" value="10" aria-label="Monthly input tokens slider">
+              <span class="tok"><input type="number" id="inNum" inputmode="decimal" min="0" max="100000" step="0.1" value="10"><span>M</span></span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="outNum"><span class="ko">월 출력 토큰 (백만)</span><span class="en">Monthly output tokens (millions)</span></label>
+            <div class="row">
+              <input type="range" id="outRange" min="0" max="300" step="1" value="2" aria-label="Monthly output tokens slider">
+              <span class="tok"><input type="number" id="outNum" inputmode="decimal" min="0" max="100000" step="0.1" value="2"><span>M</span></span>
+            </div>
+          </div>
+          <div class="rate-row"><label for="rateNum"><span class="ko">환율</span><span class="en">FX rate</span></label> <span>1 USD =</span> <input type="number" id="rateNum" inputmode="numeric" min="500" max="5000" step="1" value="1337" aria-label="KRW per USD"> <span>KRW</span></div>
+          <div class="usage" id="usageLine"></div>
+        </div>
+        <div>
+          <div class="summary" id="calcSummary"></div>
+          <div class="mres" id="calcList" role="list" aria-live="polite"></div>
+        </div>
+      </div>
+      <p class="note" style="margin-top:10px"><span class="ko">계산식: 월 입력(백만) × 입력 단가 + 월 출력(백만) × 출력 단가. 표준(Standard) 요금 기준이며 캐시·배치 할인, 장문 할증, 세금은 반영하지 않았습니다. 환율을 바꾸면 원화가 다시 계산됩니다.</span><span class="en">Formula: monthly input (M) × input price + monthly output (M) × output price. Standard rates only; caching, batch discounts, long-context surcharges, and taxes are not included. Edit the FX rate to recalculate KRW.</span></p>
+    </div>
+  </section>
+
+  <section class="card" id="pricing">
+    <div class="card-h"><b><span class="ko">AI 모델 API 요금표 (1M 토큰당 USD)</span><span class="en">AI model API price table (USD per 1M tokens)</span></b><span class="tag">18 models</span></div>
+    <div class="table-wrap">
+      <table class="tbl">
+        <thead><tr>
+          <th><span class="ko">모델 · 제공사</span><span class="en">Model · maker</span></th>
+          <th class="num"><span class="ko">입력</span><span class="en">Input</span></th>
+          <th class="num"><span class="ko">출력</span><span class="en">Output</span></th>
+          <th class="num hide-sm"><span class="ko">캐시</span><span class="en">Cached</span></th>
+          <th class="num hide-sm"><span class="ko">컨텍스트</span><span class="en">Context</span></th>
+          <th><span class="ko">무료</span><span class="en">Free</span></th>
+          <th class="hide-sm"><span class="ko">강점</span><span class="en">Best for</span></th>
+        </tr></thead>
+        <tbody>
+<tr><td class="mdl"><a href="./claude-haiku-5-5-vs-qwen4-35b-a3b/"><b>Qwen4-35B-A3B</b></a><span>Alibaba (Qwen)</span></td><td class="num">$0.06</td><td class="num">$0.36</td><td class="num hide-sm">$0.003</td><td class="num hide-sm">1M</td><td class="fcell f-credit"><span class="ko">가입 크레딧</span><span class="en">Trial credit</span></td><td class="hide-sm"><span class="ko">오픈웨이트(Apache 2.0 · 35B 총·3B 활성) 초저가 대량 처리</span><span class="en">Open-weight (Apache 2.0, 35B total / 3B active) ultra-cheap batch work</span></td></tr>
+<tr><td class="mdl"><a href="./claude-haiku-5-5-vs-qwen4-35b-a3b/"><b>Claude Haiku 5.5</b></a><span>Anthropic</span></td><td class="num">$0.10</td><td class="num">$0.50</td><td class="num hide-sm">$0.01</td><td class="num hide-sm">1M</td><td class="fcell f-none"><span class="ko">없음</span><span class="en">None</span></td><td class="hide-sm"><span class="ko">대량 분류·추출·라우팅처럼 빠르고 값싼 처리가 필요한 작업</span><span class="en">High-volume classification, extraction, and routing</span></td></tr>
+<tr><td class="mdl"><b>Qwen3.8-Flash</b><span>Alibaba (Qwen)</span></td><td class="num">$0.15</td><td class="num">$0.47</td><td class="num hide-sm">—</td><td class="num hide-sm">1M</td><td class="fcell f-credit"><span class="ko">가입 크레딧</span><span class="en">Trial credit</span></td><td class="hide-sm"><span class="ko">초저가 경량 모델 — 간단한 챗봇·요약·추출</span><span class="en">Ultra-cheap lightweight model for simple chat, summaries, and extraction</span></td></tr>
+<tr><td class="mdl"><a href="./deepseek-v4-1-flash-vs-glm-5-3-flash/"><b>GLM-5.3 Flash</b></a><span>Z.AI (Zhipu)</span></td><td class="num">$0.15</td><td class="num">$0.50</td><td class="num hide-sm">$0.03</td><td class="num hide-sm">1M</td><td class="fcell f-none"><span class="ko">없음</span><span class="en">None</span></td><td class="hide-sm"><span class="ko">GLM-5.3 라인업의 초저가 경량 모델 (1M 컨텍스트)</span><span class="en">Ultra-cheap lightweight tier in the GLM-5.3 lineup with 1M context</span></td></tr>
+<tr><td class="mdl"><a href="./gemini-helium-vs-deepseek-v4-1-flash/"><b>DeepSeek V4.1 Flash</b></a><span>DeepSeek</span></td><td class="num">$0.30</td><td class="num">$1.20</td><td class="num hide-sm">$0.006</td><td class="num hide-sm">1M</td><td class="fcell f-none"><span class="ko">없음</span><span class="en">None</span></td><td class="hide-sm"><span class="ko">1M 컨텍스트·비전 입력·사고 모드를 가장 싸게 쓰는 대량 작업</span><span class="en">Cheapest 1M-context multimodal work with thinking mode</span></td></tr>
+<tr><td class="mdl"><a href="./gemini-helium-vs-muse-glimmer-1-5/"><b>Muse Glimmer 1.5</b></a><span>Meta</span></td><td class="num">$0.30</td><td class="num">$1.20</td><td class="num hide-sm">$0.04</td><td class="num hide-sm">1.05M</td><td class="fcell f-none"><span class="ko">없음</span><span class="en">None</span></td><td class="hide-sm"><span class="ko">텍스트·이미지·영상 입력 + 추론을 저렴하게</span><span class="en">Affordable reasoning with text, image, and video input</span></td></tr>
+<tr><td class="mdl"><a href="./claude-haiku-5-5-vs-gemini-3-8-flash/"><b>Gemini 3.8 Flash</b></a><span>Google</span></td><td class="num">$0.75</td><td class="num">$3.75</td><td class="num hide-sm">$0.075</td><td class="num hide-sm">1.05M</td><td class="fcell f-free"><span class="ko">무료 티어</span><span class="en">Free tier</span></td><td class="hide-sm"><span class="ko">프로모션 기간의 가성비 플래시 — 영상·문서 처리</span><span class="en">Value-priced Flash during the promotion — video and document processing</span></td></tr>
+<tr><td class="mdl"><a href="./deepseek-v4-pro-vs-deepseek-v4-1-flash/"><b>DeepSeek V4 Pro</b></a><span>DeepSeek</span></td><td class="num">$1.32</td><td class="num">$3.96</td><td class="num hide-sm">$0.044</td><td class="num hide-sm">1M</td><td class="fcell f-none"><span class="ko">없음</span><span class="en">None</span></td><td class="hide-sm"><span class="ko">DeepSeek의 고성능 모드 — 어려운 추론·코딩</span><span class="en">DeepSeek&#x27;s higher-capability tier for harder reasoning and coding</span></td></tr>
+<tr><td class="mdl"><a href="./gemini-helium-vs-glm-5-3/"><b>GLM-5.3</b></a><span>Z.AI (Zhipu)</span></td><td class="num">$1.40</td><td class="num">$4.40</td><td class="num hide-sm">$0.26</td><td class="num hide-sm">1M</td><td class="fcell f-none"><span class="ko">없음</span><span class="en">None</span></td><td class="hide-sm"><span class="ko">1M 컨텍스트·코딩·에이전트형 추론을 중간 가격에</span><span class="en">1M context, coding, and agentic reasoning at a mid-range price</span></td></tr>
+<tr><td class="mdl"><a href="./gemini-helium-vs-qwen4-max/"><b>Qwen4-Max</b></a><span>Alibaba (Qwen)</span></td><td class="num">$1.50</td><td class="num">$4.50</td><td class="num hide-sm">$0.075</td><td class="num hide-sm">1M</td><td class="fcell f-credit"><span class="ko">가입 크레딧</span><span class="en">Trial credit</span></td><td class="hide-sm"><span class="ko">Qwen 플래그십 — 1M 컨텍스트·사고 모드·강한 코딩</span><span class="en">Qwen flagship: 1M context, thinking mode, strong coding</span></td></tr>
+<tr><td class="mdl"><a href="./gemini-helium-vs-gpt-6-3-astra/"><b>Gemini Helium</b></a><span>Google</span></td><td class="num">$1.50</td><td class="num">$7.50</td><td class="num hide-sm">$0.075</td><td class="num hide-sm">1.05M</td><td class="fcell f-free"><span class="ko">무료 티어</span><span class="en">Free tier</span></td><td class="hide-sm"><span class="ko">1M 통합 컨텍스트·5단계 사고·영상 입력이 필요한 고용량 멀티모달 작업</span><span class="en">High-volume multimodal work with a unified 1M context and five thinking levels</span></td></tr>
+<tr><td class="mdl"><a href="./gemini-helium-vs-grok-4-7/"><b>Grok 4.7</b></a><span>xAI</span></td><td class="num">$2.00</td><td class="num">$6.00</td><td class="num hide-sm">$0.50</td><td class="num hide-sm">500K</td><td class="fcell f-none"><span class="ko">없음</span><span class="en">None</span></td><td class="hide-sm"><span class="ko">코딩·에이전트 도구 호출·최소 환각과 X/웹 검색 도구</span><span class="en">Coding, agentic tool calling, and built-in web/X search tools</span></td></tr>
+<tr><td class="mdl"><a href="./gemini-helium-vs-claude-sonnet-5-5/"><b>Claude Sonnet 5.5</b></a><span>Anthropic</span></td><td class="num">$2.00</td><td class="num">$10.00</td><td class="num hide-sm">$0.10</td><td class="num hide-sm">1M</td><td class="fcell f-none"><span class="ko">없음</span><span class="en">None</span></td><td class="hide-sm"><span class="ko">속도·지능·가격 균형이 필요한 범용 작업과 대규모 에이전트</span><span class="en">General-purpose work needing a balance of speed, intelligence, and price</span></td></tr>
+<tr><td class="mdl"><b>GPT-6.2 Sol</b><span>OpenAI</span></td><td class="num">$2.00</td><td class="num">$10.00</td><td class="num hide-sm">$0.10</td><td class="num hide-sm">1.05M</td><td class="fcell f-none"><span class="ko">없음</span><span class="en">None</span></td><td class="hide-sm"><span class="ko">일상 업무·코딩·대규모 에이전트 운영의 가격·성능 균형</span><span class="en">Everyday work, coding, and agents at scale with balanced price-performance</span></td></tr>
+<tr><td class="mdl"><a href="./gpt-6-3-astra-vs-kimi-k3/"><b>Kimi K3</b></a><span>Moonshot AI</span></td><td class="num">$3.00</td><td class="num">$15.00</td><td class="num hide-sm">$0.30</td><td class="num hide-sm">1.05M</td><td class="fcell f-none"><span class="ko">없음</span><span class="en">None</span></td><td class="hide-sm"><span class="ko">1M 컨텍스트 + 오픈웨이트 플래그십 (에이전트·코딩)</span><span class="en">1M-context open-weight flagship for agents and coding</span></td></tr>
+<tr><td class="mdl"><a href="./gpt-6-3-astra-vs-claude-opus-5-5/"><b>Claude Opus 5.5</b></a><span>Anthropic</span></td><td class="num">$4.00</td><td class="num">$20.00</td><td class="num hide-sm">$0.20</td><td class="num hide-sm">1M</td><td class="fcell f-none"><span class="ko">없음</span><span class="en">None</span></td><td class="hide-sm"><span class="ko">장기 실행 에이전트 코딩·지식 작업 (프론티어 품질을 절반 가격에)</span><span class="en">Long-running agentic coding and knowledge work at half the flagship price</span></td></tr>
+<tr><td class="mdl"><a href="./gemini-helium-vs-claude-fable-5-2/"><b>Claude Fable 5.2</b></a><span>Anthropic</span></td><td class="num">$8.00</td><td class="num">$40.00</td><td class="num hide-sm">$0.20</td><td class="num hide-sm">1M</td><td class="fcell f-none"><span class="ko">없음</span><span class="en">None</span></td><td class="hide-sm"><span class="ko">난도 높은 추론과 장기(long-horizon) 에이전트 작업</span><span class="en">Demanding reasoning and long-horizon agentic work</span></td></tr>
+<tr><td class="mdl"><a href="./gemini-helium-vs-gpt-6-3-astra/"><b>GPT-6.3 Astra</b></a><span>OpenAI</span></td><td class="num">$8.00</td><td class="num">$40.00</td><td class="num hide-sm">$0.40</td><td class="num hide-sm">1.05M</td><td class="fcell f-none"><span class="ko">없음</span><span class="en">None</span></td><td class="hide-sm"><span class="ko">코딩·비주얼 디자인·전문 작업 등 가장 어려운 문제</span><span class="en">The hardest coding, visual design, and professional tasks</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card-b" style="padding-top:10px">
+      <p class="note"><span class="ko">모델 이름을 누르면 해당 모델이 포함된 첫 번째 A vs B 비교 페이지로 이동합니다. 표시 단가는 2026-12-18~21 각사 공식 요금 페이지에서 확인한 표준 텍스트 토큰 가격이고, 캐시 입력은 캐시 히트(읽기) 기준입니다. 배치·오프피크·장문 할증은 모델별로 다릅니다. · <a href="./models.json" style="color:var(--accent-2);border-bottom:1px dotted var(--line2)">models.json 데이터</a></span><span class="en">Tap a model name to open the first head-to-head page that includes it. Prices are standard text-token list prices checked on official pages Dec 18–21, 2026; cached input is the cache-read rate. Batch, off-peak, and long-context pricing vary by model. · <a href="./models.json" style="color:var(--accent-2);border-bottom:1px dotted var(--line2)">models.json data</a></span></p>
+    </div>
+  </section>
+
+  <section class="card" id="compare">
+    <div class="card-h"><b><span class="ko">A vs B 비교 페이지 · 29종</span><span class="en">Head-to-head comparisons · 29 pages</span></b><span class="tag">sliders · FAQ</span></div>
+    <div class="fchips" id="cmpFilters">
+      <button type="button" class="on" data-tag="all"><span class="ko">전체 29</span><span class="en">All 29</span></button>
+      <button type="button" data-tag="flagship"><span class="ko">플래그십 9</span><span class="en">Flagship 9</span></button>
+      <button type="button" data-tag="value"><span class="ko">가성비 17</span><span class="en">Best value 17</span></button>
+      <button type="button" data-tag="same"><span class="ko">같은 회사 3</span><span class="en">Same maker 3</span></button>
+    </div>
+    <div class="cmpgrid" id="cmpGrid">
+<a class="cmpcard" href="./gemini-helium-vs-gpt-6-3-astra/" data-tag="flagship"><span class="tagpill flagship"><span class="ko">플래그십</span><span class="en">Flagship</span></span><h3>Gemini Helium <em>vs</em> GPT-6.3 Astra</h3><p class="prices"><span class="ko">입력 $1.50 vs $8.00 · 출력 $7.50 vs $40.00</span><span class="en">Input $1.50 vs $8.00 · Output $7.50 vs $40.00</span></p><p class="save"><span class="ko">Gemini Helium가 3:1 블렌드 기준 5.3배 저렴 →</span><span class="en">Gemini Helium is 5.3x cheaper (3:1 blend) →</span></p></a>
+<a class="cmpcard" href="./gemini-helium-vs-claude-sonnet-5-5/" data-tag="flagship"><span class="tagpill flagship"><span class="ko">플래그십</span><span class="en">Flagship</span></span><h3>Gemini Helium <em>vs</em> Claude Sonnet 5.5</h3><p class="prices"><span class="ko">입력 $1.50 vs $2.00 · 출력 $7.50 vs $10.00</span><span class="en">Input $1.50 vs $2.00 · Output $7.50 vs $10.00</span></p><p class="save"><span class="ko">Gemini Helium가 3:1 블렌드 기준 1.3배 저렴 →</span><span class="en">Gemini Helium is 1.3x cheaper (3:1 blend) →</span></p></a>
+<a class="cmpcard" href="./gemini-helium-vs-claude-fable-5-2/" data-tag="flagship"><span class="tagpill flagship"><span class="ko">플래그십</span><span class="en">Flagship</span></span><h3>Gemini Helium <em>vs</em> Claude Fable 5.2</h3><p class="prices"><span class="ko">입력 $1.50 vs $8.00 · 출력 $7.50 vs $40.00</span><span class="en">Input $1.50 vs $8.00 · Output $7.50 vs $40.00</span></p><p class="save"><span class="ko">Gemini Helium가 3:1 블렌드 기준 5.3배 저렴 →</span><span class="en">Gemini Helium is 5.3x cheaper (3:1 blend) →</span></p></a>
+<a class="cmpcard" href="./gemini-helium-vs-deepseek-v4-1-flash/" data-tag="value"><span class="tagpill value"><span class="ko">가성비</span><span class="en">Best value</span></span><h3>Gemini Helium <em>vs</em> DeepSeek V4.1 Flash</h3><p class="prices"><span class="ko">입력 $1.50 vs $0.30 · 출력 $7.50 vs $1.20</span><span class="en">Input $1.50 vs $0.30 · Output $7.50 vs $1.20</span></p><p class="save"><span class="ko">DeepSeek V4.1 Flash가 3:1 블렌드 기준 5.7배 저렴 →</span><span class="en">DeepSeek V4.1 Flash is 5.7x cheaper (3:1 blend) →</span></p></a>
+<a class="cmpcard" href="./gemini-helium-vs-qwen4-max/" data-tag="value"><span class="tagpill value"><span class="ko">가성비</span><span class="en">Best value</span></span><h3>Gemini Helium <em>vs</em> Qwen4-Max</h3><p class="prices"><span class="ko">입력 $1.50 vs $1.50 · 출력 $7.50 vs $4.50</span><span class="en">Input $1.50 vs $1.50 · Output $7.50 vs $4.50</span></p><p class="save"><span class="ko">Qwen4-Max가 3:1 블렌드 기준 1.3배 저렴 →</span><span class="en">Qwen4-Max is 1.3x cheaper (3:1 blend) →</span></p></a>
+<a class="cmpcard" href="./gemini-helium-vs-muse-glimmer-1-5/" data-tag="value"><span class="tagpill value"><span class="ko">가성비</span><span class="en">Best value</span></span><h3>Gemini Helium <em>vs</em> Muse Glimmer 1.5</h3><p class="prices"><span class="ko">입력 $1.50 vs $0.30 · 출력 $7.50 vs $1.20</span><span class="en">Input $1.50 vs $0.30 · Output $7.50 vs $1.20</span></p><p class="save"><span class="ko">Muse Glimmer 1.5가 3:1 블렌드 기준 5.7배 저렴 →</span><span class="en">Muse Glimmer 1.5 is 5.7x cheaper (3:1 blend) →</span></p></a>
+<a class="cmpcard" href="./gemini-helium-vs-grok-4-7/" data-tag="flagship"><span class="tagpill flagship"><span class="ko">플래그십</span><span class="en">Flagship</span></span><h3>Gemini Helium <em>vs</em> Grok 4.7</h3><p class="prices"><span class="ko">입력 $1.50 vs $2.00 · 출력 $7.50 vs $6.00</span><span class="en">Input $1.50 vs $2.00 · Output $7.50 vs $6.00</span></p><p class="save"><span class="ko">3:1 블렌드 단가가 같은 모델입니다 →</span><span class="en">Same 3:1 blended price →</span></p></a>
+<a class="cmpcard" href="./gemini-helium-vs-glm-5-3/" data-tag="value"><span class="tagpill value"><span class="ko">가성비</span><span class="en">Best value</span></span><h3>Gemini Helium <em>vs</em> GLM-5.3</h3><p class="prices"><span class="ko">입력 $1.50 vs $1.40 · 출력 $7.50 vs $4.40</span><span class="en">Input $1.50 vs $1.40 · Output $7.50 vs $4.40</span></p><p class="save"><span class="ko">GLM-5.3가 3:1 블렌드 기준 1.4배 저렴 →</span><span class="en">GLM-5.3 is 1.4x cheaper (3:1 blend) →</span></p></a>
+<a class="cmpcard" href="./gpt-6-3-astra-vs-claude-fable-5-2/" data-tag="flagship"><span class="tagpill flagship"><span class="ko">플래그십</span><span class="en">Flagship</span></span><h3>GPT-6.3 Astra <em>vs</em> Claude Fable 5.2</h3><p class="prices"><span class="ko">입력 $8.00 vs $8.00 · 출력 $40.00 vs $40.00</span><span class="en">Input $8.00 vs $8.00 · Output $40.00 vs $40.00</span></p><p class="save"><span class="ko">3:1 블렌드 단가가 같은 모델입니다 →</span><span class="en">Same 3:1 blended price →</span></p></a>
+<a class="cmpcard" href="./gpt-6-3-astra-vs-claude-opus-5-5/" data-tag="flagship"><span class="tagpill flagship"><span class="ko">플래그십</span><span class="en">Flagship</span></span><h3>GPT-6.3 Astra <em>vs</em> Claude Opus 5.5</h3><p class="prices"><span class="ko">입력 $8.00 vs $4.00 · 출력 $40.00 vs $20.00</span><span class="en">Input $8.00 vs $4.00 · Output $40.00 vs $20.00</span></p><p class="save"><span class="ko">Claude Opus 5.5가 3:1 블렌드 기준 2.0배 저렴 →</span><span class="en">Claude Opus 5.5 is 2.0x cheaper (3:1 blend) →</span></p></a>
+<a class="cmpcard" href="./gpt-6-3-astra-vs-claude-sonnet-5-5/" data-tag="flagship"><span class="tagpill flagship"><span class="ko">플래그십</span><span class="en">Flagship</span></span><h3>GPT-6.3 Astra <em>vs</em> Claude Sonnet 5.5</h3><p class="prices"><span class="ko">입력 $8.00 vs $2.00 · 출력 $40.00 vs $10.00</span><span class="en">Input $8.00 vs $2.00 · Output $40.00 vs $10.00</span></p><p class="save"><span class="ko">Claude Sonnet 5.5가 3:1 블렌드 기준 4.0배 저렴 →</span><span class="en">Claude Sonnet 5.5 is 4.0x cheaper (3:1 blend) →</span></p></a>
+<a class="cmpcard" href="./gpt-6-3-astra-vs-deepseek-v4-1-flash/" data-tag="value"><span class="tagpill value"><span class="ko">가성비</span><span class="en">Best value</span></span><h3>GPT-6.3 Astra <em>vs</em> DeepSeek V4.1 Flash</h3><p class="prices"><span class="ko">입력 $8.00 vs $0.30 · 출력 $40.00 vs $1.20</span><span class="en">Input $8.00 vs $0.30 · Output $40.00 vs $1.20</span></p><p class="save"><span class="ko">DeepSeek V4.1 Flash가 3:1 블렌드 기준 30.5배 저렴 →</span><span class="en">DeepSeek V4.1 Flash is 30.5x cheaper (3:1 blend) →</span></p></a>
+<a class="cmpcard" href="./gpt-6-3-astra-vs-grok-4-7/" data-tag="flagship"><span class="tagpill flagship"><span class="ko">플래그십</span><span class="en">Flagship</span></span><h3>GPT-6.3 Astra <em>vs</em> Grok 4.7</h3><p class="prices"><span class="ko">입력 $8.00 vs $2.00 · 출력 $40.00 vs $6.00</span><span class="en">Input $8.00 vs $2.00 · Output $40.00 vs $6.00</span></p><p class="save"><span class="ko">Grok 4.7가 3:1 블렌드 기준 5.3배 저렴 →</span><span class="en">Grok 4.7 is 5.3x cheaper (3:1 blend) →</span></p></a>
+<a class="cmpcard" href="./gpt-6-3-astra-vs-kimi-k3/" data-tag="value"><span class="tagpill value"><span class="ko">가성비</span><span class="en">Best value</span></span><h3>GPT-6.3 Astra <em>vs</em> Kimi K3</h3><p class="prices"><span class="ko">입력 $8.00 vs $3.00 · 출력 $40.00 vs $15.00</span><span class="en">Input $8.00 vs $3.00 · Output $40.00 vs $15.00</span></p><p class="save"><span class="ko">Kimi K3가 3:1 블렌드 기준 2.7배 저렴 →</span><span class="en">Kimi K3 is 2.7x cheaper (3:1 blend) →</span></p></a>
+<a class="cmpcard" href="./gpt-6-3-astra-vs-glm-5-3/" data-tag="value"><span class="tagpill value"><span class="ko">가성비</span><span class="en">Best value</span></span><h3>GPT-6.3 Astra <em>vs</em> GLM-5.3</h3><p class="prices"><span class="ko">입력 $8.00 vs $1.40 · 출력 $40.00 vs $4.40</span><span class="en">Input $8.00 vs $1.40 · Output $40.00 vs $4.40</span></p><p class="save"><span class="ko">GLM-5.3가 3:1 블렌드 기준 7.4배 저렴 →</span><span class="en">GLM-5.3 is 7.4x cheaper (3:1 blend) →</span></p></a>
+<a class="cmpcard" href="./claude-sonnet-5-5-vs-deepseek-v4-1-flash/" data-tag="value"><span class="tagpill value"><span class="ko">가성비</span><span class="en">Best value</span></span><h3>Claude Sonnet 5.5 <em>vs</em> DeepSeek V4.1 Flash</h3><p class="prices"><span class="ko">입력 $2.00 vs $0.30 · 출력 $10.00 vs $1.20</span><span class="en">Input $2.00 vs $0.30 · Output $10.00 vs $1.20</span></p><p class="save"><span class="ko">DeepSeek V4.1 Flash가 3:1 블렌드 기준 7.6배 저렴 →</span><span class="en">DeepSeek V4.1 Flash is 7.6x cheaper (3:1 blend) →</span></p></a>
+<a class="cmpcard" href="./claude-sonnet-5-5-vs-qwen4-max/" data-tag="value"><span class="tagpill value"><span class="ko">가성비</span><span class="en">Best value</span></span><h3>Claude Sonnet 5.5 <em>vs</em> Qwen4-Max</h3><p class="prices"><span class="ko">입력 $2.00 vs $1.50 · 출력 $10.00 vs $4.50</span><span class="en">Input $2.00 vs $1.50 · Output $10.00 vs $4.50</span></p><p class="save"><span class="ko">Qwen4-Max가 3:1 블렌드 기준 1.8배 저렴 →</span><span class="en">Qwen4-Max is 1.8x cheaper (3:1 blend) →</span></p></a>
+<a class="cmpcard" href="./claude-sonnet-5-5-vs-glm-5-3/" data-tag="value"><span class="tagpill value"><span class="ko">가성비</span><span class="en">Best value</span></span><h3>Claude Sonnet 5.5 <em>vs</em> GLM-5.3</h3><p class="prices"><span class="ko">입력 $2.00 vs $1.40 · 출력 $10.00 vs $4.40</span><span class="en">Input $2.00 vs $1.40 · Output $10.00 vs $4.40</span></p><p class="save"><span class="ko">GLM-5.3가 3:1 블렌드 기준 1.9배 저렴 →</span><span class="en">GLM-5.3 is 1.9x cheaper (3:1 blend) →</span></p></a>
+<a class="cmpcard" href="./claude-opus-5-5-vs-claude-fable-5-2/" data-tag="same"><span class="tagpill same"><span class="ko">같은 회사</span><span class="en">Same maker</span></span><h3>Claude Opus 5.5 <em>vs</em> Claude Fable 5.2</h3><p class="prices"><span class="ko">입력 $4.00 vs $8.00 · 출력 $20.00 vs $40.00</span><span class="en">Input $4.00 vs $8.00 · Output $20.00 vs $40.00</span></p><p class="save"><span class="ko">Claude Opus 5.5가 3:1 블렌드 기준 2.0배 저렴 →</span><span class="en">Claude Opus 5.5 is 2.0x cheaper (3:1 blend) →</span></p></a>
+<a class="cmpcard" href="./claude-haiku-5-5-vs-qwen4-35b-a3b/" data-tag="value"><span class="tagpill value"><span class="ko">가성비</span><span class="en">Best value</span></span><h3>Claude Haiku 5.5 <em>vs</em> Qwen4-35B-A3B</h3><p class="prices"><span class="ko">입력 $0.10 vs $0.06 · 출력 $0.50 vs $0.36</span><span class="en">Input $0.10 vs $0.06 · Output $0.50 vs $0.36</span></p><p class="save"><span class="ko">Qwen4-35B-A3B가 3:1 블렌드 기준 1.5배 저렴 →</span><span class="en">Qwen4-35B-A3B is 1.5x cheaper (3:1 blend) →</span></p></a>
+<a class="cmpcard" href="./deepseek-v4-1-flash-vs-qwen4-35b-a3b/" data-tag="value"><span class="tagpill value"><span class="ko">가성비</span><span class="en">Best value</span></span><h3>DeepSeek V4.1 Flash <em>vs</em> Qwen4-35B-A3B</h3><p class="prices"><span class="ko">입력 $0.30 vs $0.06 · 출력 $1.20 vs $0.36</span><span class="en">Input $0.30 vs $0.06 · Output $1.20 vs $0.36</span></p><p class="save"><span class="ko">Qwen4-35B-A3B가 3:1 블렌드 기준 3.9배 저렴 →</span><span class="en">Qwen4-35B-A3B is 3.9x cheaper (3:1 blend) →</span></p></a>
+<a class="cmpcard" href="./deepseek-v4-1-flash-vs-glm-5-3-flash/" data-tag="value"><span class="tagpill value"><span class="ko">가성비</span><span class="en">Best value</span></span><h3>DeepSeek V4.1 Flash <em>vs</em> GLM-5.3 Flash</h3><p class="prices"><span class="ko">입력 $0.30 vs $0.15 · 출력 $1.20 vs $0.50</span><span class="en">Input $0.30 vs $0.15 · Output $1.20 vs $0.50</span></p><p class="save"><span class="ko">GLM-5.3 Flash가 3:1 블렌드 기준 2.2배 저렴 →</span><span class="en">GLM-5.3 Flash is 2.2x cheaper (3:1 blend) →</span></p></a>
+<a class="cmpcard" href="./deepseek-v4-1-flash-vs-muse-glimmer-1-5/" data-tag="value"><span class="tagpill value"><span class="ko">가성비</span><span class="en">Best value</span></span><h3>DeepSeek V4.1 Flash <em>vs</em> Muse Glimmer 1.5</h3><p class="prices"><span class="ko">입력 $0.30 vs $0.30 · 출력 $1.20 vs $1.20</span><span class="en">Input $0.30 vs $0.30 · Output $1.20 vs $1.20</span></p><p class="save"><span class="ko">3:1 블렌드 단가가 같은 모델입니다 →</span><span class="en">Same 3:1 blended price →</span></p></a>
+<a class="cmpcard" href="./deepseek-v4-pro-vs-deepseek-v4-1-flash/" data-tag="same"><span class="tagpill same"><span class="ko">같은 회사</span><span class="en">Same maker</span></span><h3>DeepSeek V4 Pro <em>vs</em> DeepSeek V4.1 Flash</h3><p class="prices"><span class="ko">입력 $1.32 vs $0.30 · 출력 $3.96 vs $1.20</span><span class="en">Input $1.32 vs $0.30 · Output $3.96 vs $1.20</span></p><p class="save"><span class="ko">DeepSeek V4.1 Flash가 3:1 블렌드 기준 3.8배 저렴 →</span><span class="en">DeepSeek V4.1 Flash is 3.8x cheaper (3:1 blend) →</span></p></a>
+<a class="cmpcard" href="./qwen4-35b-a3b-vs-muse-glimmer-1-5/" data-tag="value"><span class="tagpill value"><span class="ko">가성비</span><span class="en">Best value</span></span><h3>Qwen4-35B-A3B <em>vs</em> Muse Glimmer 1.5</h3><p class="prices"><span class="ko">입력 $0.06 vs $0.30 · 출력 $0.36 vs $1.20</span><span class="en">Input $0.06 vs $0.30 · Output $0.36 vs $1.20</span></p><p class="save"><span class="ko">Qwen4-35B-A3B가 3:1 블렌드 기준 3.9배 저렴 →</span><span class="en">Qwen4-35B-A3B is 3.9x cheaper (3:1 blend) →</span></p></a>
+<a class="cmpcard" href="./qwen4-max-vs-qwen4-35b-a3b/" data-tag="same"><span class="tagpill same"><span class="ko">같은 회사</span><span class="en">Same maker</span></span><h3>Qwen4-Max <em>vs</em> Qwen4-35B-A3B</h3><p class="prices"><span class="ko">입력 $1.50 vs $0.06 · 출력 $4.50 vs $0.36</span><span class="en">Input $1.50 vs $0.06 · Output $4.50 vs $0.36</span></p><p class="save"><span class="ko">Qwen4-35B-A3B가 3:1 블렌드 기준 16.7배 저렴 →</span><span class="en">Qwen4-35B-A3B is 16.7x cheaper (3:1 blend) →</span></p></a>
+<a class="cmpcard" href="./qwen4-35b-a3b-vs-glm-5-3-flash/" data-tag="value"><span class="tagpill value"><span class="ko">가성비</span><span class="en">Best value</span></span><h3>Qwen4-35B-A3B <em>vs</em> GLM-5.3 Flash</h3><p class="prices"><span class="ko">입력 $0.06 vs $0.15 · 출력 $0.36 vs $0.50</span><span class="en">Input $0.06 vs $0.15 · Output $0.36 vs $0.50</span></p><p class="save"><span class="ko">Qwen4-35B-A3B가 3:1 블렌드 기준 1.8배 저렴 →</span><span class="en">Qwen4-35B-A3B is 1.8x cheaper (3:1 blend) →</span></p></a>
+<a class="cmpcard" href="./kimi-k3-vs-glm-5-3/" data-tag="flagship"><span class="tagpill flagship"><span class="ko">플래그십</span><span class="en">Flagship</span></span><h3>Kimi K3 <em>vs</em> GLM-5.3</h3><p class="prices"><span class="ko">입력 $3.00 vs $1.40 · 출력 $15.00 vs $4.40</span><span class="en">Input $3.00 vs $1.40 · Output $15.00 vs $4.40</span></p><p class="save"><span class="ko">GLM-5.3가 3:1 블렌드 기준 2.8배 저렴 →</span><span class="en">GLM-5.3 is 2.8x cheaper (3:1 blend) →</span></p></a>
+<a class="cmpcard" href="./claude-haiku-5-5-vs-gemini-3-8-flash/" data-tag="value"><span class="tagpill value"><span class="ko">가성비</span><span class="en">Best value</span></span><h3>Claude Haiku 5.5 <em>vs</em> Gemini 3.8 Flash</h3><p class="prices"><span class="ko">입력 $0.10 vs $0.75 · 출력 $0.50 vs $3.75</span><span class="en">Input $0.10 vs $0.75 · Output $0.50 vs $3.75</span></p><p class="save"><span class="ko">Claude Haiku 5.5가 3:1 블렌드 기준 7.5배 저렴 →</span><span class="en">Claude Haiku 5.5 is 7.5x cheaper (3:1 blend) →</span></p></a>
+      <div class="empty" id="cmpEmpty" style="display:none">표시할 비교가 없습니다.</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-h"><b><span class="ko">AI API 요금은 어떻게 계산되나요?</span><span class="en">How AI API pricing works</span></b></div>
+    <div class="card-b">
+      <h3><span class="ko">① 입력 토큰 vs 출력 토큰</span><span class="en">Input vs output tokens</span></h3>
+      <p class="note"><span class="ko">입력 토큰은 보낸 프롬프트·대화 기록·첨부 문서, 출력 토큰은 모델이 생성한 답변(추론 토큰 포함)입니다. 보통 출력 단가가 입력의 3~8배이며, 청구액은 두 값을 각각 곱해서 더합니다. 영어 기준 1M 토큰은 약 75만 단어에 해당합니다.</span><span class="en">Input tokens are your prompt, chat history, and attached documents; output tokens are what the model writes back (including reasoning tokens). Output typically costs 3–8x input, and your bill is input × input rate + output × output rate. 1M tokens is roughly 750,000 English words.</span></p>
+      <h3><span class="ko">② 캐시 입력 (Cached input)</span><span class="en">Cached input</span></h3>
+      <p class="note"><span class="ko">같은 시스템 프롬프트나 문서를 반복해서 보내면 캐시에서 읽어 입력 단가의 2.5~10% 수준으로 과금됩니다(모델마다 다름). 처음 저장할 때 드는 캐시 쓰기 요금과 유지 시간은 별도입니다.</span><span class="en">Repeated system prompts or documents can be read from cache at roughly 2.5–10% of the input price (varies by model). Cache writes and retention time are charged separately.</span></p>
+      <h3><span class="ko">③ 배치·오프피크·장문 할증</span><span class="en">Batch, off-peak, and long-context pricing</span></h3>
+      <p class="note"><span class="ko">OpenAI·Anthropic·Gemini·Qwen은 Batch API에서 50% 할인됩니다. DeepSeek는 피크 시간(UTC 01–04시·06–10시 평일) 외에 절반 가격이고, Grok은 프롬프트 200K 토큰, GPT-6.3 Astra·Sol은 272K 토큰, Claude Haiku 5.5는 100K 토큰을 넘으면 요청 전체에 높은 요율이 붙습니다. Gemini 3.8 Flash는 2026-12-31까지 프로모션가($0.75/$3.75)이고 2027-01-01부터 인상됩니다.</span><span class="en">OpenAI, Anthropic, Gemini, and Qwen offer 50% off through Batch APIs. DeepSeek is half price off-peak (outside 01:00–04:00 and 06:00–10:00 UTC weekdays). Grok (≥200K), GPT-6.3 Astra and Sol (>272K), and Claude Haiku 5.5 (>100K) charge higher long-context rates for the whole request. Gemini 3.8 Flash is on a promotional price ($0.75/$3.75) through Dec 31, 2026.</span></p>
+      <h3><span class="ko">④ 무료 티어</span><span class="en">Free tiers</span></h3>
+      <p class="note"><span class="ko">2026년 12월 기준 상시 무료 API 티어는 Google Gemini(AI Studio, 한도 내·입력이 학습에 활용될 수 있음)만 제공합니다. Qwen은 신규 가입 시 모델당 100만 토큰을 90일간 무료로 주고, Claude는 유료 Max·Ultra·Team 플랜에 API 크레딧이 포함됩니다. OpenAI·DeepSeek·Kimi·GLM·Grok는 무료 API 티어가 없습니다.</span><span class="en">As of December 2026, only Google Gemini (via AI Studio, rate-limited, free prompts may be used to improve products) offers a standing free tier. Qwen gives new accounts 1M free tokens per model for 90 days, and Claude includes API credits with paid Max/Ultra/Team plans. OpenAI, DeepSeek, Kimi, GLM, and Grok have no free API tier.</span></p>
+    </div>
+  </section>
+
+  <aside class="ch-banner" aria-label="운영 채널 안내">
+    <p><span class="ko">새 도구와 AI 요금 팁은 이 채널에 먼저 올립니다</span><span class="en">New tools and AI pricing tips are posted here first</span></p>
+    <span class="ch-links">
+      <a href="../">무료 도구함 허브</a>
+      <a href="../blog/">📝 블로그</a>
+      <a href="https://yudo-trend-note.blogspot.com" target="_blank" rel="noopener">영문 블로그 · Blogspot</a>
+      <a href="https://www.youtube.com/channel/UCh8gCpfV8OZ4JHo1-bCNzsQ" target="_blank" rel="noopener">유튜브 · 팩트 가전</a>
+    </span>
+  </aside>
+</div>
+<footer class="foot"><div class="wrap in">
+  <span>무료 도구함 · AI API 요금 비교 · 2026-12-21 갱신</span>
+  <span>가격은 각사 공식 발표 기준 · 실제 청구액은 다를 수 있습니다</span>
+</div></footer>
+<!-- cwa:github-io --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ba8af2101e5f4355bcf58f8ac2e3f560"}'></script><!-- /cwa:github-io -->
+<script>
+window.__MODELS__ = [{"id": "gemini-helium", "name": "Gemini Helium", "maker": "Google", "input": 1.5, "output": 7.5, "cached": 0.075, "ctx": "1.05M"}, {"id": "gpt-6-3-astra", "name": "GPT-6.3 Astra", "maker": "OpenAI", "input": 8.0, "output": 40.0, "cached": 0.4, "ctx": "1.05M"}, {"id": "gpt-6-2-sol", "name": "GPT-6.2 Sol", "maker": "OpenAI", "input": 2.0, "output": 10.0, "cached": 0.1, "ctx": "1.05M"}, {"id": "claude-fable-5-2", "name": "Claude Fable 5.2", "maker": "Anthropic", "input": 8.0, "output": 40.0, "cached": 0.2, "ctx": "1M"}, {"id": "claude-opus-5-5", "name": "Claude Opus 5.5", "maker": "Anthropic", "input": 4.0, "output": 20.0, "cached": 0.2, "ctx": "1M"}, {"id": "claude-sonnet-5-5", "name": "Claude Sonnet 5.5", "maker": "Anthropic", "input": 2.0, "output": 10.0, "cached": 0.1, "ctx": "1M"}, {"id": "claude-haiku-5-5", "name": "Claude Haiku 5.5", "maker": "Anthropic", "input": 0.1, "output": 0.5, "cached": 0.01, "ctx": "1M"}, {"id": "deepseek-v4-1-flash", "name": "DeepSeek V4.1 Flash", "maker": "DeepSeek", "input": 0.3, "output": 1.2, "cached": 0.006, "ctx": "1M"}, {"id": "deepseek-v4-pro", "name": "DeepSeek V4 Pro", "maker": "DeepSeek", "input": 1.32, "output": 3.96, "cached": 0.044, "ctx": "1M"}, {"id": "qwen4-max", "name": "Qwen4-Max", "maker": "Alibaba (Qwen)", "input": 1.5, "output": 4.5, "cached": 0.075, "ctx": "1M"}, {"id": "qwen4-35b-a3b", "name": "Qwen4-35B-A3B", "maker": "Alibaba (Qwen)", "input": 0.06, "output": 0.36, "cached": 0.003, "ctx": "1M"}, {"id": "qwen3-8-flash", "name": "Qwen3.8-Flash", "maker": "Alibaba (Qwen)", "input": 0.15, "output": 0.47, "cached": null, "ctx": "1M"}, {"id": "muse-glimmer-1-5", "name": "Muse Glimmer 1.5", "maker": "Meta", "input": 0.3, "output": 1.2, "cached": 0.04, "ctx": "1.05M"}, {"id": "grok-4-7", "name": "Grok 4.7", "maker": "xAI", "input": 2.0, "output": 6.0, "cached": 0.5, "ctx": "500K"}, {"id": "kimi-k3", "name": "Kimi K3", "maker": "Moonshot AI", "input": 3.0, "output": 15.0, "cached": 0.3, "ctx": "1.05M"}, {"id": "glm-5-3", "name": "GLM-5.3", "maker": "Z.AI (Zhipu)", "input": 1.4, "output": 4.4, "cached": 0.26, "ctx": "1M"}, {"id": "glm-5-3-flash", "name": "GLM-5.3 Flash", "maker": "Z.AI (Zhipu)", "input": 0.15, "output": 0.5, "cached": 0.03, "ctx": "1M"}, {"id": "gemini-3-8-flash", "name": "Gemini 3.8 Flash", "maker": "Google", "input": 0.75, "output": 3.75, "cached": 0.075, "ctx": "1.05M"}];
+
+function aiIsEn(){ return document.documentElement.getAttribute("data-lang") === "en"; }
+function aiEsc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function aiNum(v){ var n = parseFloat(String(v).replace(/,/g,"")); return isFinite(n) && n > 0 ? n : 0; }
+function aiUsd(v){
+  if (!(v > 0)) return "$0.00";
+  if (v < 0.01) return "<$0.01";
+  return "$" + v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+function aiKrw(v){
+  if (!(v > 0)) return "\u20a90";
+  if (v < 1) return "\u20a9" + (Math.round(v * 100) / 100);
+  return "\u20a9" + Math.round(v).toLocaleString("ko-KR");
+}
+function aiM(v){
+  if (v >= 1000) return (Math.round(v / 1000 * 100) / 100) + "B";
+  if (v >= 1) return (Math.round(v * 100) / 100) + "M";
+  return (Math.round(v * 1000) / 1000) + "M";
+}
+function aiBindLang(onChange){
+  var lang = "ko";
+  try { lang = localStorage.getItem("aiLang") || "ko"; } catch (e) {}
+  var btn = document.getElementById("langBtn");
+  function apply(l){
+    lang = l;
+    document.documentElement.setAttribute("data-lang", l);
+    document.documentElement.lang = l;
+    if (btn) btn.textContent = l === "en" ? "\ud55c\uad6d\uc5b4" : "EN";
+    try { localStorage.setItem("aiLang", l); } catch (e) {}
+    if (typeof onChange === "function") onChange(l);
+  }
+  if (btn) btn.addEventListener("click", function(){ apply(lang === "en" ? "ko" : "en"); });
+  apply(lang);
+}
+
+(function(){
+  "use strict";
+  var MODELS = window.__MODELS__ || [];
+  var state = { inM: 10, outM: 2, rate: 1337 };
+  var $ = function(id){ return document.getElementById(id); };
+  function renderCalc(){
+    var en = aiIsEn();
+    var rows = MODELS.map(function(m){
+      var c = state.inM * m.input + state.outM * m.output;
+      return { m: m, c: c };
+    }).sort(function(x, y){ return x.c - y.c; });
+    var mx = rows[rows.length - 1].c;
+    var h = "";
+    for (var i = 0; i < rows.length; i++){
+      var r = rows[i];
+      var pct = mx > 0 ? Math.max(1.5, r.c / mx * 100) : 0;
+      h += '<div class="mrow' + (i === 0 && mx > 0 ? ' best' : '') + '">' +
+        '<span class="rk">' + (i + 1) + '</span>' +
+        '<span class="mn"><b>' + aiEsc(r.m.name) + '</b><em>' + aiEsc(r.m.maker) + ' \u00b7 ' + aiEsc(r.m.ctx) + '</em></span>' +
+        '<span class="mc"><b>' + aiUsd(r.c) + '</b><em>' + aiKrw(r.c * state.rate) + '</em></span>' +
+        '<span class="mb"><i style="width:' + pct.toFixed(1) + '%"></i></span></div>';
+    }
+    $("calcList").innerHTML = h;
+    if (mx > 0){
+      var cheap = rows[0], exp = rows[rows.length - 1];
+      $("calcSummary").innerHTML = en
+        ? 'Cheapest: <b>' + aiEsc(cheap.m.name) + '</b> \u2014 ' + aiUsd(cheap.c) + '/mo (' + aiKrw(cheap.c * state.rate) + '). Most expensive: <b>' + aiEsc(exp.m.name) + '</b> \u2014 ' + aiUsd(exp.c) + '/mo (' + (exp.c / cheap.c).toFixed(1) + 'x).'
+        : '\uac00\uc7a5 \uc800\ub834: <b>' + aiEsc(cheap.m.name) + '</b> \uc6d4 ' + aiUsd(cheap.c) + ' (' + aiKrw(cheap.c * state.rate) + ') \u00b7 \uac00\uc7a5 \ube44\uc2fc: <b>' + aiEsc(exp.m.name) + '</b> \uc6d4 ' + aiUsd(exp.c) + ' (' + (exp.c / cheap.c).toFixed(1) + '\ubc30)';
+    } else {
+      $("calcSummary").innerHTML = en ? 'Enter monthly tokens to compare all 18 models.' : '\uc6d4 \ud1a0\ud070 \uc218\ub97c \uc785\ub825\ud558\uba74 18\uac1c \ubaa8\ub378\uc744 \ud55c\ub208\uc5d0 \ube44\uad50\ud569\ub2c8\ub2e4.';
+    }
+    $("usageLine").textContent = (en ? 'Monthly input ' : '\uc6d4 \uc785\ub825 ') + aiM(state.inM) +
+      (en ? ' tokens \u00b7 output ' : ' \ud1a0\ud070 \u00b7 \ucd9c\ub825 ') + aiM(state.outM) + (en ? ' tokens' : ' \ud1a0\ud070');
+  }
+  function sync(rangeEl, numEl, key){
+    rangeEl.addEventListener("input", function(){
+      state[key] = aiNum(rangeEl.value);
+      numEl.value = state[key];
+      renderCalc();
+    });
+    numEl.addEventListener("input", function(){
+      state[key] = aiNum(numEl.value);
+      rangeEl.value = Math.min(parseFloat(rangeEl.max), state[key]);
+      renderCalc();
+    });
+  }
+  sync($("inRange"), $("inNum"), "inM");
+  sync($("outRange"), $("outNum"), "outM");
+  $("rateNum").addEventListener("input", function(){
+    state.rate = aiNum($("rateNum").value) || 1337;
+    renderCalc();
+  });
+  var presets = document.querySelectorAll("#presets button");
+  for (var i = 0; i < presets.length; i++){
+    presets[i].addEventListener("click", function(){
+      state.inM = aiNum(this.getAttribute("data-in"));
+      state.outM = aiNum(this.getAttribute("data-out"));
+      $("inNum").value = state.inM; $("outNum").value = state.outM;
+      $("inRange").value = Math.min(parseFloat($("inRange").max), state.inM);
+      $("outRange").value = Math.min(parseFloat($("outRange").max), state.outM);
+      renderCalc();
+    });
+  }
+  /* comparison list filter */
+  var chips = document.querySelectorAll("#cmpFilters button");
+  var cards = document.querySelectorAll("#cmpGrid .cmpcard");
+  function applyFilter(tag){
+    var shown = 0;
+    for (var k = 0; k < cards.length; k++){
+      var ok = (tag === "all" || cards[k].getAttribute("data-tag") === tag);
+      cards[k].style.display = ok ? "" : "none";
+      if (ok) shown++;
+    }
+    var emp = document.getElementById("cmpEmpty");
+    if (emp) emp.style.display = shown ? "none" : "block";
+  }
+  for (var c = 0; c < chips.length; c++){
+    chips[c].addEventListener("click", function(){
+      for (var j = 0; j < chips.length; j++) chips[j].classList.remove("on");
+      this.classList.add("on");
+      applyFilter(this.getAttribute("data-tag"));
+    });
+  }
+  aiBindLang(function(){ renderCalc(); });
+  renderCalc();
+})();
+</script>
+</body>
+</html>

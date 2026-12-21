@@ -1,0 +1,234 @@
+[
+  {
+    "slug": "gemini-helium-vs-gpt-6-3-astra",
+    "a": "gemini-helium",
+    "b": "gpt-6-3-astra",
+    "tag": "flagship",
+    "hook_ko": "2026년 12월 나란히 공개된 양대 최신 플래그십. 둘 다 1M급 컨텍스트이지만 단가 차이가 5.3배가 넘습니다.",
+    "hook_en": "The two newest flagships, released days apart in December 2026. Both offer ~1M context, but the price gap is more than 5.3x."
+  },
+  {
+    "slug": "gemini-helium-vs-claude-sonnet-5-5",
+    "a": "gemini-helium",
+    "b": "claude-sonnet-5-5",
+    "tag": "flagship",
+    "hook_ko": "입력 단가가 비슷한 두 범용 모델(입력 $1.50 vs $2)을 출력 단가와 컨텍스트, 캐시 요금까지 놓고 비교합니다.",
+    "hook_en": "Two general-purpose models with close input prices ($1.50 vs $2). Compare output rates, context, and caching."
+  },
+  {
+    "slug": "gemini-helium-vs-claude-fable-5-2",
+    "a": "gemini-helium",
+    "b": "claude-fable-5-2",
+    "tag": "flagship",
+    "hook_ko": "구글의 최신 1M 모델과 앤트로픽 최상위 추론 모델의 정면 대결. 같은 1M 컨텍스트지만 입력·출력 모두 5.3배 차이입니다.",
+    "hook_en": "Google's newest 1M-context model takes on Anthropic's top reasoning model. Same 1M context, 5.3x price gap on both sides."
+  },
+  {
+    "slug": "gemini-helium-vs-deepseek-v4-1-flash",
+    "a": "gemini-helium",
+    "b": "deepseek-v4-1-flash",
+    "tag": "value",
+    "hook_ko": "1M 컨텍스트를 갖춘 두 모델이지만 입력 5배·출력 6.3배 차이. 고급 추론이 필요한지, 대량 처리인지에 따라 선택이 갈립니다.",
+    "hook_en": "Both offer 1M context, yet the price differs 5x on input and 6.3x on output. The choice comes down to premium reasoning vs. high-volume processing."
+  },
+  {
+    "slug": "gemini-helium-vs-qwen4-max",
+    "a": "gemini-helium",
+    "b": "qwen4-max",
+    "tag": "value",
+    "hook_ko": "입력 단가는 $1.50으로 같은데 출력 단가는 Qwen4-Max가 40% 저렴합니다. 1M 컨텍스트 대결.",
+    "hook_en": "Same $1.50 input price, but Qwen4-Max is 40% cheaper on output. A 1M-context matchup."
+  },
+  {
+    "slug": "gemini-helium-vs-muse-glimmer-1-5",
+    "a": "gemini-helium",
+    "b": "muse-glimmer-1-5",
+    "tag": "value",
+    "hook_ko": "2026년 12월 공개된 Gemini Helium과 Meta Muse Glimmer 1.5. 둘 다 1M급 컨텍스트·비전 입력이지만 가격은 5~6배 차이입니다.",
+    "hook_en": "Both launched in December 2026 with 1M-class context and vision input, but the price gap is 5–6x."
+  },
+  {
+    "slug": "gemini-helium-vs-grok-4-7",
+    "a": "gemini-helium",
+    "b": "grok-4-7",
+    "tag": "flagship",
+    "hook_ko": "500K 컨텍스트의 Grok 4.7과 1M 컨텍스트의 Gemini Helium. 단가는 Gemini Helium이 입력 25%, 출력 20% 저렴합니다.",
+    "hook_en": "Grok 4.7 with 500K context vs. Gemini Helium with 1M. Gemini is 25% cheaper on input and 20% cheaper on output."
+  },
+  {
+    "slug": "gemini-helium-vs-glm-5-3",
+    "a": "gemini-helium",
+    "b": "glm-5-3",
+    "tag": "value",
+    "hook_ko": "1M 컨텍스트를 갖춘 두 모델. 입력 단가는 비슷하지만 출력 단가는 GLM-5.3이 41% 저렴합니다.",
+    "hook_en": "Both offer 1M context. Input prices are close, but GLM-5.3 is 41% cheaper on output."
+  },
+  {
+    "slug": "gpt-6-3-astra-vs-claude-fable-5-2",
+    "a": "gpt-6-3-astra",
+    "b": "claude-fable-5-2",
+    "tag": "flagship",
+    "hook_ko": "둘 다 1M 컨텍스트, 입력 $8·출력 $40으로 단가가 완전히 같습니다. 차이는 캐시 요금과 장문 할증 기준입니다.",
+    "hook_en": "Identical list prices ($8 input / $40 output, 1M context). The difference is caching and long-context thresholds."
+  },
+  {
+    "slug": "gpt-6-3-astra-vs-claude-opus-5-5",
+    "a": "gpt-6-3-astra",
+    "b": "claude-opus-5-5",
+    "tag": "flagship",
+    "hook_ko": "최상위 성능의 GPT-6.3 Astra와 '장기 에이전트 코딩'에 특화된 Claude Opus 5.5. 가격은 Opus가 정확히 절반입니다.",
+    "hook_en": "GPT-6.3 Astra at the top of the lineup vs. Claude Opus 5.5 for long-running agentic coding. Opus costs exactly half."
+  },
+  {
+    "slug": "gpt-6-3-astra-vs-claude-sonnet-5-5",
+    "a": "gpt-6-3-astra",
+    "b": "claude-sonnet-5-5",
+    "tag": "flagship",
+    "hook_ko": "가장 인기 있는 두 범용 모델의 대결. 입력·출력 모두 Claude Sonnet 5.5가 4배 저렴합니다.",
+    "hook_en": "The two most popular general models head to head. Claude Sonnet 5.5 is 4x cheaper on both input and output."
+  },
+  {
+    "slug": "gpt-6-3-astra-vs-deepseek-v4-1-flash",
+    "a": "gpt-6-3-astra",
+    "b": "deepseek-v4-1-flash",
+    "tag": "value",
+    "hook_ko": "최고가 플래그십과 초저가 1M 모델의 맞대결. 입력 26.7배, 출력 33.3배 차이입니다.",
+    "hook_en": "The priciest flagship vs. an ultra-cheap 1M model: 26.7x on input and 33.3x on output."
+  },
+  {
+    "slug": "gpt-6-3-astra-vs-grok-4-7",
+    "a": "gpt-6-3-astra",
+    "b": "grok-4-7",
+    "tag": "flagship",
+    "hook_ko": "둘 다 에이전트·코딩을 내세운 플래그십. Grok 4.7이 입력 4배, 출력 6.7배 저렴하지만 컨텍스트는 절반입니다.",
+    "hook_en": "Both are coding-and-agent flagships. Grok 4.7 is 4x cheaper on input and 6.7x on output but has half the context."
+  },
+  {
+    "slug": "gpt-6-3-astra-vs-kimi-k3",
+    "a": "gpt-6-3-astra",
+    "b": "kimi-k3",
+    "tag": "value",
+    "hook_ko": "1M 컨텍스트의 Kimi K3는 GPT-6.3 Astra보다 입력·출력 모두 2.7배 저렴합니다.",
+    "hook_en": "Kimi K3 with 1M context costs 2.7x less than GPT-6.3 Astra on both input and output."
+  },
+  {
+    "slug": "gpt-6-3-astra-vs-glm-5-3",
+    "a": "gpt-6-3-astra",
+    "b": "glm-5-3",
+    "tag": "value",
+    "hook_ko": "1M 컨텍스트의 GLM-5.3은 GPT-6.3 Astra보다 입력 5.7배, 출력 9.1배 저렴합니다.",
+    "hook_en": "GLM-5.3 with 1M context is 5.7x cheaper on input and 9.1x cheaper on output than GPT-6.3 Astra."
+  },
+  {
+    "slug": "claude-sonnet-5-5-vs-deepseek-v4-1-flash",
+    "a": "claude-sonnet-5-5",
+    "b": "deepseek-v4-1-flash",
+    "tag": "value",
+    "hook_ko": "가격 차이가 입력 6.7배, 출력 8.3배. 범용 품질 vs. 대량 처리 비용의 선택입니다.",
+    "hook_en": "A 6.7x input and 8.3x output gap: general-purpose quality vs. high-volume cost."
+  },
+  {
+    "slug": "claude-sonnet-5-5-vs-qwen4-max",
+    "a": "claude-sonnet-5-5",
+    "b": "qwen4-max",
+    "tag": "value",
+    "hook_ko": "대등한 중가 요금제($2/$10 vs $1.50/$4.50). 출력 단가가 중요한 서비스라면 Qwen4-Max가 유리합니다.",
+    "hook_en": "Mid-range pricing ($2/$10 vs. $1.50/$4.50). Qwen4-Max wins if output tokens dominate your bill."
+  },
+  {
+    "slug": "claude-sonnet-5-5-vs-glm-5-3",
+    "a": "claude-sonnet-5-5",
+    "b": "glm-5-3",
+    "tag": "value",
+    "hook_ko": "비슷한 가격대의 범용 모델 비교. 입력은 Sonnet이 1.4배, 출력은 2.3배 비쌉니다.",
+    "hook_en": "Similar-tier general models. Sonnet costs 1.4x more on input and 2.3x more on output."
+  },
+  {
+    "slug": "claude-opus-5-5-vs-claude-fable-5-2",
+    "a": "claude-opus-5-5",
+    "b": "claude-fable-5-2",
+    "tag": "same",
+    "hook_ko": "같은 Anthropic 최상위 라인업. Fable 5.2가 입력·출력 2배 비싼 만큼 언제 쓸 차이인지 정리했습니다.",
+    "hook_en": "Same Anthropic flagship family. Fable 5.2 costs 2x more — when is it worth the premium?"
+  },
+  {
+    "slug": "claude-haiku-5-5-vs-qwen4-35b-a3b",
+    "a": "claude-haiku-5-5",
+    "b": "qwen4-35b-a3b",
+    "tag": "value",
+    "hook_ko": "초저가 경량 모델 대결. Qwen4 35B A3B가 입력 1.7배·출력 1.4배 저렴하고 무료 쿼터도 있습니다.",
+    "hook_en": "Budget tier head-to-head. Qwen4 35B A3B is cheaper on both sides and comes with a free quota."
+  },
+  {
+    "slug": "deepseek-v4-1-flash-vs-qwen4-35b-a3b",
+    "a": "deepseek-v4-1-flash",
+    "b": "qwen4-35b-a3b",
+    "tag": "value",
+    "hook_ko": "초저가 1M 모델 대결. Qwen4가 입력 5배·출력 3.3배 저렴하지만, DeepSeek Flash는 오프피크 할인이 있습니다.",
+    "hook_en": "Ultra-cheap 1M models. Qwen4 is 5x cheaper on input and 3.3x on output — but DeepSeek has half-price off-peak hours."
+  },
+  {
+    "slug": "deepseek-v4-1-flash-vs-glm-5-3-flash",
+    "a": "deepseek-v4-1-flash",
+    "b": "glm-5-3-flash",
+    "tag": "value",
+    "hook_ko": "GLM-5.3 Flash와 DeepSeek V4.1 Flash. 입력은 DeepSeek가 2배 비싸지만 오프피크엔 절반이 됩니다.",
+    "hook_en": "GLM-5.3 Flash vs. DeepSeek V4.1 Flash. DeepSeek costs 2x more on input at peak, but half off-peak."
+  },
+  {
+    "slug": "deepseek-v4-1-flash-vs-muse-glimmer-1-5",
+    "a": "deepseek-v4-1-flash",
+    "b": "muse-glimmer-1-5",
+    "tag": "value",
+    "hook_ko": "같은 $0.30/$1.20 가격의 두 모델. 차이는 캐시 요금, 무료 티어, 그리고 비전 입력 처리입니다.",
+    "hook_en": "Same $0.30/$1.20 list price. The differences are caching, free tiers, and multimodal input."
+  },
+  {
+    "slug": "deepseek-v4-pro-vs-deepseek-v4-1-flash",
+    "a": "deepseek-v4-pro",
+    "b": "deepseek-v4-1-flash",
+    "tag": "same",
+    "hook_ko": "같은 DeepSeek 회사 안에서 Pro와 Flash 중 무엇을 골라야 하는지, 4.4배 입력 단가 차이의 근거를 정리했습니다.",
+    "hook_en": "Within DeepSeek: when does Pro justify its 4.4x input price over Flash?"
+  },
+  {
+    "slug": "qwen4-35b-a3b-vs-muse-glimmer-1-5",
+    "a": "qwen4-35b-a3b",
+    "b": "muse-glimmer-1-5",
+    "tag": "value",
+    "hook_ko": "초저가 오픈웨이트 Qwen4와 Meta의 Muse Glimmer 1.5. Qwen4가 입력 5배, 출력 3.3배 저렴합니다.",
+    "hook_en": "Open-weight Qwen4 vs. Meta's Muse Glimmer 1.5. Qwen4 is 5x cheaper on input and 3.3x on output."
+  },
+  {
+    "slug": "qwen4-max-vs-qwen4-35b-a3b",
+    "a": "qwen4-max",
+    "b": "qwen4-35b-a3b",
+    "tag": "same",
+    "hook_ko": "같은 Qwen4 제품군에서 플래그십 Max와 경량 35B A3B. 입력 기준 25배, 출력 기준 12.5배 차이입니다.",
+    "hook_en": "Qwen4 Max flagship vs. Qwen4 35B A3B lightweight. A 25x input and 12.5x output gap."
+  },
+  {
+    "slug": "qwen4-35b-a3b-vs-glm-5-3-flash",
+    "a": "qwen4-35b-a3b",
+    "b": "glm-5-3-flash",
+    "tag": "value",
+    "hook_ko": "초저가 리그에서 35B A3B 오픈웨이트와 GLM-5.3 Flash의 대결. Qwen4가 입력 2.5배, 출력 1.4배 저렴합니다.",
+    "hook_en": "Budget league: open-weight 35B A3B vs. GLM-5.3 Flash. Qwen4 is 2.5x cheaper on input and 1.4x on output."
+  },
+  {
+    "slug": "kimi-k3-vs-glm-5-3",
+    "a": "kimi-k3",
+    "b": "glm-5-3",
+    "tag": "flagship",
+    "hook_ko": "중국 1M 컨텍스트 모델 대결. GLM-5.3이 입력 2.1배, 출력 3.4배 저렴합니다.",
+    "hook_en": "Chinese 1M-context models compared. GLM-5.3 is 2.1x cheaper on input and 3.4x on output."
+  },
+  {
+    "slug": "claude-haiku-5-5-vs-gemini-3-8-flash",
+    "a": "claude-haiku-5-5",
+    "b": "gemini-3-8-flash",
+    "tag": "value",
+    "hook_ko": "저가 모델 대결. Haiku 5.5가 입력·출력 모두 7.5배 저렴하지만, 100K 초과 요청에는 할증이 붙습니다. Gemini 3.8 Flash는 프로모션가입니다.",
+    "hook_en": "Budget models. Haiku 5.5 is 7.5x cheaper on both sides, though prompts over 100K cost more. Gemini 3.8 Flash is on a promotional price."
+  }
+]
