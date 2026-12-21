@@ -20,6 +20,7 @@ BLOG = os.path.join(REPO, "blog")
 BASE = "https://ryudohyun550.github.io/free-wep-tool/"
 BLOG_BASE = BASE + "blog/"
 DATE = "2026-12-18"
+UPDATED = "2026-12-21"
 SITE = "무료 도구함"
 YOUTUBE = "https://www.youtube.com/channel/UCh8gCpfV8OZ4JHo1-bCNzsQ"
 NAVER_BLOG = "https://blog.naver.com/yudo_hyun"
@@ -62,9 +63,15 @@ WALLS = {
     "dark_gradient": ("다크 미니멀 그라데이션", "wallpaper_dark_gradient.webp"),
     "cozy_sky": ("달빛 구름 스카이", "wallpaper_cozy_sky.webp"),
     "night_city": ("밤의 도시 불빛", "wallpaper_night_city.webp"),
+    "snowy_forest": ("눈 내린 겨울 숲", "wallpaper_snowy_forest.webp"),
+    "cosy_christmas": ("포근한 크리스마스 트리", "wallpaper_cosy_christmas.webp"),
+    "firework_lake": ("새해 불꽃 호수", "wallpaper_firework_lake.webp"),
 }
 
 GALLERIES = {
+    "winter-holiday-wallpaper-3": [
+        ("겨울·연말 3종", ["snowy_forest", "cosy_christmas", "firework_lake"]),
+    ],
     "free-wallpaper-15": [
         ("축구 5종", ["pixel_football", "rainy_stadium", "golden_trophy", "football_neon", "minimal_pitch"]),
         ("네온 5종", ["cyber_car", "purple_rooftop", "hologram_space", "football_neon", "cyber_neon"]),
@@ -98,6 +105,9 @@ META = [
     dict(slug="signallab-guide", cat="주식 한입", key="stock",
          summary="장기 13선·종합 순위·만 번 시뮬레이션·자동 정밀 분석까지. 회원가입 없이 무료로 쓰는 SignalLab(AI 주식 터미널)의 7가지 탭과 사용 순서.",
          tools=["signallab", "webtools"]),
+    dict(slug="winter-holiday-wallpaper-3", cat="무료 나눔", key="free", date="2026-12-21",
+         summary="겨울·연말 감성 폰 배경화면 3종을 무료로 나눕니다. 눈 내린 겨울 숲, 포근한 크리스마스 트리, 새해 불꽃 호수를 9:16 고화질(756×1344)로 저장하는 방법까지.",
+         tools=["resizer", "webtools"]),
     dict(slug="free-wallpaper-15", cat="무료 나눔", key="free",
          summary="9:16 고화질(756×1344) 폰 배경화면 15종을 무료로 나눕니다. 축구 5·네온 5·감성 7종과 저장 방법, 개인 사용 범위까지 한 번에.",
          tools=["resizer", "webtools"]),
@@ -293,7 +303,7 @@ def footer():
     return (f'<footer class="foot"><div class="wrap in">'
             f'<span>무료 도구함 · 주식 한입 &amp; 무료 나눔 블로그</span>'
             f'<span><a href="{NAVER_BLOG}" target="_blank" rel="noopener">네이버 블로그</a> · '
-            f'<a href="{YOUTUBE}" target="_blank" rel="noopener">유튜브 팩트 가전</a> · 2026-12-18 갱신</span>'
+            f'<a href="{YOUTUBE}" target="_blank" rel="noopener">유튜브 팩트 가전</a> · {UPDATED} 갱신</span>'
             f'</div></footer>')
 
 def url_button(url):
@@ -415,8 +425,8 @@ def build():
         tags = [t for t in p["tags"].split() if t]
         no_space = re.sub(r"\s", "", body)
         read_min = max(1, math.ceil(len(no_space) / 500))
-        posts.append({**m, "title": p["title"].strip(), "body": body, "tags": tags,
-                      "chars": len(no_space), "read": read_min})
+        posts.append({**m, "date": m.get("date", DATE), "title": p["title"].strip(), "body": body,
+                      "tags": tags, "chars": len(no_space), "read": read_min})
 
     # blog 폴더 정리 (assets 는 유지)
     for entry in os.listdir(BLOG):
@@ -442,7 +452,7 @@ def build():
 
         desc = p["summary"]
         extra = (f'<meta name="twitter:card" content="summary">\n'
-                 f'<meta property="article:published_time" content="{DATE}T09:00:00+09:00">\n'
+                 f'<meta property="article:published_time" content="{p["date"]}T09:00:00+09:00">\n'
                  f'<meta property="article:section" content="{esc(p["cat"])}">\n')
         if slug in GALLERIES:
             first_id = GALLERIES[slug][0][1][0]
@@ -452,7 +462,7 @@ def build():
         ld = {
             "@context": "https://schema.org", "@type": "BlogPosting",
             "headline": p["title"], "description": desc, "inLanguage": "ko",
-            "datePublished": DATE + "T09:00:00+09:00", "dateModified": DATE + "T09:00:00+09:00",
+            "datePublished": p["date"] + "T09:00:00+09:00", "dateModified": p["date"] + "T09:00:00+09:00",
             "author": {"@type": "Organization", "name": SITE},
             "publisher": {"@type": "Organization", "name": SITE},
             "mainEntityOfPage": {"@type": "WebPage", "@id": canon},
@@ -478,7 +488,7 @@ def build():
         others.sort(key=lambda q: (0 if q["key"] == p["key"] else 1))
         more_items = "".join(
             f'<a href="../{q["slug"]}/"><span class="mc">{esc(q["cat"])}</span>'
-            f'<b>{esc(q["title"])}</b><small>{q["read"]}분 읽기 · {DATE}</small></a>'
+            f'<b>{esc(q["title"])}</b><small>{q["read"]}분 읽기 · {q["date"]}</small></a>'
             for q in others[:3])
 
         html_doc = head_common(p["title"] + " | 무료 도구함 블로그", desc, canon, "article", extra, og_title=p["title"])
@@ -496,7 +506,7 @@ def build():
     <div class="post-head">
       <span class="pcat">{esc(p["cat"])}</span>
       <h1>{esc(p["title"])}</h1>
-      <div class="post-meta"><span>{DATE}</span><span>·</span><span>{p["read"]}분 읽기</span><span>·</span><span>무료 도구함</span></div>
+      <div class="post-meta"><span>{p["date"]}</span><span>·</span><span>{p["read"]}분 읽기</span><span>·</span><span>무료 도구함</span></div>
       <div class="post-tags">{tags_html}</div>
     </div>
     <div class="content">
@@ -525,7 +535,7 @@ def build():
 
     # ---------- 허브 ----------
     canon_hub = BLOG_BASE
-    hub_desc = ("주식 초보가 3분에 읽는 주식 한입 5편과 무료 폰 배경화면 나눔 3편. "
+    hub_desc = ("주식 초보가 3분에 읽는 주식 한입 5편과 무료 폰 배경화면 나눔 4편. "
                 "PER·PBR, 배당락, 차트 보는 법, SignalLab 사용법을 광고 없이 무료로 읽어 보세요.")
     cards = []
     for p in posts:
@@ -535,7 +545,7 @@ def build():
             f'<span class="pcat">{esc(p["cat"])}</span>'
             f'<h2>{esc(p["title"])}</h2>'
             f'<p>{esc(p["summary"])}</p>'
-            f'<div class="pmeta">{p["read"]}분 읽기 · {DATE}</div>'
+            f'<div class="pmeta">{p["read"]}분 읽기 · {p["date"]}</div>'
             f'<div class="ptags">{tags_html}</div></a>')
     n_stock = sum(1 for p in posts if p["key"] == "stock")
     n_free = sum(1 for p in posts if p["key"] == "free")
@@ -546,7 +556,7 @@ def build():
         "publisher": {"@type": "Organization", "name": SITE},
         "blogPost": [{"@type": "BlogPosting", "headline": p["title"],
                       "url": BLOG_BASE + p["slug"] + "/",
-                      "datePublished": DATE} for p in posts],
+                      "datePublished": p["date"]} for p in posts],
     }
     hub_extra = ('<meta name="twitter:card" content="summary">\n'
                  '<script type="application/ld+json">'
@@ -565,7 +575,7 @@ def build():
   <section class="hero">
     <h1>주식 한입 · 무료 나눔 블로그</h1>
     <p>주식 초보가 3분에 읽는 용어·차트·배당 이야기와, 폰 배경화면 같은 무료 나눔을 모았습니다. 회원가입도 광고도 없이 무료로 읽습니다.</p>
-    <div class="meta">총 {len(posts)}편 · {DATE} 갱신 · 무료 도구함</div>
+    <div class="meta">총 {len(posts)}편 · {UPDATED} 갱신 · 무료 도구함</div>
   </section>
   <div class="fchips" id="fchips" role="tablist" aria-label="카테고리 필터">
     <button type="button" data-cat="all" class="on">전체<span class="c">{len(posts)}</span></button>
@@ -612,10 +622,10 @@ def build():
     sm = open(sm_path, encoding="utf-8").read()
     # 기존 /blog/ 항목 제거 후 다시 추가 (멱등)
     sm = re.sub(r"[ \t]*<url><loc>[^<]*/blog/[^<]*</loc>.*?</url>\n?", "", sm, flags=re.S)
-    blog_urls = ["<url><loc>%sblog/</loc><lastmod>%s</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>" % (BASE, DATE)]
+    blog_urls = ["<url><loc>%sblog/</loc><lastmod>%s</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>" % (BASE, UPDATED)]
     for p in posts:
         blog_urls.append("<url><loc>%sblog/%s/</loc><lastmod>%s</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>"
-                         % (BASE, p["slug"], DATE))
+                         % (BASE, p["slug"], p["date"]))
     block = "  " + "\n  ".join(blog_urls) + "\n"
     sm = sm.replace("</urlset>", block + "</urlset>")
     open(sm_path, "w", encoding="utf-8").write(sm)

@@ -51,8 +51,8 @@
 ## 블로그 (`blog/`)
 
 - `/blog/index.html` — 글 목록 허브(카테고리 필터: 전체 / 📈 주식 한입 / 🎁 무료 나눔). 허브 헤더의 `📝 블로그` 버튼으로 들어갑니다.
-- `/blog/{slug}/index.html` — 개별 글 8편(주식 한입 5 · 무료 나눔 3). 무료 나눔 글에는 9:16 배경화면 미리보기(`blog/assets/wallpapers/*.webp`, 756×1344)가 들어 있습니다.
-- 글 원본은 `tools/blog-src/*.json`(제목·본문·태그)이고, `python3 tools/build_blog.py`를 실행하면 글 페이지 9장과 `blog/` 하위를 다시 만들고 `sitemap.xml`에 `/blog/` 항목을 멱등하게 넣습니다.
+- `/blog/{slug}/index.html` — 개별 글 9편(주식 한입 5 · 무료 나눔 4). 무료 나눔 글에는 9:16 배경화면 미리보기(`blog/assets/wallpapers/*.webp`, 756×1344)가 들어 있습니다.
+- 글 원본은 `tools/blog-src/*.json`(제목·본문·태그)이고, `python3 tools/build_blog.py`를 실행하면 글 페이지 10장과 `blog/` 하위를 다시 만들고 `sitemap.xml`에 `/blog/` 항목을 멱등하게 넣습니다.
 - 글을 새로 추가할 때는 `tools/blog-src/`에 JSON을 추가하고 `tools/build_blog.py`의 `META`에 slug·카테고리·요약·도구 버튼을 적은 뒤 스크립트를 돌립니다.
 
 ## 검색·통계 설정 (2026-12-18 정비)
