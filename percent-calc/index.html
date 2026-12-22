@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>퍼센트·할인율 계산기 (할인가·증감률 3초 계산) | 무료 도구함</title>
+<meta name="description" content="정가와 할인율만 넣으면 할인 금액과 최종 가격을 바로 계산하는 퍼센트·할인율 계산기. 정가·판매가로 할인율 구하기, A의 B%, 증감률까지 4가지 모드를 한 화면에서. 설치·로그인 없이 무료.">
+<meta name="keywords" content="퍼센트 계산기, 할인율 계산기, 할인가 계산기, 할인 금액 계산, 할인율 구하기, 증감률 계산기, 증가율 계산, 비율 계산기, 퍼센트 포인트, 쿠폰 할인 계산, 프로모션 가격">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="무료 도구함">
+<meta property="og:title" content="퍼센트·할인율 계산기 (할인가·증감률)">
+<meta property="og:description" content="정가·할인율로 할인가 바로 계산, 정가·판매가로 할인율 구하기, A의 B%, 증감률까지 4가지 퍼센트 계산을 한 화면에서.">
+<meta property="theme-color" content="#0f766e">
+<style>
+:root{
+  --bg:#f1f5f4; --surface:#ffffff; --surface2:#e9f0ee; --ink:#10231f; --ink-soft:#39514a; --muted:#6a817a;
+  --line:#d8e3df; --line2:#bfcfc9; --accent:#0f766e; --accent-ink:#ffffff; --accent-soft:#d5f0ea;
+  --warm:#b4530b;
+  --font:-apple-system,BlinkMacSystemFont,"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --shadow:0 1px 2px rgba(10,35,30,.05),0 10px 26px rgba(10,35,30,.07);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0b1412; --surface:#131f1c; --surface2:#1a2a26; --ink:#ecf5f2; --ink-soft:#c1d3cd; --muted:#8ba39b;
+    --line:#24372f; --line2:#33493f; --accent:#4fd1c5; --accent-ink:#04211d; --accent-soft:#12332e;
+    --warm:#e0a458; --shadow:0 1px 2px rgba(0,0,0,.35),0 12px 28px rgba(0,0,0,.4); }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.55;
+  padding:0 0 calc(40px + env(safe-area-inset-bottom));-webkit-text-size-adjust:100%}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px}
+header{padding:22px 0 14px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.brand{display:flex;align-items:center;gap:8px;font-size:11.5px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+.brand i{display:block;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+h1{margin:8px 0 4px;font-size:23px;line-height:1.25;letter-spacing:-.02em;font-weight:800}
+.sub{margin:0;color:var(--muted);font-size:12.5px}
+section{margin:14px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+.card-h{display:flex;align-items:center;gap:8px;padding:11px 14px;border-bottom:1px solid var(--line);background:var(--surface2);font-size:12px;letter-spacing:.03em;color:var(--ink-soft)}
+.card-h b{font-weight:700;color:var(--ink)}
+.card-h .tag{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--muted);text-align:right}
+.card-b{padding:14px}
+button{cursor:pointer;font-family:inherit;font-size:13.5px;padding:9px 13px;border-radius:10px;border:1px solid var(--line2);
+  background:var(--surface2);color:var(--ink);-webkit-tap-highlight-color:transparent}
+button:active{transform:translateY(1px)}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+.hint{font-size:11.5px;color:var(--muted);margin-top:6px;line-height:1.5}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.ok-msg{font-size:12px;color:var(--accent);align-self:center;font-weight:600}
+
+/* 모드 탭 */
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:0 0 12px}
+@media(min-width:560px){.modes{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.modes button{padding:10px 6px;font-size:12.5px;font-weight:700;line-height:1.3;border-radius:11px;min-width:0;
+  color:var(--ink-soft);background:var(--surface);white-space:normal;word-break:keep-all}
+.modes button.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+
+/* 결과 */
+.hero{text-align:center;padding:14px 4px 12px;border-bottom:1px dashed var(--line)}
+.hero .hl{font-size:11.5px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
+.hero-amt{font-family:var(--mono);font-size:clamp(30px,9.5vw,42px);font-weight:800;letter-spacing:-.03em;line-height:1.2;margin-top:2px;color:var(--accent);word-break:break-all}
+.hero-note{margin-top:5px;font-size:12px;color:var(--ink-soft);line-height:1.5}
+.tbl{width:100%;border-collapse:collapse;margin-top:4px;table-layout:fixed}
+.tbl th,.tbl td{padding:8px 2px;font-size:12.5px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl th{text-align:left;font-weight:500;color:var(--ink-soft);width:52%}
+.tbl td{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tbl tr:last-child th,.tbl tr:last-child td{border-bottom:0}
+.tbl tr.zero td,.tbl tr.zero th{color:var(--muted)}
+.tbl tr.tot td,.tbl tr.tot th{font-weight:700;color:var(--ink)}
+.tbl tr.tot td{color:var(--accent);font-size:14px}
+.tbl tr.minus td{color:var(--warm)}
+
+/* 입력 */
+.field{margin-bottom:12px}
+.field:last-of-type{margin-bottom:0}
+.field > label,.flabel{display:block;font-size:11.5px;font-weight:700;color:var(--ink-soft);letter-spacing:.02em;margin-bottom:5px}
+.field > label .opt{font-weight:500;color:var(--muted)}
+.money{display:flex;align-items:center;gap:8px;border:1px solid var(--line2);border-radius:10px;background:var(--surface2);padding:0 12px}
+.money:focus-within{outline:2px solid var(--accent);outline-offset:1px}
+.money input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font-family:var(--mono);font-size:20px;font-weight:700;
+  text-align:right;padding:11px 0;letter-spacing:-.01em;-moz-appearance:textfield}
+.money input::-webkit-outer-spin-button,.money input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.money input:focus{outline:none}
+.money .u{font-size:12.5px;color:var(--muted);font-family:var(--mono);flex:0 0 auto}
+.money.sm input{font-size:16px;font-weight:600;padding:9px 0}
+.qchips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.qchips button{padding:6px 10px;font-size:11.5px;border-radius:999px;background:var(--surface);color:var(--ink-soft);font-family:var(--mono)}
+.qchips button.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+
+/* 안내 */
+.guide{margin:0;padding:0;list-style:none}
+.guide li{padding:9px 0;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--ink-soft);line-height:1.55}
+.guide li:last-child{border-bottom:0;padding-bottom:0}
+.guide b{color:var(--ink)}
+.guide code{font-family:var(--mono);font-size:11.5px;background:var(--surface2);padding:1px 5px;border-radius:4px;color:var(--ink)}
+
+footer{margin:18px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:11px;color:var(--muted);line-height:1.65}
+footer b{color:var(--ink-soft)}
+
+/* 채널 안내 배너 (네이버 블로그·유튜브) */
+.ch-banner{margin:20px 0 14px;padding:13px 15px;border:1px solid rgba(128,128,128,.35);border-radius:12px;
+  background:rgba(128,128,128,.07);display:flex;flex-wrap:wrap;gap:9px 12px;align-items:center;justify-content:space-between;
+  font-size:13px;line-height:1.45}
+.ch-banner p{margin:0;flex:1 1 200px;font-weight:700;color:inherit;opacity:.92}
+.ch-banner .ch-links{display:flex;flex-wrap:wrap;gap:7px}
+.ch-banner a{display:inline-flex;align-items:center;gap:5px;padding:7px 12px;border-radius:999px;
+  border:1px solid rgba(128,128,128,.42);background:rgba(128,128,128,.12);
+  font-size:12.5px;font-weight:700;text-decoration:none;color:inherit;white-space:nowrap;line-height:1.2}
+.ch-banner a:hover{background:rgba(128,128,128,.22)}
+@media(max-width:480px){.ch-banner{padding:12px 13px;gap:8px}.ch-banner p{flex:1 1 100%;font-size:12.5px}
+  .ch-banner .ch-links{width:100%}.ch-banner a{font-size:12px;padding:7px 11px}}
+
+@media print{.ch-banner{display:none!important}}
+</style>
+<meta name="google-site-verification" content="x7bCWBQZ4RIo9Fh2r9HrEstTLqEPsi5Pe-eCdfZSqpQ">
+<meta name="naver-site-verification" content="4dabb1f59e7d4c4abcac872125d6a086f0eb3bb9" />
+<link rel="canonical" href="https://ryudohyun550.github.io/free-wep-tool/percent-calc/">
+<meta property="og:url" content="https://ryudohyun550.github.io/free-wep-tool/percent-calc/">
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand"><i></i>PERCENT · 4 MODES</div>
+  <h1>퍼센트·할인율 계산기</h1>
+  <p class="sub">할인가 계산부터 할인율 구하기, A의 B%, 증감률까지. 숫자만 넣으면 바로 계산합니다.</p>
+</header>
+
+<div class="modes" id="modes" role="tablist" aria-label="계산 종류">
+  <button type="button" data-mode="discount" class="on" role="tab" aria-selected="true">할인가 계산</button>
+  <button type="button" data-mode="rate" role="tab" aria-selected="false">할인율 구하기</button>
+  <button type="button" data-mode="of" role="tab" aria-selected="false">A의 B%</button>
+  <button type="button" data-mode="change" role="tab" aria-selected="false">증감률</button>
+</div>
+
+<section class="card" id="resultCard">
+  <div class="card-h"><b id="resTitle">할인가 계산</b><span class="tag" id="resTag"></span></div>
+  <div class="card-b">
+    <div class="hero">
+      <div class="hl" id="heroLabel">최종 가격</div>
+      <div class="hero-amt" id="heroAmt" aria-live="polite">—</div>
+      <div class="hero-note" id="heroNote"></div>
+    </div>
+    <table class="tbl"><tbody id="rows"></tbody></table>
+    <div class="btns">
+      <button type="button" class="primary" id="copyBtn">📋 결과 복사 (카톡용)</button>
+      <button type="button" id="resetBtn">초기화</button>
+      <span class="ok-msg" id="copyMsg" aria-live="polite"></span>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <div class="card-h"><b>입력</b><span class="tag" id="inTag">정가 · 할인율</span></div>
+  <div class="card-b">
+    <div class="panel" data-panel="discount">
+      <div class="field">
+        <label for="dPrice">정가</label>
+        <div class="money"><input type="number" id="dPrice" inputmode="decimal" min="0" step="100" value="29900" placeholder="0"><span class="u">원</span></div>
+        <div class="qchips" id="dPriceChips">
+          <button type="button" data-v="10000">1만</button>
+          <button type="button" data-v="30000">3만</button>
+          <button type="button" data-v="50000">5만</button>
+          <button type="button" data-v="100000">10만</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="dRate">할인율</label>
+        <div class="money sm"><input type="number" id="dRate" inputmode="decimal" min="0" max="100" step="1" value="30" placeholder="0"><span class="u">%</span></div>
+        <div class="qchips" id="dRateChips">
+          <button type="button" data-v="10">10%</button>
+          <button type="button" data-v="20">20%</button>
+          <button type="button" data-v="30">30%</button>
+          <button type="button" data-v="50">50%</button>
+          <button type="button" data-v="70">70%</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" data-panel="rate" hidden>
+      <div class="field">
+        <label for="rOrig">정가 (원래 가격)</label>
+        <div class="money"><input type="number" id="rOrig" inputmode="decimal" min="0" step="100" value="50000" placeholder="0"><span class="u">원</span></div>
+      </div>
+      <div class="field">
+        <label for="rSale">판매가 (할인된 가격)</label>
+        <div class="money"><input type="number" id="rSale" inputmode="decimal" min="0" step="100" value="35000" placeholder="0"><span class="u">원</span></div>
+        <p class="hint">정가와 판매가만 넣으면 몇 % 할인인지, 얼마를 아끼는지 알려 줍니다.</p>
+      </div>
+    </div>
+
+    <div class="panel" data-panel="of" hidden>
+      <div class="field">
+        <label for="oVal">값</label>
+        <div class="money"><input type="number" id="oVal" inputmode="decimal" step="any" value="200" placeholder="0"><span class="u">값</span></div>
+      </div>
+      <div class="field">
+        <label for="oPct">비율</label>
+        <div class="money sm"><input type="number" id="oPct" inputmode="decimal" step="any" value="15" placeholder="0"><span class="u">%</span></div>
+        <div class="qchips" id="oPctChips">
+          <button type="button" data-v="10">10%</button>
+          <button type="button" data-v="15">15%</button>
+          <button type="button" data-v="20">20%</button>
+          <button type="button" data-v="30">30%</button>
+          <button type="button" data-v="50">50%</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" data-panel="change" hidden>
+      <div class="field">
+        <label for="cFrom">이전 값</label>
+        <div class="money"><input type="number" id="cFrom" inputmode="decimal" step="any" value="80" placeholder="0"><span class="u">값</span></div>
+      </div>
+      <div class="field">
+        <label for="cTo">이후 값</label>
+        <div class="money"><input type="number" id="cTo" inputmode="decimal" step="any" value="100" placeholder="0"><span class="u">값</span></div>
+        <p class="hint">가격·점수·체중처럼 두 숫자 사이가 몇 % 늘거나 줄었는지 계산합니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <div class="card-h"><b>계산식 · 이용 팁</b><span class="tag">READ ME</span></div>
+  <div class="card-b">
+    <ul class="guide">
+      <li><b>할인가</b> = <code>정가 × (1 − 할인율 ÷ 100)</code>. 할인 금액은 <code>정가 × 할인율 ÷ 100</code>이고 원 단위로 반올림합니다.</li>
+      <li><b>할인율</b> = <code>(정가 − 판매가) ÷ 정가 × 100</code>. 판매가가 정가보다 비싸면 인상률로 보여 줍니다.</li>
+      <li><b>A의 B%</b> = <code>A × B ÷ 100</code>. 더한 값과 뺀 값도 함께 계산해 줍니다.</li>
+      <li><b>증감률</b> = <code>(이후 값 − 이전 값) ÷ 이전 값 × 100</code>. 이전 값이 0이면 계산할 수 없습니다.</li>
+      <li><b>할인 두 번 주의</b> — 30% 할인 후 20%를 또 받아도 50% 할인이 아니라 <code>44%</code> 할인입니다(0.7 × 0.8 = 0.56).</li>
+      <li><b>입력한 내용</b>은 이 브라우저에만 저장되고 서버로 보내지 않습니다.</li>
+    </ul>
+  </div>
+</section>
+
+<aside class="ch-banner" aria-label="운영 채널 안내">
+  <p>새 도구와 생활 계산 팁은 이 채널에 먼저 올립니다</p>
+  <span class="ch-links">
+    <a href="https://blog.naver.com/yudo_hyun" target="_blank" rel="noopener">네이버 블로그</a>
+    <a href="https://www.youtube.com/channel/UCh8gCpfV8OZ4JHo1-bCNzsQ" target="_blank" rel="noopener">유튜브 · 팩트 가전</a>
+  </span>
+</aside>
+
+<footer>
+  <b>퍼센트·할인율 계산기</b> — 모든 계산은 이 브라우저에서만 합니다. 설치·로그인·결제 없음.<br>
+  금액은 원 단위로 반올림하고, 퍼센트 결과는 소수 둘째 자리까지 표시합니다. 실제 결제 금액은 가게의 할인·쿠폰 조건에 따라 달라질 수 있습니다.
+</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+
+  /* ===== CALC:START ===== */
+  var CALC = (function(){
+    function num(v){ var n = parseFloat(v); return isFinite(n) ? n : 0; }
+    function clamp(n, lo, hi){ return Math.max(lo, Math.min(hi, n)); }
+    function round(n, d){ var p = Math.pow(10, d || 0); return Math.round(n * p) / p; }
+    function comma(n){
+      var s = String(Math.round(n));
+      return s.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    }
+    function won(n){ return comma(n) + "원"; }
+    function fmt(n, d){
+      if (d === undefined) d = 2;
+      var r = round(num(n), d);
+      var neg = r < 0; r = Math.abs(r);
+      var s = String(r);
+      if (s.indexOf("e") >= 0 || s.indexOf("E") >= 0) s = r.toFixed(d);
+      var parts = s.split(".");
+      parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+      var out = parts[0] + (parts[1] ? "." + parts[1].replace(/0+$/, "") : "");
+      out = out.replace(/\.$/, "");
+      return (neg ? "-" : "") + out;
+    }
+    function pct(n){ return fmt(n, 2) + "%"; }
+    function discount(price, rate){
+      price = Math.max(0, num(price));
+      var raw = num(rate);
+      var rateC = clamp(raw, 0, 100);
+      var save = Math.round(price * rateC / 100);
+      return { price: price, rate: raw, rateC: rateC, clamped: raw < 0 || raw > 100,
+               save: save, final: price - save };
+    }
+    function rateOf(orig, sale){
+      orig = Math.max(0, num(orig)); sale = Math.max(0, num(sale));
+      if (orig === 0) return { ok: false, orig: orig, sale: sale, diff: 0, rate: 0 };
+      var diff = orig - sale;
+      return { ok: true, orig: orig, sale: sale, diff: diff, rate: diff / orig * 100 };
+    }
+    function percentOf(value, p){
+      value = num(value); p = num(p);
+      var res = value * p / 100;
+      return { value: value, p: p, res: res, plus: value + res, minus: value - res };
+    }
+    function change(from, to){
+      from = num(from); to = num(to);
+      var diff = to - from;
+      if (from === 0) return { ok: false, from: from, to: to, diff: diff, rate: 0 };
+      return { ok: true, from: from, to: to, diff: diff, rate: diff / Math.abs(from) * 100 };
+    }
+    return { num: num, round: round, comma: comma, won: won, fmt: fmt, pct: pct,
+             discount: discount, rateOf: rateOf, percentOf: percentOf, change: change };
+  })();
+  /* ===== CALC:END ===== */
+
+  var MODE = {
+    discount: { title: "할인가 계산", inTag: "정가 · 할인율", heroLabel: "최종 가격" },
+    rate:     { title: "할인율 구하기", inTag: "정가 · 판매가", heroLabel: "할인율" },
+    of:       { title: "A의 B%", inTag: "값 · 비율", heroLabel: "결과" },
+    change:   { title: "증감률", inTag: "이전 · 이후", heroLabel: "증감률" }
+  };
+  var DEFAULTS = {
+    dPrice: 29900, dRate: 30, rOrig: 50000, rSale: 35000,
+    oVal: 200, oPct: 15, cFrom: 80, cTo: 100
+  };
+  var IDS = ["dPrice", "dRate", "rOrig", "rSale", "oVal", "oPct", "cFrom", "cTo"];
+
+  var cur = "discount";
+  var state = { mode: "discount", hero: "—", note: "", tag: "", rows: [], copy: "" };
+
+  function row(label, value, cls){
+    return '<tr' + (cls ? ' class="' + cls + '"' : '') + '><th>' + label + '</th><td>' + value + '</td></tr>';
+  }
+
+  function compute(){
+    var s = { mode: cur, hero: "—", note: "", tag: "", rows: [], copy: "" };
+    if (cur === "discount"){
+      var price = +$("dPrice").value || 0, rRaw = +$("dRate").value || 0;
+      var d = CALC.discount(price, rRaw);
+      s.tag = CALC.won(d.price) + " · " + CALC.fmt(d.rateC, 2) + "%";
+      s.hero = CALC.won(d.final);
+      s.note = d.clamped
+        ? "할인율은 0~100% 사이로 넣어 주세요. 100%로 계산했어요."
+        : (d.save > 0 ? "정가 " + CALC.won(d.price) + "에서 " + CALC.won(d.save) + " 할인돼요." : "할인 금액이 없어요.");
+      s.rows = [
+        row("정가", CALC.won(d.price)),
+        row("할인율", CALC.fmt(d.rateC, 2) + "%"),
+        row("할인 금액", "−" + CALC.won(d.save), d.save === 0 ? "minus zero" : "minus"),
+        row("최종 가격", CALC.won(d.final), "tot")
+      ];
+      s.copy = "[할인가 계산]\n정가 " + CALC.won(d.price) + " · " + CALC.fmt(d.rateC, 2) + "% 할인\n"
+        + "할인 금액 −" + CALC.won(d.save) + "\n최종 가격 " + CALC.won(d.final);
+    } else if (cur === "rate"){
+      var o = +$("rOrig").value || 0, sa = +$("rSale").value || 0;
+      var r = CALC.rateOf(o, sa);
+      s.tag = CALC.won(r.orig) + " → " + CALC.won(r.sale);
+      if (!r.ok){
+        s.heroLabel = "할인율";
+        s.hero = "—";
+        s.note = "정가를 0보다 크게 넣어 주세요.";
+        s.rows = [ row("정가", CALC.won(r.orig)), row("판매가", CALC.won(r.sale)), row("할인율", "—", "tot") ];
+        s.copy = "[할인율 구하기]\n정가를 0보다 크게 넣어 주세요.";
+      } else if (r.diff < 0){
+        s.heroLabel = "인상률";
+        s.hero = CALC.pct(-r.rate);
+        s.note = "정가보다 " + CALC.won(-r.diff) + " 비싸요.";
+        s.rows = [
+          row("정가", CALC.won(r.orig)),
+          row("판매가", CALC.won(r.sale)),
+          row("차이", "+" + CALC.won(-r.diff), "minus"),
+          row("인상률", CALC.pct(-r.rate), "tot")
+        ];
+        s.copy = "[할인율 구하기]\n정가 " + CALC.won(r.orig) + " · 판매가 " + CALC.won(r.sale)
+          + "\n정가보다 " + CALC.won(-r.diff) + " 비싸요 (" + CALC.pct(-r.rate) + ")";
+      } else {
+        s.heroLabel = "할인율";
+        s.hero = CALC.pct(r.rate);
+        s.note = r.diff === 0 ? "정가와 판매가가 같아요." : CALC.won(r.diff) + " 아껴요.";
+        s.rows = [
+          row("정가", CALC.won(r.orig)),
+          row("판매가", CALC.won(r.sale)),
+          row("할인 금액", "−" + CALC.won(r.diff), r.diff === 0 ? "minus zero" : "minus"),
+          row("할인율", CALC.pct(r.rate), "tot")
+        ];
+        s.copy = "[할인율 구하기]\n정가 " + CALC.won(r.orig) + " · 판매가 " + CALC.won(r.sale)
+          + "\n할인 금액 −" + CALC.won(r.diff) + "\n할인율 " + CALC.pct(r.rate);
+      }
+    } else if (cur === "of"){
+      var v = +$("oVal").value || 0, p = +$("oPct").value || 0;
+      var q = CALC.percentOf(v, p);
+      s.tag = CALC.fmt(v, 2) + "의 " + CALC.fmt(p, 2) + "%";
+      s.hero = CALC.fmt(q.res, 2);
+      s.note = CALC.fmt(v, 2) + "의 " + CALC.fmt(p, 2) + "%는 " + CALC.fmt(q.res, 2) + "이에요.";
+      s.rows = [
+        row("기준 값", CALC.fmt(v, 2)),
+        row("비율", CALC.fmt(p, 2) + "%"),
+        row("결과", CALC.fmt(q.res, 2), "tot"),
+        row("더하면", CALC.fmt(q.plus, 2)),
+        row("빼면", CALC.fmt(q.minus, 2))
+      ];
+      s.copy = "[A의 B%]\n" + CALC.fmt(v, 2) + "의 " + CALC.fmt(p, 2) + "% = " + CALC.fmt(q.res, 2)
+        + "\n더하면 " + CALC.fmt(q.plus, 2) + " · 빼면 " + CALC.fmt(q.minus, 2);
+    } else {
+      var f = +$("cFrom").value || 0, t = +$("cTo").value || 0;
+      var c = CALC.change(f, t);
+      s.tag = CALC.fmt(f, 2) + " → " + CALC.fmt(t, 2);
+      if (!c.ok){
+        s.hero = "—";
+        s.note = "이전 값이 0이면 증감률을 계산할 수 없어요.";
+        s.rows = [ row("이전 값", CALC.fmt(c.from, 2)), row("이후 값", CALC.fmt(c.to, 2)), row("증감률", "—", "tot") ];
+        s.copy = "[증감률]\n이전 값이 0이면 증감률을 계산할 수 없어요.";
+      } else {
+        var sign = c.diff > 0 ? "+" : "";
+        var rateTxt = (c.rate > 0 ? "+" : "") + CALC.pct(c.rate);
+        s.hero = rateTxt;
+        s.note = c.diff === 0 ? "변화가 없어요."
+          : (c.diff > 0 ? "이전 값보다 " + CALC.fmt(c.diff, 2) + " 늘었어요."
+                        : "이전 값보다 " + CALC.fmt(-c.diff, 2) + " 줄었어요.");
+        s.rows = [
+          row("이전 값", CALC.fmt(c.from, 2)),
+          row("이후 값", CALC.fmt(c.to, 2)),
+          row("증감액", sign + CALC.fmt(c.diff, 2), c.diff < 0 ? "minus" : ""),
+          row("증감률", rateTxt, "tot")
+        ];
+        s.copy = "[증감률]\n이전 " + CALC.fmt(c.from, 2) + " → 이후 " + CALC.fmt(c.to, 2)
+          + "\n증감액 " + sign + CALC.fmt(c.diff, 2) + " · 증감률 " + rateTxt;
+      }
+    }
+    return s;
+  }
+
+  function render(){
+    var s = compute();
+    state = s;
+    var m = MODE[cur];
+    $("resTitle").textContent = m.title;
+    $("inTag").textContent = m.inTag;
+    $("resTag").textContent = s.tag || "—";
+    $("heroLabel").textContent = s.heroLabel || m.heroLabel;
+    $("heroAmt").textContent = s.hero;
+    $("heroNote").textContent = s.note;
+    $("rows").innerHTML = s.rows.join("");
+
+    var panels = document.querySelectorAll(".panel");
+    for (var i = 0; i < panels.length; i++){
+      panels[i].hidden = panels[i].getAttribute("data-panel") !== cur;
+    }
+    var mbs = $("modes").getElementsByTagName("button");
+    for (var j = 0; j < mbs.length; j++){
+      var on = mbs[j].getAttribute("data-mode") === cur;
+      mbs[j].className = on ? "on" : "";
+      mbs[j].setAttribute("aria-selected", on ? "true" : "false");
+    }
+    // 선택된 빠른 칩 표시
+    markChips("dPriceChips", "dPrice"); markChips("dRateChips", "dRate"); markChips("oPctChips", "oPct");
+  }
+
+  function markChips(boxId, inputId){
+    var box = $(boxId); if (!box) return;
+    var bs = box.getElementsByTagName("button"), v = +$(inputId).value;
+    for (var i = 0; i < bs.length; i++) bs[i].className = (+bs[i].getAttribute("data-v") === v) ? "on" : "";
+  }
+
+  function save(){
+    try {
+      for (var i = 0; i < IDS.length; i++) localStorage.setItem("pc." + IDS[i], $(IDS[i]).value);
+      localStorage.setItem("pc.mode", cur);
+    } catch(e){}
+  }
+
+  IDS.forEach(function(id){
+    $(id).addEventListener("input", function(){
+      if (id === "dRate") { var v = +$("dRate").value; if (v < 0) $("dRate").value = 0; }
+      if (id !== "dRate" && +$(id).value < 0 && cur !== "change") $(id).value = 0;
+      render(); save();
+    });
+  });
+
+  $("modes").addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest("button") : null;
+    if (!b) return;
+    cur = b.getAttribute("data-mode");
+    $("copyMsg").textContent = "";
+    render(); save();
+  });
+
+  function bindChips(boxId, inputId){
+    $(boxId).addEventListener("click", function(e){
+      var b = e.target.closest ? e.target.closest("button") : null;
+      if (!b) return;
+      $(inputId).value = b.getAttribute("data-v");
+      render(); save();
+    });
+  }
+  bindChips("dPriceChips", "dPrice");
+  bindChips("dRateChips", "dRate");
+  bindChips("oPctChips", "oPct");
+
+  $("resetBtn").addEventListener("click", function(){
+    for (var k in DEFAULTS) $(k).value = DEFAULTS[k];
+    $("copyMsg").textContent = "";
+    render(); save();
+  });
+
+  $("copyBtn").addEventListener("click", function(){
+    var txt = state.copy || "";
+    var msg = $("copyMsg");
+    var done = function(){ msg.textContent = "복사됨!"; setTimeout(function(){ msg.textContent = ""; }, 1800); };
+    var fallback = function(){
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        document.execCommand("copy"); document.body.removeChild(ta);
+      } catch(e){}
+      done();
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(done, fallback);
+    } else fallback();
+  });
+
+  try {
+    for (var i = 0; i < IDS.length; i++){
+      var sv = localStorage.getItem("pc." + IDS[i]);
+      if (sv !== null && sv !== "") $(IDS[i]).value = sv;
+    }
+    var sm = localStorage.getItem("pc.mode");
+    if (sm && MODE[sm]) cur = sm;
+  } catch(e){}
+
+  render();
+})();
+</script>
+<!-- cwa:github-io --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ba8af2101e5f4355bcf58f8ac2e3f560"}'></script><!-- /cwa:github-io -->
+</body>
+</html>

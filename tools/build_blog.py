@@ -20,7 +20,7 @@ BLOG = os.path.join(REPO, "blog")
 BASE = "https://ryudohyun550.github.io/free-wep-tool/"
 BLOG_BASE = BASE + "blog/"
 DATE = "2026-12-18"
-UPDATED = "2026-12-21"
+UPDATED = "2026-12-22"
 SITE = "무료 도구함"
 YOUTUBE = "https://www.youtube.com/channel/UCh8gCpfV8OZ4JHo1-bCNzsQ"
 NAVER_BLOG = "https://blog.naver.com/yudo_hyun"
@@ -44,6 +44,12 @@ TOOLS = {
     "resizer": {"ic": "🖼️", "name": "이미지 크기 · 자르기",
                 "desc": "1080×1920 배경화면 규격으로 자르고 저장",
                 "url": "https://yudo-webtools.pages.dev/image-sns-resizer/"},
+    "percent": {"ic": "🧮", "name": "퍼센트 · 할인율 계산기",
+                "desc": "할인가 · 할인율 · A의 B% · 증감률 4가지 모드 무료",
+                "url": "https://yudo-webtools.pages.dev/percent-calc/"},
+    "parttime": {"ic": "💼", "name": "알바 급여 · 주휴수당 계산기",
+                 "desc": "시급 · 주 근무시간으로 주휴수당 · 실수령액 계산",
+                 "url": "https://yudo-webtools.pages.dev/parttime-pay/"},
 }
 
 # 무료 배경화면 15종 (mini-apps/creative-studio/assets/wallpapers 에서 복사)
@@ -90,6 +96,12 @@ GALLERIES = {
 
 # 게시물 메타 (JSON 순서와 1:1)
 META = [
+    dict(slug="percent-discount-guide", cat="생활 도구", key="life", date="2026-12-22",
+         summary="정가 29,900원 30% 할인은 얼마? 정가·판매가로 할인율 구하기, A의 B%, 증감률까지 한 화면에서 계산하는 무료 퍼센트 계산기의 4가지 모드 사용법과 실수 줄이는 팁.",
+         tools=["percent", "webtools"]),
+    dict(slug="weekly-holiday-pay-guide", cat="생활 도구", key="life", date="2026-12-22",
+         summary="2026년 최저시급 10,320원. 주 15시간 이상 개근하면 받는 주휴수당을 시급·주 근무시간으로 계산하는 법과 3.3%·4대보험 공제 후 실수령액 확인 방법.",
+         tools=["parttime", "webtools"]),
     dict(slug="per-pbr-basics", cat="주식 한입", key="stock",
          summary="PER은 '몇 년 치 이익이면 본전인가', PBR은 '가게 가격이 알짜 자산의 몇 배인가'. 치킨집에 빗대어 두 숫자를 3분 만에 이해하고 내 종목 확인법까지.",
          tools=["signallab", "webtools"]),
@@ -122,6 +134,8 @@ META = [
 URL_BUTTONS = {
     "https://yudo-stock-ai.pages.dev": ("📈", "SignalLab · AI 주식 터미널 열기", "yudo-stock-ai.pages.dev"),
     "https://yudo-webtools.pages.dev": ("🧰", "무료 도구함 열기", "yudo-webtools.pages.dev"),
+    "https://yudo-webtools.pages.dev/percent-calc/": ("🧮", "퍼센트 · 할인율 계산기 열기", "yudo-webtools.pages.dev/percent-calc"),
+    "https://yudo-webtools.pages.dev/parttime-pay/": ("💼", "알바 급여 · 주휴수당 계산기 열기", "yudo-webtools.pages.dev/parttime-pay"),
 }
 
 CSS = r"""
@@ -301,7 +315,7 @@ def yt_banner():
 
 def footer():
     return (f'<footer class="foot"><div class="wrap in">'
-            f'<span>무료 도구함 · 주식 한입 &amp; 무료 나눔 블로그</span>'
+            f'<span>무료 도구함 · 주식 한입 · 생활 도구 · 무료 나눔 블로그</span>'
             f'<span><a href="{NAVER_BLOG}" target="_blank" rel="noopener">네이버 블로그</a> · '
             f'<a href="{YOUTUBE}" target="_blank" rel="noopener">유튜브 팩트 가전</a> · {UPDATED} 갱신</span>'
             f'</div></footer>')
@@ -414,9 +428,10 @@ def gallery_html(slug):
     return "\n".join(h)
 
 def build():
+    life = json.load(open(os.path.join(SRC, "life_tool_posts.json"), encoding="utf-8"))
     stock = json.load(open(os.path.join(SRC, "stock_bite_posts.json"), encoding="utf-8"))
     free = json.load(open(os.path.join(SRC, "free_pack_posts.json"), encoding="utf-8"))
-    raw_posts = stock + free
+    raw_posts = life + stock + free
     assert len(raw_posts) == len(META), "posts vs META mismatch"
 
     posts = []
@@ -535,8 +550,8 @@ def build():
 
     # ---------- 허브 ----------
     canon_hub = BLOG_BASE
-    hub_desc = ("주식 초보가 3분에 읽는 주식 한입 5편과 무료 폰 배경화면 나눔 4편. "
-                "PER·PBR, 배당락, 차트 보는 법, SignalLab 사용법을 광고 없이 무료로 읽어 보세요.")
+    hub_desc = ("주식 초보가 3분에 읽는 주식 한입 5편, 할인·알바 급여를 다룬 생활 도구 가이드 2편, "
+                "무료 폰 배경화면 나눔 4편. PER·PBR, 배당락, 차트 보는 법, 퍼센트 계산기 사용법을 광고 없이 무료로 읽어 보세요.")
     cards = []
     for p in posts:
         tags_html = "".join(f"<span>{esc(t)}</span>" for t in p["tags"])
@@ -547,6 +562,7 @@ def build():
             f'<p>{esc(p["summary"])}</p>'
             f'<div class="pmeta">{p["read"]}분 읽기 · {p["date"]}</div>'
             f'<div class="ptags">{tags_html}</div></a>')
+    n_life = sum(1 for p in posts if p["key"] == "life")
     n_stock = sum(1 for p in posts if p["key"] == "stock")
     n_free = sum(1 for p in posts if p["key"] == "free")
     ld_hub = {
@@ -562,7 +578,7 @@ def build():
                  '<script type="application/ld+json">'
                  + json.dumps(ld_hub, ensure_ascii=False).replace("</", "<\\/")
                  + '</script>\n')
-    hub = head_common("블로그 – 주식 한입 & 무료 나눔 | 무료 도구함", hub_desc, canon_hub, "website", hub_extra)
+    hub = head_common("블로그 – 주식 한입 · 생활 도구 · 무료 나눔 | 무료 도구함", hub_desc, canon_hub, "website", hub_extra)
     hub += f"""
 <body>
 <header class="top">
@@ -573,12 +589,13 @@ def build():
 </header>
 <div class="wrap">
   <section class="hero">
-    <h1>주식 한입 · 무료 나눔 블로그</h1>
-    <p>주식 초보가 3분에 읽는 용어·차트·배당 이야기와, 폰 배경화면 같은 무료 나눔을 모았습니다. 회원가입도 광고도 없이 무료로 읽습니다.</p>
+    <h1>주식 한입 · 생활 도구 · 무료 나눔 블로그</h1>
+    <p>주식 초보가 3분에 읽는 용어·차트·배당 이야기, 할인·급여 계산에 쓰는 생활 도구 사용법, 폰 배경화면 같은 무료 나눔을 모았습니다. 회원가입도 광고도 없이 무료로 읽습니다.</p>
     <div class="meta">총 {len(posts)}편 · {UPDATED} 갱신 · 무료 도구함</div>
   </section>
   <div class="fchips" id="fchips" role="tablist" aria-label="카테고리 필터">
     <button type="button" data-cat="all" class="on">전체<span class="c">{len(posts)}</span></button>
+    <button type="button" data-cat="life">🛠️ 생활 도구<span class="c">{n_life}</span></button>
     <button type="button" data-cat="stock">📈 주식 한입<span class="c">{n_stock}</span></button>
     <button type="button" data-cat="free">🎁 무료 나눔<span class="c">{n_free}</span></button>
   </div>
