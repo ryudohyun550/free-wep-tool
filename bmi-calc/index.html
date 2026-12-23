@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>BMI·기초대사량 계산기 (체질량지수·하루 칼로리 3초 계산) | 무료 도구함</title>
+<meta name="description" content="키와 체중만 넣으면 체질량지수(BMI)와 비만 단계, 정상 체중 범위를 바로 계산. 성별·나이·활동량으로 기초대사량(BMR)과 하루 필요 칼로리(TDEE), 감량·증량 목표 칼로리까지 한 화면에서. 설치·로그인 없이 무료.">
+<meta name="keywords" content="BMI 계산기, 체질량지수 계산기, 비만도 계산기, 기초대사량 계산기, BMR 계산기, 하루 칼로리 계산기, TDEE 계산기, 다이어트 칼로리 계산기, 표준체중, 정상 체중 계산, Mifflin-St Jeor, 활동량 칼로리">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="무료 도구함">
+<meta property="og:title" content="BMI·기초대사량 계산기 (체질량지수·하루 칼로리)">
+<meta property="og:description" content="키·체중으로 BMI와 정상 체중 범위, 성별·나이·활동량으로 기초대사량과 하루 필요 칼로리까지 한 화면에서 계산.">
+<meta property="theme-color" content="#0f766e">
+<style>
+:root{
+  --bg:#f1f5f4; --surface:#ffffff; --surface2:#e9f0ee; --ink:#10231f; --ink-soft:#39514a; --muted:#6a817a;
+  --line:#d8e3df; --line2:#bfcfc9; --accent:#0f766e; --accent-ink:#ffffff; --accent-soft:#d5f0ea;
+  --warm:#b4530b;
+  --under:#2563eb; --normal:#059669; --pre:#b45309; --ob1:#c2410c; --ob2:#dc2626; --ob3:#7f1d1d;
+  --font:-apple-system,BlinkMacSystemFont,"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --shadow:0 1px 2px rgba(10,35,30,.05),0 10px 26px rgba(10,35,30,.07);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0b1412; --surface:#131f1c; --surface2:#1a2a26; --ink:#ecf5f2; --ink-soft:#c1d3cd; --muted:#8ba39b;
+    --line:#24372f; --line2:#33493f; --accent:#4fd1c5; --accent-ink:#04211d; --accent-soft:#12332e;
+    --warm:#e0a458;
+    --under:#60a5fa; --normal:#34d399; --pre:#fbbf24; --ob1:#fb923c; --ob2:#f87171; --ob3:#fca5a5;
+    --shadow:0 1px 2px rgba(0,0,0,.35),0 12px 28px rgba(0,0,0,.4); }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.55;
+  padding:0 0 calc(40px + env(safe-area-inset-bottom));-webkit-text-size-adjust:100%}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px}
+header{padding:22px 0 14px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.brand{display:flex;align-items:center;gap:8px;font-size:11.5px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+.brand i{display:block;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+h1{margin:8px 0 4px;font-size:23px;line-height:1.25;letter-spacing:-.02em;font-weight:800}
+.sub{margin:0;color:var(--muted);font-size:12.5px}
+section{margin:14px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+.card-h{display:flex;align-items:center;gap:8px;padding:11px 14px;border-bottom:1px solid var(--line);background:var(--surface2);font-size:12px;letter-spacing:.03em;color:var(--ink-soft)}
+.card-h b{font-weight:700;color:var(--ink)}
+.card-h .tag{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--muted);text-align:right;overflow-wrap:anywhere}
+.card-b{padding:14px}
+button{cursor:pointer;font-family:inherit;font-size:13.5px;padding:9px 13px;border-radius:10px;border:1px solid var(--line2);
+  background:var(--surface2);color:var(--ink);-webkit-tap-highlight-color:transparent}
+button:active{transform:translateY(1px)}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+.hint{font-size:11.5px;color:var(--muted);margin:6px 0 0;line-height:1.5}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.ok-msg{font-size:12px;color:var(--accent);align-self:center;font-weight:600}
+
+/* 모드 탭 */
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:0 0 12px}
+@media(min-width:560px){.modes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.modes button{padding:10px 6px;font-size:12.5px;font-weight:700;line-height:1.3;border-radius:11px;min-width:0;
+  color:var(--ink-soft);background:var(--surface);white-space:normal;word-break:keep-all}
+.modes button.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+
+/* 결과 */
+.hero{text-align:center;padding:14px 4px 12px;border-bottom:1px dashed var(--line)}
+.hero .hl{font-size:11.5px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
+.hero-amt{font-family:var(--mono);font-size:clamp(30px,9.5vw,42px);font-weight:800;letter-spacing:-.03em;line-height:1.2;margin-top:2px;color:var(--accent);word-break:break-all}
+.hero-amt .unit{font-size:.45em;font-weight:700;margin-left:4px;letter-spacing:0}
+.hero-note{margin-top:5px;font-size:12px;color:var(--ink-soft);line-height:1.5}
+.pill{display:inline-flex;align-items:center;gap:5px;margin-top:7px;padding:4px 11px;border-radius:999px;
+  font-size:12px;font-weight:800;border:1px solid;line-height:1.2}
+.pill[hidden]{display:none}
+.t-under{--t:var(--under)} .t-normal{--t:var(--normal)} .t-pre{--t:var(--pre)}
+.t-ob1{--t:var(--ob1)} .t-ob2{--t:var(--ob2)} .t-ob3{--t:var(--ob3)}
+.pill{color:var(--t,var(--accent));background:color-mix(in srgb,var(--t,var(--accent)) 12%,transparent);border-color:color-mix(in srgb,var(--t,var(--accent)) 34%,transparent)}
+.pill:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;display:block}
+
+/* BMI 눈금 막대 */
+.scale{margin:4px 2px 0;display:none}
+.scale.on{display:block}
+.bar{position:relative;height:9px;display:flex;border-radius:999px}
+.bar i{display:block;height:100%;opacity:.9}
+.bar i:first-child{border-radius:999px 0 0 999px}
+.bar i:last-child{border-radius:0 999px 999px 0}
+.seg-under{width:14%;background:var(--under)} .seg-normal{width:18%;background:var(--normal)}
+.seg-pre{width:8%;background:var(--pre)} .seg-ob1{width:20%;background:var(--ob1)}
+.seg-ob2{width:20%;background:var(--ob2)} .seg-ob3{width:20%;background:var(--ob3)}
+.marker{position:absolute;top:-6px;width:4px;height:21px;border-radius:3px;background:var(--ink);
+  transform:translateX(-50%);box-shadow:0 0 0 2px var(--surface);left:30%}
+.marker[hidden]{display:none}
+.ticks{position:relative;height:15px;margin-top:4px;font-family:var(--mono);font-size:9.5px;color:var(--muted)}
+.ticks span{position:absolute;transform:translateX(-50%);top:0;white-space:nowrap}
+
+.tbl{width:100%;border-collapse:collapse;margin-top:4px;table-layout:fixed}
+.tbl th,.tbl td{padding:8px 2px;font-size:12.5px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl th{text-align:left;font-weight:500;color:var(--ink-soft);width:52%}
+.tbl td{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tbl tr:last-child th,.tbl tr:last-child td{border-bottom:0}
+.tbl tr.zero td,.tbl tr.zero th{color:var(--muted)}
+.tbl tr.tot td,.tbl tr.tot th{font-weight:700;color:var(--ink)}
+.tbl tr.tot td{color:var(--accent);font-size:14px}
+.tbl tr.minus td{color:var(--warm)}
+
+/* 입력 */
+.field{margin-bottom:12px}
+.field:last-of-type{margin-bottom:0}
+.field > label,.flabel{display:block;font-size:11.5px;font-weight:700;color:var(--ink-soft);letter-spacing:.02em;margin-bottom:5px}
+.money{display:flex;align-items:center;gap:8px;border:1px solid var(--line2);border-radius:10px;background:var(--surface2);padding:0 12px}
+.money:focus-within{outline:2px solid var(--accent);outline-offset:1px}
+.money input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font-family:var(--mono);font-size:20px;font-weight:700;
+  text-align:right;padding:11px 0;letter-spacing:-.01em;-moz-appearance:textfield}
+.money input::-webkit-outer-spin-button,.money input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.money input:focus{outline:none}
+.money .u{font-size:12.5px;color:var(--muted);font-family:var(--mono);flex:0 0 auto}
+.money.sm input{font-size:16px;font-weight:600;padding:9px 0}
+.qchips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.qchips button{padding:6px 10px;font-size:11.5px;border-radius:999px;background:var(--surface);color:var(--ink-soft);font-family:var(--mono)}
+.qchips button.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+
+/* 성별·활동량 선택 */
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.seg button{padding:10px 8px;font-size:13px;font-weight:700;border-radius:10px;color:var(--ink-soft);background:var(--surface)}
+.seg button.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.act{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.act button{padding:8px 10px;font-size:12px;font-weight:700;border-radius:10px;text-align:left;line-height:1.3;
+  white-space:normal;word-break:keep-all;color:var(--ink-soft);background:var(--surface)}
+.act button small{display:block;font-family:var(--mono);font-size:10.5px;font-weight:600;color:var(--muted);margin-top:1px}
+.act button.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.act button.on small{color:var(--accent-ink);opacity:.85}
+
+/* 안내 */
+.guide{margin:0;padding:0;list-style:none}
+.guide li{padding:9px 0;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--ink-soft);line-height:1.55}
+.guide li:last-child{border-bottom:0;padding-bottom:0}
+.guide b{color:var(--ink)}
+.guide code{font-family:var(--mono);font-size:11.5px;background:var(--surface2);padding:1px 5px;border-radius:4px;color:var(--ink)}
+
+footer{margin:18px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:11px;color:var(--muted);line-height:1.65}
+footer b{color:var(--ink-soft)}
+
+/* 채널 안내 배너 (네이버 블로그·유튜브) */
+.ch-banner{margin:20px 0 14px;padding:13px 15px;border:1px solid rgba(128,128,128,.35);border-radius:12px;
+  background:rgba(128,128,128,.07);display:flex;flex-wrap:wrap;gap:9px 12px;align-items:center;justify-content:space-between;
+  font-size:13px;line-height:1.45}
+.ch-banner p{margin:0;flex:1 1 200px;font-weight:700;color:inherit;opacity:.92}
+.ch-banner .ch-links{display:flex;flex-wrap:wrap;gap:7px}
+.ch-banner a{display:inline-flex;align-items:center;gap:5px;padding:7px 12px;border-radius:999px;
+  border:1px solid rgba(128,128,128,.42);background:rgba(128,128,128,.12);
+  font-size:12.5px;font-weight:700;text-decoration:none;color:inherit;white-space:nowrap;line-height:1.2}
+.ch-banner a:hover{background:rgba(128,128,128,.22)}
+@media(max-width:480px){.ch-banner{padding:12px 13px;gap:8px}.ch-banner p{flex:1 1 100%;font-size:12.5px}
+  .ch-banner .ch-links{width:100%}.ch-banner a{font-size:12px;padding:7px 11px}}
+
+@media print{.ch-banner{display:none!important}}
+</style>
+<meta name="google-site-verification" content="x7bCWBQZ4RIo9Fh2r9HrEstTLqEPsi5Pe-eCdfZSqpQ">
+<meta name="naver-site-verification" content="4dabb1f59e7d4c4abcac872125d6a086f0eb3bb9" />
+<link rel="canonical" href="https://ryudohyun550.github.io/free-wep-tool/bmi-calc/">
+<meta property="og:url" content="https://ryudohyun550.github.io/free-wep-tool/bmi-calc/">
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand"><i></i>BMI · BMR · DAILY CALORIES</div>
+  <h1>BMI·기초대사량 계산기</h1>
+  <p class="sub">키·체중으로 체질량지수(BMI)와 정상 체중 범위를, 성별·나이·활동량으로 기초대사량과 하루 필요 칼로리를 바로 계산합니다.</p>
+</header>
+
+<div class="modes" id="modes" role="tablist" aria-label="계산 종류">
+  <button type="button" data-mode="bmi" class="on" role="tab" aria-selected="true">BMI 계산</button>
+  <button type="button" data-mode="bmr" role="tab" aria-selected="false">기초대사량·하루 칼로리</button>
+</div>
+
+<section class="card" id="resultCard">
+  <div class="card-h"><b id="resTitle">BMI 계산</b><span class="tag" id="resTag"></span></div>
+  <div class="card-b">
+    <div class="hero">
+      <div class="hl" id="heroLabel">체질량지수 (BMI)</div>
+      <div class="hero-amt" id="heroAmt" aria-live="polite">—</div>
+      <div class="hero-note" id="heroNote"></div>
+      <div class="pill" id="catPill" hidden></div>
+    </div>
+    <div class="scale" id="scale" aria-hidden="true">
+      <div class="bar">
+        <i class="seg-under"></i><i class="seg-normal"></i><i class="seg-pre"></i><i class="seg-ob1"></i><i class="seg-ob2"></i><i class="seg-ob3"></i>
+        <span class="marker" id="marker" hidden></span>
+      </div>
+      <div class="ticks">
+        <span style="left:14%">18.5</span><span style="left:32%">23</span><span style="left:40%">25</span><span style="left:60%">30</span><span style="left:80%">35</span>
+      </div>
+    </div>
+    <table class="tbl"><tbody id="rows"></tbody></table>
+    <div class="btns">
+      <button type="button" class="primary" id="copyBtn">📋 결과 복사 (카톡용)</button>
+      <button type="button" id="resetBtn">초기화</button>
+      <span class="ok-msg" id="copyMsg" aria-live="polite"></span>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <div class="card-h"><b>입력</b><span class="tag" id="inTag">키 · 체중</span></div>
+  <div class="card-b">
+    <div class="panel" data-panel="bmi">
+      <div class="field">
+        <label for="bHeight">키</label>
+        <div class="money"><input type="number" id="bHeight" inputmode="decimal" min="0" step="0.1" value="170" placeholder="0"><span class="u">cm</span></div>
+        <div class="qchips" id="bHeightChips">
+          <button type="button" data-v="155">155</button>
+          <button type="button" data-v="160">160</button>
+          <button type="button" data-v="165">165</button>
+          <button type="button" data-v="170">170</button>
+          <button type="button" data-v="175">175</button>
+          <button type="button" data-v="180">180</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="bWeight">체중</label>
+        <div class="money"><input type="number" id="bWeight" inputmode="decimal" min="0" step="0.1" value="65" placeholder="0"><span class="u">kg</span></div>
+        <div class="qchips" id="bWeightChips">
+          <button type="button" data-v="45">45</button>
+          <button type="button" data-v="55">55</button>
+          <button type="button" data-v="65">65</button>
+          <button type="button" data-v="75">75</button>
+          <button type="button" data-v="85">85</button>
+        </div>
+        <p class="hint">BMI는 만 18세 이상 성인 기준입니다. 성장기 청소년은 소아청소년 성장도표 기준을 함께 확인하세요.</p>
+      </div>
+    </div>
+
+    <div class="panel" data-panel="bmr" hidden>
+      <div class="field">
+        <span class="flabel" id="sexLabel">성별</span>
+        <div class="seg" id="sexSeg" role="group" aria-labelledby="sexLabel">
+          <button type="button" data-v="male" class="on">남성</button>
+          <button type="button" data-v="female">여성</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="mAge">나이</label>
+        <div class="money sm"><input type="number" id="mAge" inputmode="numeric" min="1" max="120" step="1" value="30" placeholder="0"><span class="u">세</span></div>
+      </div>
+      <div class="field">
+        <label for="mHeight">키</label>
+        <div class="money"><input type="number" id="mHeight" inputmode="decimal" min="0" step="0.1" value="170" placeholder="0"><span class="u">cm</span></div>
+      </div>
+      <div class="field">
+        <label for="mWeight">체중</label>
+        <div class="money"><input type="number" id="mWeight" inputmode="decimal" min="0" step="0.1" value="65" placeholder="0"><span class="u">kg</span></div>
+      </div>
+      <div class="field">
+        <span class="flabel" id="actLabel">활동량</span>
+        <div class="act" id="actChips" role="group" aria-labelledby="actLabel">
+          <button type="button" data-v="1.2">좌식<small>운동 거의 없음 · ×1.2</small></button>
+          <button type="button" data-v="1.375">가벼움<small>주 1~3회 · ×1.375</small></button>
+          <button type="button" data-v="1.55" class="on">보통<small>주 3~5회 · ×1.55</small></button>
+          <button type="button" data-v="1.725">활동적<small>주 6~7회 · ×1.725</small></button>
+          <button type="button" data-v="1.9">매우 활동적<small>하루 2회·육체 노동 · ×1.9</small></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <div class="card-h"><b>계산식 · 이용 팁</b><span class="tag">READ ME</span></div>
+  <div class="card-b">
+    <ul class="guide">
+      <li><b>BMI(체질량지수)</b> = <code>체중(kg) ÷ 키(m)²</code>. 예: 170cm·70kg → 70 ÷ 1.7² = <code>24.2</code>.</li>
+      <li><b>대한비만학회 성인 기준(2022)</b> — 저체중 <code>&lt;18.5</code> · 정상 <code>18.5~22.9</code> · 비만 전 단계(과체중) <code>23~24.9</code> · 1단계 비만 <code>25~29.9</code> · 2단계 비만 <code>30~34.9</code> · 3단계 비만(고도) <code>35 이상</code>.</li>
+      <li><b>만 18세 미만</b>은 성인 기준 대신 소아청소년 성장도표의 성·연령별 BMI 백분위수(85~94백분위 과체중, 95백분위 이상 비만)를 씁니다.</li>
+      <li><b>기초대사량(BMR)</b>은 Mifflin-St Jeor 식 — 남 <code>10×체중 + 6.25×키 − 5×나이 + 5</code>, 여 <code>10×체중 + 6.25×키 − 5×나이 − 161</code>.</li>
+      <li><b>하루 필요 칼로리(TDEE)</b> = <code>기초대사량 × 활동 계수</code>(1.2~1.9). 감량 목표는 −500 kcal(주 약 0.5kg), 증량 목표는 +300 kcal 기준입니다.</li>
+      <li><b>참고용 안내</b> — BMI는 근육량이 많은 사람, 임신·수유부, 노인에게는 체지방을 과대·과소평가할 수 있습니다. 식단·운동 계획은 전문가와 상담하세요. 입력한 값은 이 브라우저에만 저장되고 서버로 보내지 않습니다.</li>
+    </ul>
+  </div>
+</section>
+
+<aside class="ch-banner" aria-label="운영 채널 안내">
+  <p>새 도구와 생활 계산 팁은 이 채널에 먼저 올립니다</p>
+  <span class="ch-links">
+    <a href="https://blog.naver.com/yudo_hyun" target="_blank" rel="noopener">네이버 블로그</a>
+    <a href="https://www.youtube.com/channel/UCh8gCpfV8OZ4JHo1-bCNzsQ" target="_blank" rel="noopener">유튜브 · 팩트 가전</a>
+  </span>
+</aside>
+
+<footer>
+  <b>BMI·기초대사량 계산기</b> — 모든 계산은 이 브라우저에서만 합니다. 설치·로그인·결제 없음.<br>
+  BMI는 소수 첫째 자리까지, 기초대사량·칼로리는 1 kcal 단위로 반올림합니다. 결과는 참고용 추정치이며 진단·치료를 대신하지 않습니다.
+</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+
+  /* ===== CALC:START ===== */
+  var CALC = (function(){
+    function num(v){ var n = parseFloat(v); return isFinite(n) ? n : 0; }
+    function clamp(n, lo, hi){ return Math.max(lo, Math.min(hi, n)); }
+    function round(n, d){ var p = Math.pow(10, d || 0); return Math.round(n * p) / p; }
+    function comma(n){
+      var s = String(Math.round(n));
+      return s.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    }
+    function fmt(n, d){
+      if (d === undefined) d = 2;
+      var r = round(num(n), d);
+      var neg = r < 0; r = Math.abs(r);
+      var s = String(r);
+      if (s.indexOf("e") >= 0 || s.indexOf("E") >= 0) s = r.toFixed(d);
+      var parts = s.split(".");
+      parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+      var out = parts[0] + (parts[1] ? "." + parts[1].replace(/0+$/, "") : "");
+      out = out.replace(/\.$/, "");
+      return (neg ? "-" : "") + out;
+    }
+    function fmt1(n){ return round(num(n), 1).toFixed(1).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+    function kcal(n){ return comma(n) + " kcal"; }
+    function kg1(n){ return fmt(n, 1) + " kg"; }
+
+    function category(v){
+      var r = round(v, 1);
+      if (r < 18.5) return { key: "under", tone: "t-under", label: "저체중", range: "18.5 미만" };
+      if (r < 23)   return { key: "normal", tone: "t-normal", label: "정상", range: "18.5~22.9" };
+      if (r < 25)   return { key: "pre", tone: "t-pre", label: "비만 전 단계", range: "23~24.9" };
+      if (r < 30)   return { key: "ob1", tone: "t-ob1", label: "1단계 비만", range: "25~29.9" };
+      if (r < 35)   return { key: "ob2", tone: "t-ob2", label: "2단계 비만", range: "30~34.9" };
+      return { key: "ob3", tone: "t-ob3", label: "3단계 비만", range: "35 이상" };
+    }
+
+    function bmi(heightCm, weightKg){
+      heightCm = num(heightCm); weightKg = num(weightKg);
+      if (heightCm <= 0) return { ok: false, reason: "height" };
+      if (weightKg <= 0) return { ok: false, reason: "weight" };
+      var h = heightCm / 100;
+      var value = weightKg / (h * h);
+      var cat = category(value);
+      var normalLo = 18.5 * h * h;
+      var normalHi = 22.9 * h * h;
+      var diff = 0; // 정상 범위까지 남은/줄일 kg (정상이면 0)
+      if (value < 18.5) diff = normalLo - weightKg;
+      else if (value >= 23) diff = weightKg - normalHi;
+      return { ok: true, heightCm: heightCm, weightKg: weightKg, value: value, cat: cat,
+               normalLo: normalLo, normalHi: normalHi, diff: diff };
+    }
+
+    function bmr(sex, age, heightCm, weightKg, actFactor){
+      age = num(age); heightCm = num(heightCm); weightKg = num(weightKg);
+      actFactor = num(actFactor) || 1.55;
+      if (heightCm <= 0) return { ok: false, reason: "height" };
+      if (weightKg <= 0) return { ok: false, reason: "weight" };
+      if (age <= 0) return { ok: false, reason: "age" };
+      var ageC = clamp(Math.round(age), 1, 120);
+      var ageClamped = Math.round(age) !== ageC;
+      var base = 10 * weightKg + 6.25 * heightCm - 5 * ageC;
+      var value = base + (sex === "female" ? -161 : 5);
+      if (value < 0) value = 0;
+      var tdee = value * actFactor;
+      return { ok: true, sex: sex, age: ageC, ageClamped: ageClamped, heightCm: heightCm, weightKg: weightKg,
+               factor: actFactor, value: value, tdee: tdee,
+               cut: tdee - 500, gain: tdee + 300 };
+    }
+    return { num: num, clamp: clamp, round: round, comma: comma, fmt: fmt, fmt1: fmt1, kcal: kcal, kg1: kg1,
+             category: category, bmi: bmi, bmr: bmr };
+  })();
+  /* ===== CALC:END ===== */
+
+  var MODE = {
+    bmi: { title: "BMI 계산", inTag: "키 · 체중", heroLabel: "체질량지수 (BMI)" },
+    bmr: { title: "기초대사량·하루 칼로리", inTag: "성별 · 나이 · 키 · 체중 · 활동량", heroLabel: "기초대사량 (BMR)" }
+  };
+  var ACT_LABEL = { "1.2": "좌식", "1.375": "가벼움", "1.55": "보통", "1.725": "활동적", "1.9": "매우 활동적" };
+  var DEFAULTS = { bHeight: 170, bWeight: 65, mAge: 30, mHeight: 170, mWeight: 65 };
+  var IDS = ["bHeight", "bWeight", "mAge", "mHeight", "mWeight"];
+
+  var cur = "bmi";
+  var gender = "male";
+  var act = "1.55";
+  var state = { mode: "bmi", hero: "—", note: "", tag: "", rows: [], copy: "", tone: "", pill: "", scale: null };
+
+  function row(label, value, cls){
+    return '<tr' + (cls ? ' class="' + cls + '"' : '') + '><th>' + label + '</th><td>' + value + '</td></tr>';
+  }
+
+  function compute(){
+    var s = { mode: cur, hero: "—", note: "", tag: "", rows: [], copy: "", tone: "", pill: "", scale: null };
+    if (cur === "bmi"){
+      var hRaw = +$("bHeight").value || 0, wRaw = +$("bWeight").value || 0;
+      var b = CALC.bmi(hRaw, wRaw);
+      s.tag = CALC.fmt(hRaw, 1) + "cm · " + CALC.fmt(wRaw, 1) + "kg";
+      if (!b.ok){
+        s.hero = "—";
+        s.note = b.reason === "height" ? "키를 0보다 크게 입력해 주세요." : "체중을 0보다 크게 입력해 주세요.";
+        s.rows = [
+          row("키", CALC.fmt(hRaw, 1) + " cm"),
+          row("체중", CALC.fmt(wRaw, 1) + " kg"),
+          row("BMI", "—", "tot")
+        ];
+        s.copy = "[BMI 계산]\n" + s.note;
+        return s;
+      }
+      var cat = b.cat;
+      s.hero = CALC.fmt1(b.value);
+      s.tone = cat.tone;
+      s.pill = cat.label;
+      s.scale = { bmi: b.value, tone: cat.tone };
+      if (cat.key === "normal"){
+        s.note = "정상 범위예요 (" + cat.range + ").";
+      } else if (cat.key === "under"){
+        s.note = "정상 체중까지 " + CALC.fmt(b.diff, 1) + "kg 더 나가야 해요.";
+      } else {
+        s.note = "정상 체중까지 " + CALC.fmt(b.diff, 1) + "kg 줄이면 정상 범위예요.";
+      }
+      var normalTxt = CALC.fmt(b.normalLo, 1) + " ~ " + CALC.fmt(b.normalHi, 1) + " kg";
+      var toNormal;
+      if (cat.key === "normal") toNormal = "정상 범위예요";
+      else if (cat.key === "under") toNormal = "+" + CALC.fmt(b.diff, 1) + " kg";
+      else toNormal = "−" + CALC.fmt(b.diff, 1) + " kg";
+      s.rows = [
+        row("키", CALC.fmt(b.heightCm, 1) + " cm"),
+        row("체중", CALC.fmt(b.weightKg, 1) + " kg"),
+        row("BMI", CALC.fmt1(b.value), "tot"),
+        row("비만 단계", cat.label + " (" + cat.range + ")"),
+        row("정상 체중 범위", normalTxt),
+        row("정상까지", toNormal)
+      ];
+      s.copy = "[BMI 계산]\n키 " + CALC.fmt(b.heightCm, 1) + "cm · 체중 " + CALC.fmt(b.weightKg, 1) + "kg\n"
+        + "BMI " + CALC.fmt1(b.value) + " — " + cat.label + "\n"
+        + "정상 체중 범위 " + normalTxt + "\n"
+        + (cat.key === "normal" ? "지금 정상 범위예요." : "정상까지 " + toNormal);
+    } else {
+      var ageRaw = +$("mAge").value || 0, mh = +$("mHeight").value || 0, mw = +$("mWeight").value || 0;
+      var r = CALC.bmr(gender, ageRaw, mh, mw, +act);
+      var sexTxt = gender === "female" ? "여성" : "남성";
+      s.tag = sexTxt + " · " + CALC.fmt(ageRaw, 0) + "세 · " + CALC.fmt(mh, 1) + "cm · " + CALC.fmt(mw, 1) + "kg";
+      if (!r.ok){
+        s.hero = "—";
+        s.note = r.reason === "height" ? "키를 0보다 크게 입력해 주세요."
+               : (r.reason === "weight" ? "체중을 0보다 크게 입력해 주세요." : "나이를 1세 이상 입력해 주세요.");
+        s.rows = [
+          row("성별", sexTxt),
+          row("나이", CALC.fmt(ageRaw, 0) + "세"),
+          row("키", CALC.fmt(mh, 1) + " cm"),
+          row("체중", CALC.fmt(mw, 1) + " kg"),
+          row("기초대사량", "—", "tot")
+        ];
+        s.copy = "[기초대사량·하루 칼로리]\n" + s.note;
+        return s;
+      }
+      s.hero = CALC.comma(r.value) + '<span class="unit">kcal</span>';
+      s.note = "하루 필요 칼로리 약 " + CALC.kcal(r.tdee) + " · 활동량 " + (ACT_LABEL[act] || "") + " (×" + r.factor + ")"
+        + (r.ageClamped ? " · 나이는 1~120세로 계산했어요." : "");
+      s.rows = [
+        row("성별", sexTxt),
+        row("나이", r.age + "세"),
+        row("키", CALC.fmt(r.heightCm, 1) + " cm"),
+        row("체중", CALC.fmt(r.weightKg, 1) + " kg"),
+        row("기초대사량 (BMR)", CALC.kcal(r.value), "tot"),
+        row("활동 계수", (ACT_LABEL[act] || "") + " (×" + r.factor + ")"),
+        row("하루 필요 칼로리 (TDEE)", CALC.kcal(r.tdee), "tot"),
+        row("감량 목표 (−500 kcal)", CALC.kcal(r.cut), "minus"),
+        row("증량 목표 (+300 kcal)", CALC.kcal(r.gain))
+      ];
+      s.copy = "[기초대사량·하루 칼로리]\n" + sexTxt + " · " + r.age + "세 · " + CALC.fmt(r.heightCm, 1) + "cm · " + CALC.fmt(r.weightKg, 1) + "kg\n"
+        + "기초대사량 " + CALC.kcal(r.value) + "\n"
+        + "하루 필요 칼로리 " + CALC.kcal(r.tdee) + " (" + (ACT_LABEL[act] || "") + " ×" + r.factor + ")\n"
+        + "감량 " + CALC.kcal(r.cut) + " · 증량 " + CALC.kcal(r.gain);
+    }
+    return s;
+  }
+
+  function render(){
+    var s = compute();
+    state = s;
+    var m = MODE[cur];
+    $("resTitle").textContent = m.title;
+    $("inTag").textContent = m.inTag;
+    $("resTag").textContent = s.tag || "—";
+    $("heroLabel").textContent = m.heroLabel;
+    if (s.hero.indexOf("<span") >= 0) $("heroAmt").innerHTML = s.hero;
+    else $("heroAmt").textContent = s.hero;
+    $("heroNote").textContent = s.note;
+    $("rows").innerHTML = s.rows.join("");
+
+    // 카테고리 pill (BMI 모드)
+    var pill = $("catPill");
+    if (s.pill){
+      pill.hidden = false;
+      pill.textContent = s.pill;
+      pill.className = "pill " + s.tone;
+    } else {
+      pill.hidden = true;
+      pill.className = "pill";
+    }
+    // BMI 눈금 막대
+    var scale = $("scale"), marker = $("marker");
+    if (s.scale){
+      scale.className = "scale on";
+      marker.hidden = false;
+      var pos = CALC.clamp((s.scale.bmi - 15) / 25 * 100, 1, 99);
+      marker.style.left = pos + "%";
+    } else {
+      scale.className = "scale";
+      marker.hidden = true;
+    }
+
+    var panels = document.querySelectorAll(".panel");
+    for (var i = 0; i < panels.length; i++){
+      panels[i].hidden = panels[i].getAttribute("data-panel") !== cur;
+    }
+    var mbs = $("modes").getElementsByTagName("button");
+    for (var j = 0; j < mbs.length; j++){
+      var on = mbs[j].getAttribute("data-mode") === cur;
+      mbs[j].className = on ? "on" : "";
+      mbs[j].setAttribute("aria-selected", on ? "true" : "false");
+    }
+    markChips("bHeightChips", "bHeight"); markChips("bWeightChips", "bWeight");
+    markGroup("sexSeg", "data-v", gender); markGroup("actChips", "data-v", act);
+  }
+
+  function markChips(boxId, inputId){
+    var box = $(boxId); if (!box) return;
+    var bs = box.getElementsByTagName("button"), v = +$(inputId).value;
+    for (var i = 0; i < bs.length; i++) bs[i].className = (+bs[i].getAttribute("data-v") === v) ? "on" : "";
+  }
+  function markGroup(boxId, attr, val){
+    var box = $(boxId); if (!box) return;
+    var bs = box.getElementsByTagName("button");
+    for (var i = 0; i < bs.length; i++) bs[i].className = (bs[i].getAttribute(attr) === val) ? "on" : "";
+  }
+
+  function save(){
+    try {
+      for (var i = 0; i < IDS.length; i++) localStorage.setItem("bc." + IDS[i], $(IDS[i]).value);
+      localStorage.setItem("bc.mode", cur);
+      localStorage.setItem("bc.gender", gender);
+      localStorage.setItem("bc.act", act);
+    } catch(e){}
+  }
+
+  IDS.forEach(function(id){
+    $(id).addEventListener("input", function(){
+      if (+$(id).value < 0) $(id).value = 0;
+      render(); save();
+    });
+  });
+
+  $("modes").addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest("button") : null;
+    if (!b) return;
+    cur = b.getAttribute("data-mode");
+    $("copyMsg").textContent = "";
+    render(); save();
+  });
+
+  function bindChips(boxId, inputId){
+    $(boxId).addEventListener("click", function(e){
+      var b = e.target.closest ? e.target.closest("button") : null;
+      if (!b) return;
+      $(inputId).value = b.getAttribute("data-v");
+      render(); save();
+    });
+  }
+  bindChips("bHeightChips", "bHeight");
+  bindChips("bWeightChips", "bWeight");
+
+  $("sexSeg").addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest("button") : null;
+    if (!b) return;
+    gender = b.getAttribute("data-v");
+    $("copyMsg").textContent = "";
+    render(); save();
+  });
+  $("actChips").addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest("button") : null;
+    if (!b) return;
+    act = b.getAttribute("data-v");
+    $("copyMsg").textContent = "";
+    render(); save();
+  });
+
+  $("resetBtn").addEventListener("click", function(){
+    for (var k in DEFAULTS) $(k).value = DEFAULTS[k];
+    gender = "male"; act = "1.55";
+    $("copyMsg").textContent = "";
+    render(); save();
+  });
+
+  $("copyBtn").addEventListener("click", function(){
+    var txt = state.copy || "";
+    var msg = $("copyMsg");
+    var done = function(){ msg.textContent = "복사됨!"; setTimeout(function(){ msg.textContent = ""; }, 1800); };
+    var fallback = function(){
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        document.execCommand("copy"); document.body.removeChild(ta);
+      } catch(e){}
+      done();
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(done, fallback);
+    } else fallback();
+  });
+
+  try {
+    for (var i = 0; i < IDS.length; i++){
+      var sv = localStorage.getItem("bc." + IDS[i]);
+      if (sv !== null && sv !== "") $(IDS[i]).value = sv;
+    }
+    var sm = localStorage.getItem("bc.mode");
+    if (sm && MODE[sm]) cur = sm;
+    var sg = localStorage.getItem("bc.gender");
+    if (sg === "male" || sg === "female") gender = sg;
+    var sa = localStorage.getItem("bc.act");
+    if (sa && ACT_LABEL[sa]) act = sa;
+  } catch(e){}
+
+  render();
+})();
+</script>
+<!-- cwa:github-io --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ba8af2101e5f4355bcf58f8ac2e3f560"}'></script><!-- /cwa:github-io -->
+</body>
+</html>
