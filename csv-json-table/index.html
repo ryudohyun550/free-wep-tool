@@ -4,65 +4,170 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<title>CSV → 표·JSON 변환기</title>
+<title>CSV → JSON·표 변환기 무료 — CSV to JSON Converter (TSV·SQL·Markdown·HTML)</title>
+<meta name="description" content="CSV를 JSON·표로 무료 변환 — csv to json converter. CSV·TSV·엑셀 표를 붙여넣거나 파일을 올리면 표 미리보기(정렬·검색·컬럼 숨김), JSON(배열·객체 맵·Minify), Markdown, SQL INSERT, CSV·TSV, HTML로 즉시 변환하고 복사·다운로드. JSON→CSV 역변환, 타입 자동 변환, 10,000행 이상도 서버 전송 없이 브라우저에서만 처리합니다.">
+<meta name="keywords" content="csv to json, csv json 변환, csv to json converter, csv 변환기, tsv to json, csv to sql, csv to markdown, csv to html, json to csv, excel csv json, csv 표 변환, csv 뷰어, csv 테이블, 무료 csv 변환">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="무료 도구함">
+<meta property="og:title" content="CSV → 표·JSON 변환기 — CSV to JSON Converter (무료·브라우저 처리)">
+<meta property="og:description" content="CSV·TSV·엑셀 표를 표 미리보기·JSON·Markdown·SQL·HTML로 즉시 변환. 정렬·검색·컬럼 숨김, JSON→CSV 역변환, 10,000행 이상도 100% 브라우저에서.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="CSV → 표·JSON 변환기 — CSV to JSON Converter">
+<meta name="twitter:description" content="CSV·TSV를 표·JSON·Markdown·SQL INSERT·HTML로 변환. 정렬·검색·컬럼 숨김, JSON→CSV 역변환, 파일 다운로드. 서버 업로드 0.">
+<meta name="theme-color" content="#eef2f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11151b" media="(prefers-color-scheme: dark)">
+<meta name="google-site-verification" content="x7bCWBQZ4RIo9Fh2r9HrEstTLqEPsi5Pe-eCdfZSqpQ">
+<meta name="naver-site-verification" content="4dabb1f59e7d4c4abcac872125d6a086f0eb3bb9" />
+<link rel="canonical" href="https://yudo-webtools.pages.dev/csv-json-table/">
+<meta property="og:url" content="https://ryudohyun550.github.io/free-wep-tool/csv-json-table/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"CSV → 표·JSON 변환기 (CSV to JSON Converter)","url":"https://yudo-webtools.pages.dev/csv-json-table/","applicationCategory":"DeveloperApplication","operatingSystem":"Any","browserRequirements":"JavaScript가 필요합니다. 최신 브라우저에서 동작합니다.","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"inLanguage":["ko","en"],"description":"CSV·TSV·엑셀 표를 붙여넣거나 파일로 올려 표 미리보기, JSON(레코드 배열·객체 맵·컬럼 배열·2D 배열·JSON Lines·Minify), Markdown 표, SQL INSERT 문, CSV·TSV 재내보내기, HTML 표로 변환하는 무료 도구(csv to json converter). 정렬·검색·컬럼 숨김 표 미리보기, JSON→CSV 역변환, 숫자·불리언 자동 타입 변환, RFC 4180 따옴표 처리, 10,000행 이상도 100% 브라우저에서 처리하며 서버로 전송하지 않습니다.","featureList":["CSV·TSV·세미콜론·파이프 자동 구분자 감지","표 미리보기 정렬·검색·컬럼 숨김·200행 페이지네이션","JSON 레코드 배열·객체 맵·컬럼 배열·2D 배열·JSON Lines·Minify·Pretty","Markdown 표·SQL INSERT·CSV/TSV 재내보내기·HTML 표","JSON→CSV 역변환","드래그&드롭 파일 업로드·클립보드 붙여넣기·샘플 2종","원클릭 복사·파일 다운로드(.json/.csv/.md/.sql/.html)","KO/EN"]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"파일이 서버로 올라가나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 파일은 브라우저 안에서만 처리되며 서버로 전송되지 않습니다. CSV·TSV·JSON 읽기부터 표·JSON·SQL 변환과 다운로드까지 전부 기기 메모리에서만 이뤄지고, 창을 닫으면 데이터도 사라집니다."}},{"@type":"Question","name":"무료인가요? 회원가입이나 행 수 제한이 있나요?","acceptedAnswer":{"@type":"Answer","text":"완전 무료입니다. 회원가입·로그인·광고·워터마크가 없고 이용 횟수 제한도 없습니다. 미리보기는 200행씩 페이지로 나눠 보여 주지만 변환과 다운로드는 10,000행 이상도 전체를 처리합니다."}},{"@type":"Question","name":"어떤 형식으로 변환할 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"CSV·TSV·세미콜론·파이프로 구분된 데이터를 표 미리보기(정렬·검색·컬럼 숨김), JSON(레코드 배열·객체 맵·컬럼 배열·2D 배열·JSON Lines, 예쁘게 또는 한 줄), Markdown 표, SQL INSERT 문, CSV·TSV 재내보내기, HTML 표로 바꿉니다. 반대로 JSON을 붙여넣으면 표로 바꿔 CSV로 내보낼 수 있습니다."}}]}
+</script>
 <style>
 :root{
-  --bg:#f0f2ec; --panel:#fff; --panel2:#f6f8f2; --head:#e5ecdd; --ink:#182015; --ink2:#3d4a37; --muted:#75836c;
-  --line:#d6dccd; --line2:#c0c9b5; --acc:#3d7a35; --acc2:#79ab6c; --bad:#a83a2c;
+  --bg:#11151b; --panel:#181e26; --panel2:#1e2630; --head:#242e3a; --ink:#eef3f9; --ink2:#c2cedb; --muted:#8796a8;
+  --line:#2a3542; --line2:#3a4757; --acc:#5aa9ff; --acc2:#8cc4ff; --ok:#5ad18d; --bad:#f2776a; --warn:#e6b450;
+  --onacc:#06182b;
   --f-body:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   --f-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
 }
-@media (prefers-color-scheme: dark){
-  :root{ --bg:#0f1511; --panel:#171e18; --panel2:#1d251e; --head:#26301f; --ink:#eaf1e6; --ink2:#c3d0bb;
-    --muted:#8b9a83; --line:#28322a; --line2:#39463a; --acc:#8fc97e; --acc2:#4b7a41; --bad:#e08b7e; }
+@media (prefers-color-scheme: light){
+  :root{ --bg:#eef2f6; --panel:#ffffff; --panel2:#f4f7fa; --head:#e6edf4; --ink:#131a21; --ink2:#33414f; --muted:#66778a;
+    --line:#d8e0e8; --line2:#c0ccd8; --acc:#1668c9; --acc2:#5a9ae0; --ok:#1d7a4d; --bad:#b23f34; --warn:#9a6700;
+    --onacc:#ffffff; }
 }
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html,body{margin:0}
+html{-webkit-text-size-adjust:100%}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5;
-  padding:0 0 calc(30px + env(safe-area-inset-bottom))}
-.wrap{max-width:1020px;margin:0 auto;padding:0 12px}
-header{padding:19px 0 11px}
-.k{font-family:var(--f-mono);font-size:10px;letter-spacing:.2em;color:var(--muted);text-transform:uppercase}
-h1{margin:5px 0 2px;font-size:22px;letter-spacing:-.01em}
-.sub{margin:0;font-size:12px;color:var(--muted)}
-.panes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:10px;align-items:start}
-@media (max-width:840px){ .panes{grid-template-columns:minmax(0,1fr)} }
-.card{background:var(--panel);border:1px solid var(--line);border-radius:4px;overflow:hidden}
-.card-h{display:flex;align-items:center;gap:7px;padding:7px 10px;background:var(--head);
-  border-bottom:1px solid var(--line2);font-size:11.5px;color:var(--ink2)}
-.card-h b{font-weight:600}
-.card-h span{margin-left:auto;font-family:var(--f-mono);font-size:10px;color:var(--muted)}
-textarea{width:100%;min-height:200px;border:0;border-bottom:1px solid var(--line);
-  background:var(--panel);color:var(--ink);font-family:var(--f-mono);font-size:12px;line-height:1.7;
-  padding:10px;resize:vertical}
-textarea:focus{outline:0;background:var(--panel2)}
-.tblwrap{max-height:300px;overflow:auto}
-table{border-collapse:collapse;width:100%;font-size:12px}
-th,td{border:1px solid var(--line);padding:5px 7px;text-align:left;white-space:nowrap;
-  max-width:220px;overflow:hidden;text-overflow:ellipsis}
-th{background:var(--head);position:sticky;top:0;font-weight:600;font-size:11px;color:var(--ink2)}
-td{font-family:var(--f-mono);font-size:11.5px}
-tr:nth-child(even) td{background:var(--panel2)}
-.tabs{display:flex;border-bottom:1px solid var(--line);background:var(--panel2)}
-.tabs button{flex:1;padding:8px 6px;border:0;background:transparent;color:var(--muted);
-  font-family:inherit;font-size:11.5px;cursor:pointer;border-bottom:2px solid transparent}
-.tabs button.on{color:var(--acc);border-bottom-color:var(--acc);font-weight:700;background:var(--panel)}
-pre{margin:0;padding:10px;font-family:var(--f-mono);font-size:11.5px;line-height:1.65;
-  white-space:pre;overflow:auto;max-height:280px;color:var(--ink2);background:var(--panel)}
-.bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
-.stat{font-family:var(--f-mono);font-size:11px;color:var(--muted)}
-.stat b{color:var(--ink2)}
-.btns{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
-button.act{font-family:inherit;font-size:12px;padding:7px 11px;border-radius:3px;cursor:pointer;
-  border:1px solid var(--line2);background:var(--panel);color:var(--ink)}
-button.act.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
-button:active{transform:translateY(1px)}
-.hint{font-size:10.5px;color:var(--muted);line-height:1.6;margin:8px 0 0}
-footer{margin:16px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:10.5px;color:var(--muted);line-height:1.6}
-footer b{color:var(--ink2)}
+  padding:0 0 calc(34px + env(safe-area-inset-bottom));touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:1000px;margin:0 auto;padding:0 14px}
 
-/* 채널 안내 배너 (네이버 블로그·유튜브) */
-.ch-banner{margin:20px 0 14px;padding:13px 15px;border:1px solid rgba(128,128,128,.35);border-radius:12px;
+/* ── header ── */
+header.top{display:flex;align-items:flex-start;gap:12px;padding:20px 0 12px}
+header.top .mark{width:34px;height:34px;border-radius:8px;flex:none;margin-top:3px;
+  background:linear-gradient(135deg,var(--acc),var(--acc2));position:relative}
+header.top .mark::after{content:"";position:absolute;inset:9px;border:2px solid rgba(0,0,0,.35);border-radius:2px}
+.ttl{flex:1 1 auto;min-width:0}
+h1{margin:0;font-size:21px;letter-spacing:-.01em;line-height:1.25}
+.sub{margin:3px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.langs{display:flex;flex:none;border:1px solid var(--line2);border-radius:8px;overflow:hidden;margin-top:2px}
+.langs .langb{padding:5px 9px;border:0;background:var(--panel2);color:var(--muted);font-family:inherit;font-size:11.5px;cursor:pointer}
+.langs .langb.on{background:var(--acc);color:var(--onacc);font-weight:700}
+
+/* ── layout ── */
+.layout{display:flex;flex-direction:column;gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;min-width:0}
+.card-h{display:flex;align-items:center;gap:8px;padding:10px 13px;border-bottom:1px solid var(--line);
+  font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);min-height:42px}
+.card-h b{font-size:12.5px;letter-spacing:0;text-transform:none;color:var(--ink2);font-weight:600}
+.card-h .r{margin-left:auto;font-family:var(--f-mono);font-size:10.5px;text-transform:none;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:60%}
+.card-b{padding:13px}
+
+/* ── input ── */
+#inputCard{position:relative}
+#inputCard.dragging::after{content:attr(data-drop);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  background:color-mix(in srgb,var(--acc) 20%,var(--panel));border:2px dashed var(--acc);border-radius:12px;
+  font-weight:700;font-size:14px;color:var(--ink);pointer-events:none;z-index:5;text-align:center;padding:14px}
+textarea#src{display:block;width:100%;min-height:148px;border:0;border-bottom:1px solid var(--line);
+  background:var(--panel);color:var(--ink);font-family:var(--f-mono);font-size:12px;line-height:1.65;
+  padding:11px 13px;resize:vertical}
+textarea#src::placeholder{color:var(--muted)}
+textarea#src:focus{outline:0;background:var(--panel2)}
+.tools{display:flex;flex-wrap:wrap;gap:7px;padding:10px 13px;align-items:center}
+input[type=file]{display:none}
+label.filebtn{padding:7px 12px;border-radius:8px;font-size:12px;background:var(--acc);color:var(--onacc);font-weight:700;cursor:pointer;display:inline-block;line-height:1.5}
+label.filebtn:active{transform:translateY(1px)}
+.notice{margin:0;padding:0 13px 10px;font-size:12px;color:var(--warn);font-weight:600}
+.notice:empty{display:none}
+
+/* ── options ── */
+.optgrid{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-end;padding-bottom:4px}
+.fld{flex:1 1 150px;min-width:0;max-width:230px}
+label{display:block;font-size:11px;color:var(--muted);margin:0 0 3px}
+select{width:100%;padding:7px 8px;border-radius:8px;border:1px solid var(--line2);background:var(--panel2);color:var(--ink);
+  font-family:var(--f-body);font-size:12.5px}
+select:disabled{opacity:.45}
+.chks{display:flex;flex-wrap:wrap;gap:2px 14px;flex:2 1 280px}
+label.chk{display:flex;align-items:center;gap:7px;margin:0;font-size:12.5px;color:var(--ink2);cursor:pointer;line-height:1.35;min-height:32px}
+label.chk input{accent-color:var(--acc);width:16px;height:16px;margin:0;flex:none}
+.hint{font-size:11px;color:var(--muted);line-height:1.55;margin:8px 0 0}
+.hint.pad{margin:0;padding:0 13px 11px}
+
+/* ── tabs ── */
+.tabs{display:flex;flex-wrap:wrap;border-bottom:1px solid var(--line);background:var(--panel2)}
+.tabs .tab{flex:1 1 auto;min-width:0;padding:9px 10px;border:0;background:transparent;color:var(--muted);
+  font-family:inherit;font-size:12.5px;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
+.tabs .tab.on{color:var(--acc);border-bottom-color:var(--acc);font-weight:700;background:var(--panel)}
+
+/* ── preview ── */
+.pbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 13px}
+.pbar input[type=search]{flex:1 1 170px;min-width:0;padding:7px 10px;border-radius:8px;border:1px solid var(--line2);
+  background:var(--panel2);color:var(--ink);font-family:inherit;font-size:12.5px}
+.pbar input[type=search]:focus{outline:1px solid var(--acc)}
+.pbar label{font-size:11px;color:var(--muted);margin:0;white-space:nowrap}
+.pbar select{width:auto;flex:0 1 auto;max-width:220px}
+.pbar input[type=text]{flex:1 1 130px;width:auto;min-width:0;padding:7px 8px;border-radius:8px;border:1px solid var(--line2);
+  background:var(--panel2);color:var(--ink);font-family:var(--f-mono);font-size:12.5px}
+.pbar input[type=text]:focus{outline:1px solid var(--acc)}
+.colpanel{border-top:1px solid var(--line);background:var(--panel2);padding:9px 13px}
+.colpanel-h{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--ink2);font-weight:600;margin-bottom:6px}
+.linkbtn{margin-left:auto;border:0;background:none;color:var(--acc);font-family:inherit;font-size:11.5px;cursor:pointer;padding:2px 4px;text-decoration:underline}
+.colpanel-list{display:flex;flex-wrap:wrap;gap:4px 12px;max-height:132px;overflow:auto}
+.colchk{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink2);cursor:pointer;margin:0;max-width:100%}
+.colchk input{accent-color:var(--acc);width:15px;height:15px;margin:0;flex:none}
+.colchk span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:190px}
+.tblwrap{overflow:auto;max-height:62vh;border-top:1px solid var(--line);-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:12px}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top;
+  white-space:nowrap;max-width:340px;overflow:hidden;text-overflow:ellipsis}
+th{background:var(--head);position:sticky;top:0;z-index:1;font-weight:600;font-size:11.5px;color:var(--ink2)}
+th.sortable{cursor:pointer;user-select:none}
+th.sortable:hover{background:var(--panel2)}
+th .smark{color:var(--acc);font-size:9px}
+td{font-family:var(--f-mono);font-size:11.5px;color:var(--ink)}
+th.rn,td.rn{color:var(--muted);font-family:var(--f-mono);font-size:10.5px;text-align:right;width:1%;white-space:nowrap}
+tr:nth-child(even) td{background:var(--panel2)}
+td.ph{padding:26px 13px;text-align:center;color:var(--muted);font-family:var(--f-body);font-size:12.5px;border:0;white-space:normal;max-width:none}
+.pager{display:flex;align-items:center;gap:8px;padding:8px 13px;border-top:1px solid var(--line);background:var(--panel2);flex-wrap:wrap}
+.pginfo{font-family:var(--f-mono);font-size:11px;color:var(--ink2);flex:1 1 auto;text-align:center;min-width:0}
+
+/* ── code output ── */
+pre.code{margin:0;padding:12px 13px;font-family:var(--f-mono);font-size:11.5px;line-height:1.65;white-space:pre;overflow:auto;
+  max-height:60vh;color:var(--ink2);background:var(--panel);border-top:1px solid var(--line);tab-size:2}
+.outbar{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:10px 13px;border-top:1px solid var(--line);background:var(--panel2)}
+.stat{font-family:var(--f-mono);font-size:11px;color:var(--muted);min-width:0}
+.outbar .btns{margin-left:auto;display:flex;gap:7px;flex-wrap:wrap}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+button.act{padding:10px 14px;border-radius:9px;border:1px solid var(--line2);background:var(--panel2);
+  color:var(--ink);font-family:inherit;font-size:13px;cursor:pointer}
+button.act.sm{padding:7px 11px;font-size:12px;border-radius:8px}
+button.act.pri{background:var(--acc);border-color:var(--acc);color:var(--onacc);font-weight:700}
+button.act.ghost{color:var(--muted)}
+button.act:disabled{opacity:.45;cursor:not-allowed}
+button.act:active:not(:disabled){transform:translateY(1px)}
+@media (max-width:520px){ .outbar .btns{width:100%} .outbar .btns button.act{flex:1 1 auto} }
+
+/* ── FAQ ── */
+.faq{margin-top:14px}
+.faq details{border-top:1px solid var(--line);padding:10px 0}
+.faq details:first-child{border-top:0;padding-top:2px}
+.faq details:last-child{padding-bottom:2px}
+.faq summary{cursor:pointer;font-size:13.5px;font-weight:700;color:var(--ink);list-style:none;display:flex;gap:8px;align-items:baseline}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"＋";color:var(--acc);font-weight:800;flex:none}
+.faq details[open] summary::before{content:"－"}
+.faq details p{margin:8px 0 0 22px;font-size:12.5px;color:var(--ink2);line-height:1.65}
+.l-en{display:none}
+html[lang="en"] .l-ko{display:none}
+html[lang="en"] .l-en{display:inline}
+
+/* ── channel banner ── */
+.ch-banner{margin:18px 0 14px;padding:13px 15px;border:1px solid rgba(128,128,128,.35);border-radius:12px;
   background:rgba(128,128,128,.07);display:flex;flex-wrap:wrap;gap:9px 12px;align-items:center;justify-content:space-between;
   font-size:13px;line-height:1.45}
 .ch-banner p{margin:0;flex:1 1 200px;font-weight:700;color:inherit;opacity:.92}
@@ -74,53 +179,169 @@ footer b{color:var(--ink2)}
 @media(max-width:480px){.ch-banner{padding:12px 13px;gap:8px}.ch-banner p{flex:1 1 100%;font-size:12.5px}
   .ch-banner .ch-links{width:100%}.ch-banner a{font-size:12px;padding:7px 11px}}
 
+footer{margin:16px 0 0;padding-top:11px;border-top:1px solid var(--line);font-size:11px;color:var(--muted);line-height:1.6}
+footer b{color:var(--ink2)}
 @media print{.ch-banner{display:none!important}}
 </style>
-<meta name="google-site-verification" content="x7bCWBQZ4RIo9Fh2r9HrEstTLqEPsi5Pe-eCdfZSqpQ">
-<meta name="naver-site-verification" content="4dabb1f59e7d4c4abcac872125d6a086f0eb3bb9" />
-<link rel="canonical" href="https://yudo-webtools.pages.dev/csv-json-table/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="무료 도구함">
-<meta property="og:url" content="https://ryudohyun550.github.io/free-wep-tool/csv-json-table/">
-<meta property="og:title" content="CSV → 표·JSON 변환기">
 </head>
 <body>
 <div class="wrap">
-<header>
-  <div class="k">CSV · TSV → TABLE</div>
-  <h1>CSV → 표·JSON 변환기</h1>
-  <p class="sub">엑셀에서 복사한 표를 붙여 넣으면 표로 보여 주고, 마크다운·JSON·정리된 CSV로 뽑아 줍니다. 설치 없이 브라우저에서.</p>
+<header class="top">
+  <span class="mark" aria-hidden="true"></span>
+  <div class="ttl">
+    <h1 data-i18n="h1">CSV → 표·JSON 변환기</h1>
+    <p class="sub" data-i18n="sub">CSV·TSV·엑셀 표를 붙여넣거나 파일을 올리면 표·JSON·Markdown·SQL·CSV로 바꿔 줍니다. 정렬·검색·컬럼 숨김, JSON→CSV 역변환, 10,000행 이상도 브라우저에서만 처리합니다.</p>
+  </div>
+  <div class="langs" role="group" aria-label="Language">
+    <button type="button" class="langb" data-lang="ko">KO</button>
+    <button type="button" class="langb" data-lang="en">EN</button>
+  </div>
 </header>
 
-<div class="panes">
-  <section class="card">
-    <div class="card-h"><b>붙여넣기</b><span id="autoTag">구분자 자동</span></div>
-    <textarea id="src" spellcheck="false">상품명,원가,판매가,수량,수수료율
-에어프라이어 5L,38900,59000,12,10.8
-무선청소기,72000,119000,5,10.8
-가습기 3L,15900,24900,23,10.8
-전기포트,11200,19900,0,10.8</textarea>
-    <div class="tabs" id="tabs">
-      <button type="button" data-t="md" class="on">마크다운 표</button>
-      <button type="button" data-t="json">JSON</button>
-      <button type="button" data-t="csv">정리된 CSV</button>
+<main class="layout">
+  <section class="card" id="inputCard" data-drop="여기에 놓으면 파일을 읽습니다">
+    <div class="card-h"><b data-i18n="inputTitle">데이터 입력</b><span class="r" id="inputTag">-</span></div>
+    <textarea id="src" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="CSV / TSV / JSON" data-i18n-ph="inputPlaceholder" placeholder="여기에 CSV·TSV·JSON을 붙여넣거나 파일을 끌어다 놓으세요…"></textarea>
+    <div class="tools">
+      <label class="filebtn" for="file" data-i18n="fileBtn">파일 열기 (.csv·.tsv·.json)</label>
+      <input type="file" id="file" accept=".csv,.tsv,.tab,.txt,.json,.jsonl,text/csv,text/tab-separated-values,application/json,text/plain">
+      <button type="button" class="act sm" id="btnPaste" data-i18n="pasteBtn">클립보드 붙여넣기</button>
+      <button type="button" class="act sm" id="sampleOrders" data-i18n="sampleOrders">쇼핑 주문 예시</button>
+      <button type="button" class="act sm" id="sampleGrades" data-i18n="sampleGrades">학생 성적 예시</button>
+      <button type="button" class="act sm ghost" id="btnClear" data-i18n="clearBtn">비우기</button>
     </div>
-    <pre id="out">-</pre>
+    <p class="notice" id="fileNote" role="status"></p>
   </section>
 
-  <section class="card">
-    <div class="card-h"><b>표 미리보기</b><span id="sizeTag">-</span></div>
-    <div class="tblwrap"><table id="tbl"><tbody><tr><td>붙여넣으면 표가 나타납니다.</td></tr></tbody></table></div>
-    <div class="bar">
-      <span class="stat" id="statTag">0행 · 0열</span>
-      <div class="btns">
-        <button class="act pri" type="button" id="btnCopy">결과 복사</button>
-        <button class="act" type="button" id="btnClean">비우기</button>
+  <section class="card" id="optCard">
+    <div class="card-h"><b data-i18n="optTitle">옵션</b><span class="r" id="statTag">0행 · 0열</span></div>
+    <div class="card-b optgrid">
+      <div class="fld">
+        <label for="delim" data-i18n="optDelim">구분자</label>
+        <select id="delim">
+          <option value="auto" data-i18n="delimAuto">자동 감지</option>
+          <option value="," data-i18n="delimComma">쉼표 ,</option>
+          <option value="&#9;" data-i18n="delimTab">탭 ⇥</option>
+          <option value=";" data-i18n="delimSemi">세미콜론 ;</option>
+          <option value="|" data-i18n="delimPipe">파이프 |</option>
+        </select>
+      </div>
+      <div class="chks">
+        <label class="chk"><input type="checkbox" id="hasHeader" checked><span data-i18n="optHeader">첫 줄은 헤더</span></label>
+        <label class="chk"><input type="checkbox" id="skipEmpty" checked><span data-i18n="optSkipEmpty">빈 줄 무시</span></label>
+        <label class="chk"><input type="checkbox" id="typeParse" checked><span data-i18n="optTypes">숫자·불리언 자동 변환</span></label>
       </div>
     </div>
-    <p class="hint">첫 줄을 머리글로 씁니다. 셀 안에 쉼표가 있으면 "따옴표"로 감싸 주세요. 엑셀에서 복사하면 탭 구분으로 들어와도 그대로 인식합니다.</p>
+    <p class="hint pad" id="optNote" data-i18n="optHint">따옴표 안의 쉼표·줄바꿈(RFC 4180)은 항상 그대로 유지합니다. 입력이 JSON이면 표로 바꿔 CSV 등으로 내보낼 수 있습니다.</p>
   </section>
-</div>
+
+  <section class="card" id="outCard">
+    <div class="card-h"><b data-i18n="outTitle">변환 결과</b><span class="r" id="outStat">-</span></div>
+    <div class="tabs" id="tabs" role="tablist">
+      <button type="button" class="tab on" data-tab="preview" role="tab" data-i18n="tabPreview">표 미리보기</button>
+      <button type="button" class="tab" data-tab="json" role="tab" data-i18n="tabJson">JSON</button>
+      <button type="button" class="tab" data-tab="md" role="tab" data-i18n="tabMd">Markdown</button>
+      <button type="button" class="tab" data-tab="sql" role="tab" data-i18n="tabSql">SQL INSERT</button>
+      <button type="button" class="tab" data-tab="csv" role="tab" data-i18n="tabCsv">CSV·TSV</button>
+      <button type="button" class="tab" data-tab="html" role="tab" data-i18n="tabHtml">HTML</button>
+    </div>
+
+    <div class="pane" id="pane-preview">
+      <div class="pbar">
+        <input type="search" id="searchInput" autocomplete="off" data-i18n-ph="searchPh" placeholder="표에서 검색…" aria-label="Search">
+        <button type="button" class="act sm" id="colBtn" aria-expanded="false" data-i18n="colBtn">컬럼 숨기기</button>
+      </div>
+      <div class="colpanel" id="colPanel" hidden>
+        <div class="colpanel-h"><span data-i18n="colTitle">보여 줄 컬럼</span><button type="button" class="linkbtn" id="colAll" data-i18n="colAll">모두 보기</button></div>
+        <div class="colpanel-list" id="colList"></div>
+      </div>
+      <div class="tblwrap" id="tblWrap"><table id="tbl"><tbody><tr><td class="ph" data-i18n="emptyTable">데이터를 입력하면 표가 나타납니다.</td></tr></tbody></table></div>
+      <div class="pager" id="pager" hidden>
+        <button type="button" class="act sm" id="pgPrev" data-i18n="pgPrev">이전</button>
+        <span class="pginfo" id="pgInfo">-</span>
+        <button type="button" class="act sm" id="pgNext" data-i18n="pgNext">다음</button>
+      </div>
+      <p class="hint pad" data-i18n="sortHint">헤더를 누르면 정렬(오름차순→내림차순→원래 순서) · 검색어로 행을 걸러 볼 수 있습니다.</p>
+    </div>
+
+    <div class="pane" id="pane-json" hidden>
+      <div class="pbar">
+        <label for="jsonShape" data-i18n="jsonShapeLabel">구조</label>
+        <select id="jsonShape">
+          <option value="array" data-i18n="shapeArray">레코드 배열</option>
+          <option value="map" data-i18n="shapeMap">객체 맵 (키 기준)</option>
+          <option value="columns" data-i18n="shapeColumns">컬럼 배열</option>
+          <option value="matrix" data-i18n="shapeMatrix">2D 배열</option>
+          <option value="jsonl" data-i18n="shapeJsonl">JSON Lines</option>
+        </select>
+        <label for="jsonIndent" data-i18n="jsonIndentLabel">들여쓰기</label>
+        <select id="jsonIndent">
+          <option value="2" data-i18n="indent2">예쁘게 2칸</option>
+          <option value="4" data-i18n="indent4">예쁘게 4칸</option>
+          <option value="0" data-i18n="indentMin">한 줄 (Minify)</option>
+        </select>
+      </div>
+      <pre class="code" id="outJson">-</pre>
+    </div>
+
+    <div class="pane" id="pane-md" hidden>
+      <pre class="code" id="outMd">-</pre>
+    </div>
+
+    <div class="pane" id="pane-sql" hidden>
+      <div class="pbar">
+        <label for="sqlTable" data-i18n="sqlTableLabel">테이블명</label>
+        <input type="text" id="sqlTable" value="my_table" spellcheck="false" autocomplete="off" aria-label="Table name">
+      </div>
+      <pre class="code" id="outSql">-</pre>
+      <p class="hint pad" data-i18n="sqlHint">문자열은 '…'로 감싸고 '는 ''로 이스케이프합니다. 빈 값·null은 NULL, 불리언은 TRUE/FALSE로 출력합니다(자동 변환 켜짐 기준).</p>
+    </div>
+
+    <div class="pane" id="pane-csv" hidden>
+      <div class="pbar">
+        <label for="csvDelim" data-i18n="csvDelimLabel">내보낼 구분자</label>
+        <select id="csvDelim">
+          <option value="," data-i18n="csvOptComma">CSV (쉼표)</option>
+          <option value="&#9;" data-i18n="csvOptTab">TSV (탭)</option>
+          <option value=";" data-i18n="csvOptSemi">CSV (세미콜론)</option>
+        </select>
+      </div>
+      <pre class="code" id="outCsv">-</pre>
+      <p class="hint pad" data-i18n="csvHint">필드에 구분자·따옴표·줄바꿈이 있으면 "따옴표"로 감쌉니다. .csv 다운로드에는 Excel 한글용 UTF-8 BOM이 붙습니다.</p>
+    </div>
+
+    <div class="pane" id="pane-html" hidden>
+      <pre class="code" id="outHtml">-</pre>
+      <p class="hint pad" data-i18n="htmlHint">표 하나만 담은 단독 HTML 파일로 저장해도 그대로 열립니다.</p>
+    </div>
+
+    <div class="outbar">
+      <span class="stat" id="sizeTag">-</span>
+      <div class="btns">
+        <button type="button" class="act" id="btnCopy">복사</button>
+        <button type="button" class="act pri" id="btnDownload">다운로드 (.html)</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<section class="card faq" id="faq">
+  <div class="card-h"><b>FAQ</b></div>
+  <div class="card-b">
+    <details open>
+      <summary><span class="l-ko">파일이 서버로 올라가나요?</span><span class="l-en">Are my files uploaded to a server?</span></summary>
+      <p><span class="l-ko">아니요. 파일은 브라우저 안에서만 처리되며 서버로 전송되지 않습니다. CSV·TSV·JSON 읽기부터 표·JSON·SQL 변환과 다운로드까지 전부 기기 메모리에서만 이뤄지고, 창을 닫으면 데이터도 사라집니다.</span><span class="l-en">No. Files are processed only inside your browser and never sent to a server. Reading CSV, TSV or JSON, converting to tables, JSON, SQL and downloading all happen in your device's memory, and the data is gone when you close the tab.</span></p>
+    </details>
+    <details>
+      <summary><span class="l-ko">무료인가요? 회원가입이나 행 수 제한이 있나요?</span><span class="l-en">Is it free? Any sign-up or row limit?</span></summary>
+      <p><span class="l-ko">완전 무료입니다. 회원가입·로그인·광고·워터마크가 없고 이용 횟수 제한도 없습니다. 미리보기는 200행씩 페이지로 나눠 보여 주지만 변환과 다운로드는 10,000행 이상도 전체를 처리합니다.</span><span class="l-en">Completely free — no sign-up, login, ads or watermark, and no usage limit. The preview pages through 200 rows at a time, while conversion and downloads process everything, even over 10,000 rows.</span></p>
+    </details>
+    <details>
+      <summary><span class="l-ko">어떤 형식으로 변환할 수 있나요?</span><span class="l-en">Which formats can it convert?</span></summary>
+      <p><span class="l-ko">CSV·TSV·세미콜론·파이프로 구분된 데이터를 표 미리보기(정렬·검색·컬럼 숨김), JSON(레코드 배열·객체 맵·컬럼 배열·2D 배열·JSON Lines, 예쁘게 또는 한 줄), Markdown 표, SQL INSERT 문, CSV·TSV 재내보내기, HTML 표로 바꿉니다. 반대로 JSON을 붙여넣으면 표로 바꿔 CSV로 내보낼 수 있습니다.</span><span class="l-en">It turns comma, tab, semicolon and pipe separated data into a table preview (sort, search, hide columns), JSON (array of records, object map, column arrays, 2D array, JSON Lines — pretty or minified), Markdown tables, SQL INSERT statements, CSV/TSV re-export and an HTML table. Paste JSON instead and it becomes a table you can export as CSV.</span></p>
+    </details>
+  </div>
+</section>
 
 <aside class="ch-banner" aria-label="운영 채널 안내">
   <p>새 도구와 생활 계산 팁은 이 채널에 먼저 올립니다</p>
@@ -130,7 +351,7 @@ footer b{color:var(--ink2)}
   </span>
 </aside>
 <footer>
-  <b>CSV → 표·JSON 변환기</b> — 붙여넣은 데이터는 서버로 전송되지 않고 이 브라우저에서만 변환됩니다. 미리보기는 최대 200행까지 표시합니다.
+  <b>CSV → 표·JSON 변환기</b> — <span data-i18n="footer">파일은 브라우저 안에서만 처리되며 서버로 전송되지 않습니다. 창을 닫으면 데이터도 사라지고, 회원가입·광고·이용 횟수 제한이 없습니다.</span>
 </footer>
 </div>
 
@@ -138,185 +359,1060 @@ footer b{color:var(--ink2)}
 (function(){
   "use strict";
 
-  /* ===== CALC:START ===== */
-  var CALC = (function(){
-    function detectDelim(text){
-      var head = String(text || "").split("\n")[0] || "";
-      var cands = [
-        { d: "\t", n: (head.split("\t").length - 1) },
-        { d: ";",  n: (head.split(";").length - 1) },
-        { d: "|",  n: (head.split("|").length - 1) },
-        { d: ",",  n: (head.split(",").length - 1) }
-      ];
-      var best = ",", bn = 0;
-      for (var i = 0; i < cands.length; i++){
-        if (cands[i].n > bn){ bn = cands[i].n; best = cands[i].d; }
-      }
-      return best;
-    }
-    /* 따옴표 처리 포함 CSV 파서 */
-    function parseCsv(text, delim){
-      text = String(text || "").replace(/\r\n?/g, "\n");
-      var rows = [], row = [], cell = "", q = false;
-      for (var i = 0; i < text.length; i++){
-        var c = text.charAt(i);
-        if (q){
-          if (c === '"'){
-            if (text.charAt(i + 1) === '"'){ cell += '"'; i++; }
-            else q = false;
-          } else cell += c;
-        } else {
-          if (c === '"') q = true;
-          else if (c === delim){ row.push(cell); cell = ""; }
-          else if (c === "\n"){ row.push(cell); rows.push(row); row = []; cell = ""; }
-          else cell += c;
-        }
-      }
-      if (cell.length || row.length){ row.push(cell); rows.push(row); }
-      /* 완전히 빈 줄 제거 */
-      var out = [];
-      for (var j = 0; j < rows.length; j++){
-        var nonEmpty = false;
-        for (var k = 0; k < rows[j].length; k++) if (String(rows[j][k]).trim() !== "") nonEmpty = true;
-        if (nonEmpty) out.push(rows[j]);
-      }
-      return out;
-    }
-    function toMarkdown(rows){
-      if (!rows.length) return "";
-      var widths = [], cols = 0, i, j;
-      for (i = 0; i < rows.length; i++) cols = Math.max(cols, rows[i].length);
-      for (j = 0; j < cols; j++){
-        var w = 3;
-        for (i = 0; i < rows.length; i++){
-          var v = String(rows[i][j] === undefined ? "" : rows[i][j]);
-          w = Math.max(w, v.length);
-        }
-        widths.push(w);
-      }
-      function line(cells){
-        var s = "|";
-        for (var k = 0; k < cols; k++){
-          var v = String(cells[k] === undefined ? "" : cells[k]);
-          var pad = widths[k] - v.length;
-          s += " " + v + new Array(pad + 2).join(" ") + "|";
-        }
-        return s;
-      }
-      var out = [line(rows[0])];
-      var sep = "|";
-      for (var m = 0; m < cols; m++) sep += " " + new Array(widths[m] + 1).join("-") + " |";
-      out.push(sep);
-      for (var r = 1; r < rows.length; r++) out.push(line(rows[r]));
-      return out.join("\n");
-    }
-    function toJson(rows){
-      if (!rows.length) return "[]";
-      var head = rows[0], arr = [];
-      for (var i = 1; i < rows.length; i++){
-        var o = {};
-        for (var j = 0; j < head.length; j++){
-          var key = String(head[j] || ("col" + (j + 1))).trim();
-          var val = rows[i][j] === undefined ? "" : String(rows[i][j]);
-          var num = val.replace(/[,\s]/g, "");
-          o[key] = (num !== "" && /^-?\d+(\.\d+)?$/.test(num)) ? Number(num) : val;
-        }
-        arr.push(o);
-      }
-      return JSON.stringify(arr, null, 2);
-    }
-    function toCsv(rows, delim){
-      var out = [];
-      for (var i = 0; i < rows.length; i++){
-        var cells = [];
-        for (var j = 0; j < rows[i].length; j++){
-          var v = String(rows[i][j]);
-          if (v.indexOf(delim) >= 0 || v.indexOf('"') >= 0 || v.indexOf("\n") >= 0){
-            v = '"' + v.replace(/"/g, '""') + '"';
-          }
-          cells.push(v);
-        }
-        out.push(cells.join(delim));
-      }
-      return out.join("\n");
-    }
-    return { detectDelim: detectDelim, parseCsv: parseCsv, toMarkdown: toMarkdown, toJson: toJson, toCsv: toCsv };
-  })();
-  /* ===== CALC:END ===== */
+  var MAX_FILE_BYTES = 20 * 1024 * 1024;
+  var PAGE_SIZE = 200;
 
-  var $ = function(id){ return document.getElementById(id); };
-  var rows = [], tab = "md", lastOut = "";
+  var SAMPLE_ORDERS = [
+    "주문번호,주문일,고객명,상품명,수량,단가,총액,결제수단,배송완료",
+    "A-1001,2026-12-28,김민준,\"에어프라이어 5L, 화이트\",1,59000,59000,카드,true",
+    "A-1002,2026-12-28,이서연,무선청소기,1,119000,119000,카드,true",
+    "A-1003,2026-12-29,박도윤,\"가습기 3L, 블랙\",2,24900,49800,카카오페이,false",
+    "A-1004,2026-12-29,최지우,전기포트,1,19900,19900,토스페이,true",
+    "A-1005,2026-12-30,정하은,\"USB-C 케이블 2m, 2개입\",3,4900,14700,카드,false",
+    "A-1006,2026-12-30,강시우,블루투스 이어폰,1,49900,49900,카카오페이,true",
+    "A-1007,2026-12-31,조유나,스탠드 조명,2,18900,37800,카드,false"
+  ].join("\n");
 
+  var SAMPLE_GRADES = [
+    "학번,이름,반,국어,영어,수학,평균,합격",
+    "20270101,김민준,3-1,92,88,95,91.7,true",
+    "20270102,이서연,3-1,84,91,79,84.7,true",
+    "20270103,박도윤,3-2,76,65,58,66.3,false",
+    "20270104,최지우,3-2,95,97,92,94.7,true",
+    "20270105,정하은,3-3,68,72,81,73.7,true",
+    "20270106,강시우,3-1,89,74,90,84.3,true",
+    "20270107,조유나,3-2,55,61,49,55.0,false",
+    "20270108,윤서준,3-3,81,86,77,81.3,true"
+  ].join("\n");
+
+  var I18N = {
+    ko: {
+      docTitle: "CSV → JSON·표 변환기 무료 — CSV to JSON Converter (TSV·SQL·Markdown·HTML)",
+      h1: "CSV → 표·JSON 변환기",
+      sub: "CSV·TSV·엑셀 표를 붙여넣거나 파일을 올리면 표·JSON·Markdown·SQL·CSV로 바꿔 줍니다. 정렬·검색·컬럼 숨김, JSON→CSV 역변환, 10,000행 이상도 브라우저에서만 처리합니다.",
+      inputTitle: "데이터 입력",
+      inputPlaceholder: "여기에 CSV·TSV·JSON을 붙여넣거나 파일을 끌어다 놓으세요…",
+      fileBtn: "파일 열기 (.csv·.tsv·.json)",
+      pasteBtn: "클립보드 붙여넣기",
+      sampleOrders: "쇼핑 주문 예시",
+      sampleGrades: "학생 성적 예시",
+      clearBtn: "비우기",
+      dropActive: "여기에 놓으면 파일을 읽습니다",
+      fileLoaded: "{name} 불러옴 ({size})",
+      fileTooBig: "파일이 너무 큽니다 (최대 20MB)",
+      fileUnsupported: "CSV·TSV·TXT·JSON 파일만 열 수 있습니다",
+      fileReadErr: "파일을 읽지 못했습니다",
+      pasteEmpty: "클립보드에 텍스트가 없습니다",
+      pasteDenied: "클립보드 읽기가 막혀 있습니다. 입력창을 눌러 Ctrl+V로 붙여넣어 주세요.",
+      copied: "복사됨",
+      copyFail: "복사가 막혔습니다",
+      optTitle: "옵션",
+      optDelim: "구분자",
+      delimAuto: "자동 감지",
+      delimComma: "쉼표 ,",
+      delimTab: "탭 ⇥",
+      delimSemi: "세미콜론 ;",
+      delimPipe: "파이프 |",
+      optHeader: "첫 줄은 헤더",
+      optSkipEmpty: "빈 줄 무시",
+      optTypes: "숫자·불리언 자동 변환",
+      optHint: "따옴표 안의 쉼표·줄바꿈(RFC 4180)은 항상 그대로 유지합니다. 입력이 JSON이면 표로 바꿔 CSV 등으로 내보낼 수 있습니다.",
+      noticeJson: "JSON 입력을 감지했습니다 — 표로 바꿔 CSV·Markdown·SQL로 내보낼 수 있습니다. 구분자 옵션은 CSV 입력에만 쓰입니다.",
+      noticeJsonFail: "JSON으로 읽지 못해 CSV로 처리했습니다.",
+      inputTagJson: "JSON → 표 변환",
+      outTitle: "변환 결과",
+      tabPreview: "표 미리보기",
+      tabJson: "JSON",
+      tabMd: "Markdown",
+      tabSql: "SQL INSERT",
+      tabCsv: "CSV·TSV",
+      tabHtml: "HTML",
+      copyBtn: "복사",
+      dlBtn: "다운로드",
+      searchPh: "표에서 검색…",
+      colBtn: "컬럼 숨기기",
+      colTitle: "보여 줄 컬럼",
+      colAll: "모두 보기",
+      statTag: "{r}행 · {c}열",
+      statHidden: "{r}행 · {c}열 · {h}열 숨김",
+      statFiltered: "검색 결과 {f}행 / 전체 {r}행",
+      pgInfo: "{from}–{to} / {total}행 · {p}/{n}쪽",
+      pgPrev: "이전",
+      pgNext: "다음",
+      sortHint: "헤더를 누르면 정렬(오름차순→내림차순→원래 순서) · 검색어로 행을 걸러 볼 수 있습니다.",
+      jsonShapeLabel: "구조",
+      shapeArray: "레코드 배열",
+      shapeMap: "객체 맵 (키 기준)",
+      shapeColumns: "컬럼 배열",
+      shapeMatrix: "2D 배열",
+      shapeJsonl: "JSON Lines",
+      jsonIndentLabel: "들여쓰기",
+      indent2: "예쁘게 2칸",
+      indent4: "예쁘게 4칸",
+      indentMin: "한 줄 (Minify)",
+      sqlTableLabel: "테이블명",
+      sqlHint: "문자열은 '…'로 감싸고 '는 ''로 이스케이프합니다. 빈 값·null은 NULL, 불리언은 TRUE/FALSE로 출력합니다(자동 변환 켜짐 기준).",
+      csvDelimLabel: "내보낼 구분자",
+      csvOptComma: "CSV (쉼표)",
+      csvOptTab: "TSV (탭)",
+      csvOptSemi: "CSV (세미콜론)",
+      csvHint: "필드에 구분자·따옴표·줄바꿈이 있으면 \"따옴표\"로 감쌉니다. .csv 다운로드에는 Excel 한글용 UTF-8 BOM이 붙습니다.",
+      htmlHint: "표 하나만 담은 단독 HTML 파일로 저장해도 그대로 열립니다.",
+      emptyTable: "데이터를 입력하면 표가 나타납니다.",
+      emptyData: "데이터를 입력하세요",
+      previewStat: "표 · {n}행/쪽",
+      charStat: "{n}자 · {s}",
+      dlDone: "저장됨",
+      footer: "파일은 브라우저 안에서만 처리되며 서버로 전송되지 않습니다. 창을 닫으면 데이터도 사라지고, 회원가입·광고·이용 횟수 제한이 없습니다."
+    },
+    en: {
+      docTitle: "CSV to JSON Converter Free — CSV ↔ Table, SQL, Markdown, HTML",
+      h1: "CSV → Table · JSON Converter",
+      sub: "Paste or drop a CSV, TSV or Excel table to convert it to a table, JSON, Markdown, SQL and CSV. Sort, search, hide columns, convert JSON back to CSV — 10,000+ rows, all in your browser.",
+      inputTitle: "Input data",
+      inputPlaceholder: "Paste CSV, TSV or JSON here, or drop a file…",
+      fileBtn: "Open file (.csv · .tsv · .json)",
+      pasteBtn: "Paste from clipboard",
+      sampleOrders: "Sample: shop orders",
+      sampleGrades: "Sample: student grades",
+      clearBtn: "Clear",
+      dropActive: "Drop to read the file",
+      fileLoaded: "Loaded {name} ({size})",
+      fileTooBig: "File is too large (max 20 MB)",
+      fileUnsupported: "Only CSV, TSV, TXT and JSON files can be opened",
+      fileReadErr: "Could not read the file",
+      pasteEmpty: "Clipboard has no text",
+      pasteDenied: "Clipboard read is blocked. Click the input and press Ctrl+V to paste.",
+      copied: "Copied",
+      copyFail: "Copy was blocked",
+      optTitle: "Options",
+      optDelim: "Delimiter",
+      delimAuto: "Auto-detect",
+      delimComma: "Comma ,",
+      delimTab: "Tab ⇥",
+      delimSemi: "Semicolon ;",
+      delimPipe: "Pipe |",
+      optHeader: "First row is header",
+      optSkipEmpty: "Skip empty lines",
+      optTypes: "Auto-parse numbers & booleans",
+      optHint: "Commas and line breaks inside quotes (RFC 4180) are always preserved. If the input is JSON it is turned into a table for CSV and other exports.",
+      noticeJson: "JSON input detected — converted to a table for CSV, Markdown and SQL export. The delimiter option applies to CSV input only.",
+      noticeJsonFail: "Could not parse as JSON — processed as CSV.",
+      inputTagJson: "JSON → table",
+      outTitle: "Output",
+      tabPreview: "Table preview",
+      tabJson: "JSON",
+      tabMd: "Markdown",
+      tabSql: "SQL INSERT",
+      tabCsv: "CSV · TSV",
+      tabHtml: "HTML",
+      copyBtn: "Copy",
+      dlBtn: "Download",
+      searchPh: "Search in table…",
+      colBtn: "Hide columns",
+      colTitle: "Visible columns",
+      colAll: "Show all",
+      statTag: "{r} rows · {c} cols",
+      statHidden: "{r} rows · {c} cols · {h} hidden",
+      statFiltered: "{f} rows shown / {r} total",
+      pgInfo: "{from}–{to} / {total} rows · {p}/{n}",
+      pgPrev: "Prev",
+      pgNext: "Next",
+      sortHint: "Click a header to sort (ascending → descending → original) · type to filter rows.",
+      jsonShapeLabel: "Shape",
+      shapeArray: "Array of records",
+      shapeMap: "Object map (by key)",
+      shapeColumns: "Column arrays",
+      shapeMatrix: "2D array",
+      shapeJsonl: "JSON Lines",
+      jsonIndentLabel: "Indent",
+      indent2: "Pretty 2 spaces",
+      indent4: "Pretty 4 spaces",
+      indentMin: "Single line (minify)",
+      sqlTableLabel: "Table name",
+      sqlHint: "Strings are wrapped in '…' with ' doubled. Empty/null values become NULL and booleans TRUE/FALSE (with auto-parse on).",
+      csvDelimLabel: "Export delimiter",
+      csvOptComma: "CSV (comma)",
+      csvOptTab: "TSV (tab)",
+      csvOptSemi: "CSV (semicolon)",
+      csvHint: "Fields containing the delimiter, quotes or line breaks are wrapped in \"double quotes\". .csv downloads include a UTF-8 BOM for Excel.",
+      htmlHint: "Saved as a standalone HTML file with a single table — it opens as is.",
+      emptyTable: "Enter data to see the table.",
+      emptyData: "Enter some data",
+      previewStat: "table · {n}/page",
+      charStat: "{n} chars · {s}",
+      dlDone: "Saved",
+      footer: "Files are processed only inside your browser and never sent to a server. Close the tab and the data is gone — no sign-up, no ads, no usage limit."
+    }
+  };
+
+  var state = {
+    lang: "ko", tab: "preview", rev: 0,
+    delim: "auto", hasHeader: true, skipEmpty: true, typeParse: true,
+    jsonShape: "array", jsonIndent: "2", sqlTable: "my_table", csvDelim: ",",
+    search: "", sortCol: -1, sortDir: 0, hidden: {}, page: 1, pageSize: PAGE_SIZE
+  };
+  var model = null;
+
+  function $(id){ return document.getElementById(id); }
+  function t(key, vars){
+    var D = I18N[state.lang] || I18N.ko;
+    var s = (D[key] != null) ? D[key] : (I18N.ko[key] != null ? I18N.ko[key] : key);
+    if (vars) s = s.replace(/\{(\w+)\}/g, function(m, k){ return vars[k] != null ? String(vars[k]) : m; });
+    return s;
+  }
   function esc(s){
-    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  function fmtNum(n){
+    return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  }
+  function fmtBytes(n){
+    n = Number(n) || 0;
+    if (n < 1024) return n + " B";
+    if (n < 1048576) return (n / 1024).toFixed(1) + " KB";
+    return (n / 1048576).toFixed(2) + " MB";
+  }
+  function utf8Len(s){
+    try { return new TextEncoder().encode(s).length; } catch (e){ return unescape(encodeURIComponent(s)).length; }
+  }
+  var NUM_RE = /^-?(0|[1-9]\d*)(\.\d+)?([eE][+-]?\d+)?$/;
+  function numOrNull(t){
+    if (!NUM_RE.test(t)) return null;
+    var n = Number(t);
+    return isFinite(n) ? n : null;
   }
 
-  function drawTable(){
-    var t = $("tbl");
-    if (!rows.length){
-      t.innerHTML = '<tbody><tr><td>붙여넣으면 표가 나타납니다.</td></tr></tbody>';
+  /* ================= parsing (RFC 4180) ================= */
+  function parseCSV(text, delim, skipEmpty){
+    text = String(text == null ? "" : text);
+    if (text.charCodeAt(0) === 0xFEFF) text = text.slice(1);
+    var s = text.replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+    var rows = [], row = [], cell = "", inQ = false, i = 0, n = s.length;
+    while (i < n){
+      var c = s.charAt(i);
+      if (inQ){
+        if (c === '"'){
+          if (s.charAt(i + 1) === '"'){ cell += '"'; i += 2; continue; }
+          inQ = false; i++; continue;
+        }
+        cell += c; i++; continue;
+      }
+      if (c === '"' && cell.length === 0){ inQ = true; i++; continue; }
+      if (c === delim){ row.push(cell); cell = ""; i++; continue; }
+      if (c === "\n"){ row.push(cell); rows.push(row); row = []; cell = ""; i++; continue; }
+      cell += c; i++;
+    }
+    if (cell.length > 0 || row.length > 0){ row.push(cell); rows.push(row); }
+    if (skipEmpty){
+      var out = [];
+      for (var r = 0; r < rows.length; r++){
+        var has = false;
+        for (var k = 0; k < rows[r].length; k++){ if (String(rows[r][k]).trim() !== ""){ has = true; break; } }
+        if (has) out.push(rows[r]);
+      }
+      rows = out;
+    }
+    return rows;
+  }
+
+  function countOutsideQuotes(line, d){
+    var cnt = 0, q = false;
+    for (var i = 0; i < line.length; i++){
+      var c = line.charAt(i);
+      if (c === '"'){
+        if (q && line.charAt(i + 1) === '"'){ i++; continue; }
+        q = !q; continue;
+      }
+      if (!q && c === d) cnt++;
+    }
+    return cnt;
+  }
+
+  function detectDelim(text){
+    var s = String(text == null ? "" : text);
+    if (s.charCodeAt(0) === 0xFEFF) s = s.slice(1);
+    s = s.replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+    var all = s.split("\n"), lines = [];
+    for (var i = 0; i < all.length && lines.length < 30; i++){ if (all[i].trim() !== "") lines.push(all[i]); }
+    if (!lines.length) return ",";
+    var cands = ["\t", ";", "|", ","];
+    var best = ",", bestScore = 0;
+    for (var ci = 0; ci < cands.length; ci++){
+      var d = cands[ci], counts = [], same = 0, maxc = 0;
+      for (var li = 0; li < lines.length; li++){
+        var c = countOutsideQuotes(lines[li], d);
+        counts.push(c);
+        if (c > maxc) maxc = c;
+      }
+      if (maxc === 0) continue;
+      // median
+      var sorted = counts.slice().sort(function(a, b){ return a - b; });
+      var med = sorted[Math.floor(sorted.length / 2)];
+      if (med === 0) continue;
+      for (var k = 0; k < counts.length; k++) if (counts[k] === med) same++;
+      var consistency = same / counts.length;
+      var score = med * consistency;
+      if (consistency >= 0.6 && score > bestScore){ bestScore = score; best = d; }
+    }
+    return best;
+  }
+
+  /* ================= JSON helpers ================= */
+  function isPlainObj(v){ return v !== null && typeof v === "object" && !Array.isArray(v); }
+  function cellStr(v){
+    if (v === null || v === undefined) return "";
+    if (typeof v === "string") return v;
+    if (typeof v === "number" || typeof v === "boolean") return String(v);
+    try { return JSON.stringify(v); } catch (e){ return String(v); }
+  }
+  function tryJson(text){
+    var s = text.trim();
+    if (!s) return null;
+    var c = s.charAt(0);
+    if (c !== "[" && c !== "{") return null;
+    try { return { data: JSON.parse(s) }; } catch (e){}
+    var lines = s.split(/\r?\n/), arr = [], ok = true, cnt = 0;
+    for (var i = 0; i < lines.length; i++){
+      var ln = lines[i].trim();
+      if (!ln) continue;
+      try { arr.push(JSON.parse(ln)); cnt++; } catch (e2){ ok = false; break; }
+    }
+    if (ok && cnt >= 1 && arr.every(isPlainObj)) return { data: arr, jsonl: true };
+    return { fail: true };
+  }
+  function jsonToTable(data, hasHeader){
+    var headers = [], rows = [], headerFromData = false;
+    if (Array.isArray(data)){
+      if (!data.length) return { headers: [], rows: [], headerFromData: false };
+      if (data.every(isPlainObj)){
+        var keys = [], seen = {};
+        for (var i = 0; i < data.length; i++){
+          for (var k in data[i]){
+            if (Object.prototype.hasOwnProperty.call(data[i], k) && !seen[k]){ seen[k] = true; keys.push(k); }
+          }
+        }
+        headers = keys; headerFromData = true;
+        rows = data.map(function(o){ return keys.map(function(k){ return cellStr(o[k]); }); });
+      } else if (data.every(Array.isArray)){
+        if (hasHeader){
+          headers = data[0].map(cellStr); rows = data.slice(1).map(function(a){ return a.map(cellStr); }); headerFromData = true;
+        } else {
+          rows = data.map(function(a){ return a.map(cellStr); }); headerFromData = false;
+        }
+      } else {
+        headers = ["value"]; headerFromData = true;
+        rows = data.map(function(v){ return [cellStr(v)]; });
+      }
+    } else if (isPlainObj(data)){
+      var ks = Object.keys(data);
+      var allObj = ks.length > 0 && ks.every(function(key){ return isPlainObj(data[key]); });
+      if (allObj){
+        var sub = [], sseen = {};
+        ks.forEach(function(key){ Object.keys(data[key]).forEach(function(sk){ if (!sseen[sk]){ sseen[sk] = true; sub.push(sk); } }); });
+        headers = ["key"].concat(sub); headerFromData = true;
+        rows = ks.map(function(key){ return [key].concat(sub.map(function(sk){ return cellStr(data[key][sk]); })); });
+      } else {
+        headers = ["key", "value"]; headerFromData = true;
+        rows = ks.map(function(key){ return [key, cellStr(data[key])]; });
+      }
+    }
+    return { headers: headers, rows: rows, headerFromData: headerFromData };
+  }
+
+  /* ================= model ================= */
+  function buildModel(raw){
+    var text = String(raw == null ? "" : raw);
+    var out = { kind: "csv", headers: [], rows: [], colCount: 0, delim: ",", detected: ",", headerFromData: false, notice: "", _typed: null };
+    if (!text.trim()) return out;
+    var jin = tryJson(text);
+    if (jin && !jin.fail){
+      out.kind = "json";
+      out.notice = jin.jsonl ? "jsonl" : "json";
+      var conv = jsonToTable(jin.data, state.hasHeader);
+      out.headers = conv.headers.slice(); out.rows = conv.rows.map(function(r){ return r.slice(); });
+      out.headerFromData = conv.headerFromData;
+    } else {
+      if (jin && jin.fail) out.notice = "jsonfail";
+      var d = state.delim === "auto" ? detectDelim(text) : state.delim;
+      out.delim = d; out.detected = d;
+      var parsed = parseCSV(text, d, state.skipEmpty);
+      if (state.hasHeader && parsed.length){
+        out.headers = parsed[0].map(function(h){ return String(h); });
+        out.rows = parsed.slice(1);
+        out.headerFromData = true;
+      } else {
+        out.headers = [];
+        out.rows = parsed;
+        out.headerFromData = false;
+      }
+    }
+    var cols = out.headers.length;
+    for (var i = 0; i < out.rows.length; i++) if (out.rows[i].length > cols) cols = out.rows[i].length;
+    var headers = [], seen = {};
+    for (var j = 0; j < cols; j++){
+      var h = j < out.headers.length ? String(out.headers[j]).trim() : "";
+      if (h === "") h = "col" + (j + 1);
+      var name = h, n = 2;
+      while (seen[name]){ name = h + "_" + n; n++; }
+      seen[name] = true;
+      headers.push(name);
+    }
+    out.headers = headers;
+    if (cols > 0){
+      if (out.rows.length > 20000) out.rows = out.rows; // keep reference (no copy for large sets)
+      for (var r = 0; r < out.rows.length; r++){
+        var row = out.rows[r];
+        if (row.length < cols){
+          var nr = row.slice();
+          while (nr.length < cols) nr.push("");
+          out.rows[r] = nr;
+        } else if (row.length > cols){
+          out.rows[r] = row.slice(0, cols);
+        }
+      }
+    }
+    out.colCount = cols;
+    return out;
+  }
+
+  function convertCell(v){
+    if (!state.typeParse) return v;
+    var t = String(v == null ? "" : v).trim();
+    if (t === "") return null;
+    if (/^(true|false)$/i.test(t)) return t.toLowerCase() === "true";
+    if (NUM_RE.test(t)){
+      var n = Number(t);
+      if (isFinite(n)){
+        if (Number.isInteger(n) && !Number.isSafeInteger(n)) return v;
+        return n;
+      }
+    }
+    return v;
+  }
+  function typedRows(){
+    if (!model) return [];
+    if (model._typed) return model._typed;
+    var rows = model.rows, out = new Array(rows.length);
+    for (var i = 0; i < rows.length; i++){
+      var r = rows[i], tr = new Array(r.length);
+      for (var j = 0; j < r.length; j++) tr[j] = convertCell(r[j]);
+      out[i] = tr;
+    }
+    model._typed = out;
+    return out;
+  }
+  function hasData(){ return !!(model && (model.headers.length > 0 || model.rows.length > 0)); }
+
+  /* ================= outputs ================= */
+  function buildJson(){
+    if (!model || !model.headers.length) return "";
+    var recs = typedRows(), headers = model.headers;
+    var ind = state.jsonIndent === "0" ? 0 : (state.jsonIndent === "4" ? 4 : 2);
+    var shape = state.jsonShape;
+    function objOf(r){
+      var o = {};
+      for (var j = 0; j < headers.length; j++) o[headers[j]] = r[j];
+      return o;
+    }
+    if (shape === "array"){
+      var arr = new Array(recs.length);
+      for (var i = 0; i < recs.length; i++) arr[i] = objOf(recs[i]);
+      return JSON.stringify(arr, null, ind);
+    }
+    if (shape === "columns"){
+      var colObjs = {};
+      for (var cj = 0; cj < headers.length; cj++){
+        var colArr = new Array(recs.length);
+        for (var ci = 0; ci < recs.length; ci++) colArr[ci] = recs[ci][cj];
+        colObjs[headers[cj]] = colArr;
+      }
+      return JSON.stringify(colObjs, null, ind);
+    }
+    if (shape === "matrix"){
+      var mat = new Array(recs.length);
+      for (var mi = 0; mi < recs.length; mi++) mat[mi] = recs[mi].slice();
+      return JSON.stringify(mat, null, ind);
+    }
+    if (shape === "jsonl"){
+      var lines = new Array(recs.length);
+      for (var li = 0; li < recs.length; li++) lines[li] = JSON.stringify(objOf(recs[li]));
+      return lines.join("\n");
+    }
+    if (shape === "map"){
+      var keyIdx = 0;
+      for (var ki = 0; ki < headers.length; ki++){ if (/^(id|key)$/i.test(headers[ki])){ keyIdx = ki; break; } }
+      var map = {}, used = {};
+      for (var r2 = 0; r2 < recs.length; r2++){
+        var rr = recs[r2];
+        var kv = rr[keyIdx];
+        var ks = (kv === null || kv === undefined) ? "" : String(kv);
+        if (ks === "") ks = "row" + (r2 + 1);
+        var nm = ks, nn = 2;
+        while (used[nm]){ nm = ks + "_" + nn; nn++; }
+        used[nm] = true;
+        var mo = {};
+        for (var mj = 0; mj < headers.length; mj++) if (mj !== keyIdx) mo[headers[mj]] = rr[mj];
+        map[nm] = mo;
+      }
+      return JSON.stringify(map, null, ind);
+    }
+    return "";
+  }
+
+  function mdEsc(s){ return String(s == null ? "" : s).replace(/\|/g, "\\|").replace(/\r?\n/g, "<br>"); }
+  function buildMarkdown(){
+    if (!model || !model.headers.length) return "";
+    var headers = model.headers, rows = model.rows;
+    var align = [];
+    for (var j = 0; j < headers.length; j++){
+      var any = false, allNum = true;
+      for (var i = 0; i < rows.length; i++){
+        var t = String(rows[i][j] == null ? "" : rows[i][j]).trim();
+        if (t === "") continue;
+        any = true;
+        if (!NUM_RE.test(t)){ allNum = false; break; }
+      }
+      align.push((any && allNum) ? "---:" : "---");
+    }
+    var out = [];
+    out.push("| " + headers.map(mdEsc).join(" | ") + " |");
+    out.push("| " + align.join(" | ") + " |");
+    for (var r = 0; r < rows.length; r++) out.push("| " + rows[r].map(mdEsc).join(" | ") + " |");
+    return out.join("\n");
+  }
+
+  function sqlLiteral(v){
+    if (v === null || v === undefined) return "NULL";
+    if (typeof v === "number") return isFinite(v) ? String(v) : "NULL";
+    if (typeof v === "boolean") return v ? "TRUE" : "FALSE";
+    return "'" + String(v).replace(/'/g, "''") + "'";
+  }
+  function buildSql(){
+    if (!model || !model.headers.length) return "";
+    var recs = typedRows(), headers = model.headers;
+    var table = String(state.sqlTable == null ? "" : state.sqlTable).trim();
+    table = table.replace(/[^\w가-힣$]+/g, "_").replace(/^[0-9]/, "_$&");
+    if (!table || table === "_") table = "my_table";
+    var cols = [], seen = {};
+    for (var j = 0; j < headers.length; j++){
+      var c = String(headers[j]).replace(/[^\w가-힣$]+/g, "_");
+      if (c === "" || /^[0-9]/.test(c)) c = "_" + c;
+      var nm = c, n = 2;
+      while (seen[nm]){ nm = c + "_" + n; n++; }
+      seen[nm] = true; cols.push(nm);
+    }
+    var colList = "(" + cols.join(", ") + ")";
+    var out = new Array(recs.length);
+    for (var i = 0; i < recs.length; i++){
+      var row = recs[i], vals = new Array(row.length);
+      for (var k = 0; k < row.length; k++) vals[k] = sqlLiteral(row[k]);
+      out[i] = "INSERT INTO " + table + " " + colList + " VALUES (" + vals.join(", ") + ");";
+    }
+    return out.join("\n");
+  }
+
+  function csvField(v, d){
+    var s = v == null ? "" : String(v);
+    if (s.indexOf(d) >= 0 || s.indexOf('"') >= 0 || s.indexOf("\n") >= 0 || s.indexOf("\r") >= 0 || s !== s.trim()){
+      return '"' + s.replace(/"/g, '""') + '"';
+    }
+    return s;
+  }
+  function buildCsvText(){
+    if (!model || !model.headers.length) return "";
+    var headers = model.headers, rows = model.rows;
+    var d = state.csvDelim === "\t" ? "\t" : (state.csvDelim === ";" ? ";" : ",");
+    var lines = [];
+    if (model.headerFromData && headers.length) lines.push(headers.map(function(h){ return csvField(h, d); }).join(d));
+    for (var i = 0; i < rows.length; i++) lines.push(rows[i].map(function(c){ return csvField(c, d); }).join(d));
+    return lines.join("\n");
+  }
+
+  function buildHtmlDoc(){
+    if (!model || !model.headers.length) return "";
+    var headers = model.headers, rows = model.rows;
+    var title = String(state.sqlTable || "CSV Table").trim() || "CSV Table";
+    var th = "", tb = "", i, j;
+    for (j = 0; j < headers.length; j++) th += "<th>" + esc(headers[j]) + "</th>";
+    for (i = 0; i < rows.length; i++){
+      var r = rows[i], tds = "";
+      for (j = 0; j < headers.length; j++) tds += "<td>" + esc(r[j]).replace(/\r?\n/g, "<br>") + "</td>";
+      tb += "<tr>" + tds + "</tr>\n";
+    }
+    return '<!doctype html>\n<html lang="ko">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n' +
+      "<title>" + esc(title) + "</title>\n<style>body{font-family:system-ui,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;margin:24px;color:#182015;background:#fff}" +
+      "table{border-collapse:collapse;width:100%;font-size:14px}th,td{border:1px solid #c9d2c0;padding:6px 9px;text-align:left;vertical-align:top}" +
+      "th{background:#e7efe0}tr:nth-child(even) td{background:#f6f9f3}</style>\n</head>\n<body>\n<table>\n<thead><tr>" + th + "</tr></thead>\n<tbody>\n" +
+      tb + "</tbody>\n</table>\n</body>\n</html>\n";
+  }
+
+  function computeOutput(tab){
+    if (!hasData()) return "";
+    if (tab === "json") return buildJson();
+    if (tab === "md") return buildMarkdown();
+    if (tab === "sql") return buildSql();
+    if (tab === "csv") return buildCsvText();
+    if (tab === "html" || tab === "preview") return buildHtmlDoc();
+    return "";
+  }
+
+  /* ================= preview table ================= */
+  function filteredIndices(){
+    var rows = model ? model.rows : [];
+    var n = rows.length, cols = model ? model.colCount : 0;
+    var q = String(state.search || "").trim().toLowerCase();
+    var idx = [];
+    for (var i = 0; i < n; i++){
+      if (!q){ idx.push(i); continue; }
+      var r = rows[i], hit = false;
+      for (var j = 0; j < cols; j++){
+        if (state.hidden[j]) continue;
+        if (String(r[j]).toLowerCase().indexOf(q) >= 0){ hit = true; break; }
+      }
+      if (hit) idx.push(i);
+    }
+    if (state.sortCol >= 0 && state.sortDir !== 0 && state.sortCol < cols){
+      var col = state.sortCol, dir = state.sortDir;
+      idx.sort(function(a, b){
+        var ta = String(rows[a][col] == null ? "" : rows[a][col]).trim();
+        var tb = String(rows[b][col] == null ? "" : rows[b][col]).trim();
+        if (ta === "" && tb === "") return a - b;
+        if (ta === "") return 1;
+        if (tb === "") return -1;
+        var na = numOrNull(ta), nb = numOrNull(tb), cmp;
+        if (na !== null && nb !== null) cmp = na - nb;
+        else cmp = ta.localeCompare(tb, undefined, { numeric: true, sensitivity: "base" });
+        if (cmp !== 0) return cmp * dir;
+        return a - b;
+      });
+    }
+    return idx;
+  }
+
+  function renderPreview(){
+    var tbl = $("tbl");
+    if (!hasData()){
+      tbl.innerHTML = '<tbody><tr><td class="ph">' + esc(t("emptyTable")) + "</td></tr></tbody>";
+      $("pager").hidden = true;
       return;
     }
-    var max = Math.min(rows.length, 200);
-    var cols = 0, i, j;
-    for (i = 0; i < max; i++) cols = Math.max(cols, rows[i].length);
-    var h = "<thead><tr><th style='width:34px'>#</th>";
-    for (j = 0; j < cols; j++) h += "<th>" + esc(rows[0][j] === undefined ? "" : rows[0][j]) + "</th>";
+    var idx = filteredIndices(), total = idx.length;
+    var pages = Math.max(1, Math.ceil(total / state.pageSize));
+    if (state.page > pages) state.page = pages;
+    if (state.page < 1) state.page = 1;
+    var from = (state.page - 1) * state.pageSize, to = Math.min(total, from + state.pageSize);
+    var h = '<thead><tr><th class="rn">#</th>';
+    for (var j = 0; j < model.colCount; j++){
+      var hidAttr = state.hidden[j] ? " hidden" : "";
+      var mark = (state.sortCol === j && state.sortDir !== 0) ? (state.sortDir > 0 ? "▲" : "▼") : "";
+      h += '<th data-col="' + j + '" class="sortable"' + hidAttr + ' tabindex="0">' + esc(model.headers[j]) + (mark ? '<span class="smark"> ' + mark + "</span>" : "") + "</th>";
+    }
     h += "</tr></thead><tbody>";
-    for (i = 1; i < max; i++){
-      h += "<tr><td style='color:var(--muted)'>" + i + "</td>";
-      for (j = 0; j < cols; j++) h += "<td>" + esc(rows[i][j] === undefined ? "" : rows[i][j]) + "</td>";
+    for (var k = from; k < to; k++){
+      var ri = idx[k], row = model.rows[ri];
+      h += '<tr><td class="rn">' + (ri + 1) + "</td>";
+      for (var c = 0; c < model.colCount; c++){
+        h += "<td" + (state.hidden[c] ? " hidden" : "") + ">" + esc(row[c]) + "</td>";
+      }
       h += "</tr>";
     }
     h += "</tbody>";
-    t.innerHTML = h;
-  }
-
-  function render(){
-    var text = $("src").value;
-    var delim = CALC.detectDelim(text);
-    rows = CALC.parseCsv(text, delim);
-    var cols = 0;
-    for (var i = 0; i < rows.length; i++) cols = Math.max(cols, rows[i].length);
-    $("statTag").textContent = rows.length + "행 · " + cols + "열";
-    $("sizeTag").textContent = rows.length > 200 ? "상위 200행 표시" : rows.length + "행";
-    $("autoTag").textContent = delim === "\t" ? "탭 구분" : (delim === ";" ? "세미콜론" : (delim === "|" ? "파이프" : "쉼표"));
-
-    if (tab === "md") lastOut = CALC.toMarkdown(rows);
-    else if (tab === "json") lastOut = CALC.toJson(rows);
-    else lastOut = CALC.toCsv(rows, delim === "\t" ? "," : delim);
-    $("out").textContent = lastOut || "-";
-    drawTable();
-  }
-
-  $("src").addEventListener("input", render);
-
-  $("tabs").addEventListener("click", function(e){
-    var b = e.target.closest ? e.target.closest("button") : null;
-    if (!b) return;
-    tab = b.getAttribute("data-t");
-    var btns = $("tabs").getElementsByTagName("button");
-    for (var i = 0; i < btns.length; i++) btns[i].className = btns[i] === b ? "on" : "";
-    render();
-  });
-
-  function copy(txt){
-    var b = $("btnCopy"), was = b.textContent;
-    var done = function(){ b.textContent = "복사됨"; setTimeout(function(){ b.textContent = was; }, 1600); };
-    if (navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done, done); }
-    else {
-      var ta = document.createElement("textarea");
-      ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
-      document.body.appendChild(ta); ta.select();
-      try { document.execCommand("copy"); done(); } catch(e){ b.textContent = "복사 막힘"; }
-      document.body.removeChild(ta);
+    tbl.innerHTML = h;
+    var pager = $("pager");
+    if (total > state.pageSize){
+      pager.hidden = false;
+      $("pgInfo").textContent = t("pgInfo", { from: fmtNum(from + 1), to: fmtNum(to), total: fmtNum(total), p: state.page, n: pages });
+      $("pgPrev").disabled = state.page <= 1;
+      $("pgNext").disabled = state.page >= pages;
+    } else {
+      pager.hidden = true;
     }
   }
 
-  $("btnCopy").addEventListener("click", function(){ render(); copy(lastOut); });
-  $("btnClean").addEventListener("click", function(){ $("src").value = ""; render(); $("src").focus(); });
+  function renderColPanel(){
+    var list = $("colList");
+    if (!hasData() || !model.colCount){ list.innerHTML = ""; return; }
+    var h = "";
+    for (var j = 0; j < model.colCount; j++){
+      h += '<label class="colchk"><input type="checkbox" data-col="' + j + '"' + (state.hidden[j] ? "" : " checked") + "><span>" + esc(model.headers[j]) + "</span></label>";
+    }
+    list.innerHTML = h;
+  }
 
-  render();
+  /* ================= stats / labels ================= */
+  function delimName(d){
+    if (d === "\t") return t("delimTab");
+    if (d === ";") return t("delimSemi");
+    if (d === "|") return t("delimPipe");
+    return t("delimComma");
+  }
+  function extFor(tab){
+    if (tab === "json") return ".json";
+    if (tab === "md") return ".md";
+    if (tab === "sql") return ".sql";
+    if (tab === "csv") return state.csvDelim === "\t" ? ".tsv" : ".csv";
+    return ".html";
+  }
+  function updateStats(outText){
+    var has = hasData();
+    var rows = model ? model.rows.length : 0, cols = model ? model.colCount : 0;
+    var hiddenCount = 0;
+    for (var hk in state.hidden) if (state.hidden[hk]) hiddenCount++;
+    if (!has){ $("statTag").textContent = t("statTag", { r: 0, c: 0 }); }
+    else if (hiddenCount > 0) $("statTag").textContent = t("statHidden", { r: fmtNum(rows), c: cols, h: hiddenCount });
+    else $("statTag").textContent = t("statTag", { r: fmtNum(rows), c: cols });
+
+    if (state.tab === "preview"){
+      $("outStat").textContent = t("previewStat", { n: state.pageSize });
+      var q = String(state.search || "").trim();
+      $("sizeTag").textContent = q ? t("statFiltered", { f: fmtNum(filteredIndices().length), r: fmtNum(rows) }) : "";
+    } else {
+      var txt = outText == null ? "" : outText;
+      $("outStat").textContent = fmtBytes(utf8Len(txt));
+      $("sizeTag").textContent = txt ? t("charStat", { n: fmtNum(txt.length), s: fmtBytes(utf8Len(txt)) }) : "";
+    }
+    $("btnCopy").textContent = t("copyBtn");
+    $("btnDownload").textContent = t("dlBtn") + " (" + extFor(state.tab) + ")";
+    $("btnCopy").disabled = !has;
+    $("btnDownload").disabled = !has;
+  }
+  function renderInputTag(){
+    var tag = $("inputTag");
+    if (!hasData()){ tag.textContent = "-"; return; }
+    if (model.kind === "json"){
+      tag.textContent = model.notice === "jsonl" ? "JSON Lines → table" : t("inputTagJson");
+    } else if (model.kind === "csv" && model.detected === "," && model.notice === "jsonfail"){
+      tag.textContent = "CSV · " + delimName(model.detected);
+    } else {
+      tag.textContent = "CSV · " + delimName(model.detected);
+    }
+  }
+  function updateOptNote(){
+    var el = $("optNote");
+    if (model && model.kind === "json"){ el.textContent = t("noticeJson"); $("delim").disabled = true; }
+    else if (model && model.notice === "jsonfail"){ el.textContent = t("noticeJsonFail"); $("delim").disabled = false; }
+    else { el.textContent = t("optHint"); $("delim").disabled = false; }
+  }
+
+  var PANE = { preview: "pane-preview", json: "pane-json", md: "pane-md", sql: "pane-sql", csv: "pane-csv", html: "pane-html" };
+  var OUTEL = { json: "outJson", md: "outMd", sql: "outSql", csv: "outCsv", html: "outHtml" };
+  function renderActive(){
+    var ids = Object.keys(PANE);
+    for (var i = 0; i < ids.length; i++) $(PANE[ids[i]]).hidden = (ids[i] !== state.tab);
+    var tabs = document.querySelectorAll("#tabs .tab");
+    for (var b = 0; b < tabs.length; b++) tabs[b].classList.toggle("on", tabs[b].getAttribute("data-tab") === state.tab);
+    var has = hasData(), txt = "";
+    renderPreview(); // always keep the preview table current (200 rows per page, cheap)
+    if (state.tab !== "preview"){
+      txt = has ? computeOutput(state.tab) : "";
+      $(OUTEL[state.tab]).textContent = has ? txt : t("emptyData");
+    }
+    updateStats(txt);
+    updateOptNote();
+  }
+
+  function recompute(){
+    var prevKey = model ? (model.headers.join("\u0001") + "\u0002" + model.rows.length) : "";
+    model = buildModel($("src").value);
+    var newKey = model.headers.join("\u0001") + "\u0002" + model.rows.length;
+    if (prevKey !== newKey || !model.rows.length){
+      state.hidden = {}; state.sortCol = -1; state.sortDir = 0;
+    }
+    state.page = 1;
+    state.rev++;
+    renderInputTag();
+    renderColPanel();
+    renderActive();
+  }
+
+  /* ================= actions ================= */
+  function note(msg){ $("fileNote").textContent = msg || ""; }
+
+  function activeCopyText(){
+    if (!hasData()) return "";
+    if (state.tab === "preview"){
+      // visible filtered + sorted rows as TSV (great for pasting into Excel)
+      var idx = filteredIndices(), cols = [];
+      for (var j = 0; j < model.colCount; j++) if (!state.hidden[j]) cols.push(j);
+      var lines = [cols.map(function(c){ return csvField(model.headers[c], "\t"); }).join("\t")];
+      for (var k = 0; k < idx.length; k++){
+        var row = model.rows[idx[k]];
+        lines.push(cols.map(function(c){ return csvField(row[c], "\t"); }).join("\t"));
+      }
+      return lines.join("\n");
+    }
+    return computeOutput(state.tab);
+  }
+
+  function copyText(txt, btn){
+    if (!txt) return;
+    var orig = btn.getAttribute("data-label") || btn.textContent;
+    btn.setAttribute("data-label", orig);
+    var done = function(ok){
+      btn.textContent = ok ? t("copied") : t("copyFail");
+      setTimeout(function(){ btn.textContent = state.tab === "preview" || state.tab === "json" || state.tab === "md" || state.tab === "sql" || state.tab === "csv" || state.tab === "html" ? orig : orig; }, 1500);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){ done(true); }, function(){ fallbackCopy(txt) ? done(true) : done(false); });
+    } else {
+      done(fallbackCopy(txt));
+    }
+  }
+  function fallbackCopy(txt){
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0"; ta.style.left = "-9999px";
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      var ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e){ return false; }
+  }
+
+  var lastDownload = null;
+  function downloadActive(){
+    if (!hasData()) return;
+    var tab = state.tab, name = "table" + extFor(tab), mime = "text/plain;charset=utf-8", text = "";
+    if (tab === "json"){ text = buildJson(); mime = "application/json;charset=utf-8"; }
+    else if (tab === "md"){ text = buildMarkdown(); mime = "text/markdown;charset=utf-8"; }
+    else if (tab === "sql"){ text = buildSql(); mime = "application/sql;charset=utf-8"; }
+    else if (tab === "csv"){
+      text = buildCsvText();
+      mime = state.csvDelim === "\t" ? "text/tab-separated-values;charset=utf-8" : "text/csv;charset=utf-8";
+      text = "\uFEFF" + text; // UTF-8 BOM for Excel
+    } else { text = buildHtmlDoc(); name = "table.html"; mime = "text/html;charset=utf-8"; }
+    lastDownload = { name: name, bytes: utf8Len(text), tab: tab };
+    try {
+      var blob = new Blob([text], { type: mime });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url; a.download = name;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(function(){ try { URL.revokeObjectURL(url); } catch (e){} }, 4000);
+    } catch (e){}
+    var b = $("btnDownload"), was = b.textContent;
+    b.textContent = t("dlDone") + " (" + extFor(state.tab) + ")";
+    setTimeout(function(){ if (b.textContent.indexOf(extFor(state.tab)) >= 0) b.textContent = t("dlBtn") + " (" + extFor(state.tab) + ")"; }, 1500);
+  }
+
+  function loadFile(f){
+    note("");
+    var name = f.name || "";
+    var type = f.type || "";
+    var okExt = /\.(csv|tsv|tab|txt|json|jsonl)$/i.test(name) || type.indexOf("csv") >= 0 || type.indexOf("tab-separated") >= 0 || type.indexOf("json") >= 0 || type.indexOf("text/plain") >= 0;
+    if (!okExt){ note(t("fileUnsupported")); return; }
+    if (f.size > MAX_FILE_BYTES){ note(t("fileTooBig")); return; }
+    var fr = new FileReader();
+    fr.onload = function(){
+      $("src").value = String(fr.result == null ? "" : fr.result);
+      recompute();
+      note(t("fileLoaded", { name: name, size: fmtBytes(f.size) }));
+    };
+    fr.onerror = function(){ note(t("fileReadErr")); };
+    fr.readAsText(f, "utf-8");
+  }
+
+  /* ================= language ================= */
+  function applyLang(){
+    var L = state.lang, D = I18N[L] || I18N.ko;
+    document.documentElement.lang = L;
+    document.body.setAttribute("data-lang", L);
+    document.title = D.docTitle;
+    $("inputCard").setAttribute("data-drop", D.dropActive);
+    var els = document.querySelectorAll("[data-i18n]");
+    for (var i = 0; i < els.length; i++){
+      var key = els[i].getAttribute("data-i18n");
+      if (D[key] != null) els[i].textContent = D[key];
+    }
+    var phs = document.querySelectorAll("[data-i18n-ph]");
+    for (var p = 0; p < phs.length; p++){
+      var pk = phs[p].getAttribute("data-i18n-ph");
+      if (D[pk] != null) phs[p].setAttribute("placeholder", D[pk]);
+    }
+    var lbs = document.querySelectorAll(".langb");
+    for (var m = 0; m < lbs.length; m++) lbs[m].classList.toggle("on", lbs[m].getAttribute("data-lang") === L);
+    if (model){
+      renderInputTag(); renderColPanel(); renderActive();
+    } else {
+      $("btnCopy").textContent = t("copyBtn");
+      $("btnDownload").textContent = t("dlBtn") + " (" + extFor(state.tab) + ")";
+    }
+  }
+  function setLang(L){
+    if (L !== "ko" && L !== "en") return;
+    state.lang = L;
+    try { localStorage.setItem("csvt.lang", L); } catch (e){}
+    state.rev++;
+    applyLang();
+  }
+
+  /* ================= events ================= */
+  $("src").addEventListener("input", function(){ note(""); recompute(); });
+  $("btnClear").addEventListener("click", function(){ $("src").value = ""; note(""); recompute(); $("src").focus(); });
+  $("sampleOrders").addEventListener("click", function(){ $("src").value = SAMPLE_ORDERS; note(""); recompute(); });
+  $("sampleGrades").addEventListener("click", function(){ $("src").value = SAMPLE_GRADES; note(""); recompute(); });
+
+  $("file").addEventListener("change", function(){
+    var f = this.files && this.files[0];
+    if (f) loadFile(f);
+    this.value = "";
+  });
+
+  $("btnPaste").addEventListener("click", function(){
+    note("");
+    if (navigator.clipboard && navigator.clipboard.readText){
+      navigator.clipboard.readText().then(function(txt){
+        if (!txt){ note(t("pasteEmpty")); return; }
+        $("src").value = txt; recompute();
+      }, function(){ note(t("pasteDenied")); });
+    } else note(t("pasteDenied"));
+  });
+
+  document.addEventListener("paste", function(e){
+    var tgt = e.target, tag = tgt && tgt.tagName ? tgt.tagName.toLowerCase() : "";
+    if (tag === "textarea" || tag === "input" || tag === "select") return;
+    var txt = e.clipboardData && e.clipboardData.getData ? e.clipboardData.getData("text/plain") : "";
+    if (txt){
+      e.preventDefault();
+      $("src").value = txt; note(""); recompute();
+    }
+  });
+
+  // drag & drop
+  function hasFiles(e){
+    var dt = e.dataTransfer;
+    if (!dt || !dt.types) return false;
+    for (var i = 0; i < dt.types.length; i++) if (dt.types[i] === "Files") return true;
+    return false;
+  }
+  var dragDepth = 0, inputCard = $("inputCard");
+  window.addEventListener("dragover", function(e){ if (hasFiles(e)) e.preventDefault(); });
+  window.addEventListener("drop", function(e){ if (hasFiles(e)) e.preventDefault(); });
+  inputCard.addEventListener("dragenter", function(e){
+    if (!hasFiles(e)) return;
+    e.preventDefault(); dragDepth++; inputCard.classList.add("dragging");
+  });
+  inputCard.addEventListener("dragover", function(e){ if (hasFiles(e)){ e.preventDefault(); } });
+  inputCard.addEventListener("dragleave", function(e){
+    if (!hasFiles(e)) return;
+    dragDepth = Math.max(0, dragDepth - 1);
+    if (!dragDepth) inputCard.classList.remove("dragging");
+  });
+  inputCard.addEventListener("drop", function(e){
+    if (!hasFiles(e)) return;
+    e.preventDefault(); dragDepth = 0; inputCard.classList.remove("dragging");
+    var f = e.dataTransfer.files && e.dataTransfer.files[0];
+    if (f) loadFile(f);
+  });
+
+  // options
+  $("delim").addEventListener("change", function(){ state.delim = this.value; state.rev++; recompute(); });
+  $("hasHeader").addEventListener("change", function(){ state.hasHeader = this.checked; state.rev++; recompute(); });
+  $("skipEmpty").addEventListener("change", function(){ state.skipEmpty = this.checked; state.rev++; recompute(); });
+  $("typeParse").addEventListener("change", function(){ state.typeParse = this.checked; state.rev++; if (model) model._typed = null; renderActive(); });
+
+  // tabs
+  $("tabs").addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest(".tab") : null;
+    if (!b) return;
+    state.tab = b.getAttribute("data-tab");
+    state.rev++;
+    renderActive();
+  });
+
+  // preview: search / sort / columns / pager
+  $("searchInput").addEventListener("input", function(){
+    state.search = this.value; state.page = 1; state.rev++;
+    renderPreview(); updateStats();
+  });
+  $("tbl").addEventListener("click", function(e){
+    var th = e.target.closest ? e.target.closest("th.sortable") : null;
+    if (!th) return;
+    var col = parseInt(th.getAttribute("data-col"), 10);
+    if (state.sortCol !== col){ state.sortCol = col; state.sortDir = 1; }
+    else if (state.sortDir === 1){ state.sortDir = -1; }
+    else { state.sortCol = -1; state.sortDir = 0; }
+    state.page = 1; state.rev++;
+    renderPreview(); updateStats();
+  });
+  $("tbl").addEventListener("keydown", function(e){
+    if (e.key !== "Enter" && e.key !== " ") return;
+    var th = e.target.closest ? e.target.closest("th.sortable") : null;
+    if (!th) return;
+    e.preventDefault(); th.click();
+  });
+  $("colBtn").addEventListener("click", function(){
+    var p = $("colPanel");
+    p.hidden = !p.hidden;
+    this.setAttribute("aria-expanded", p.hidden ? "false" : "true");
+    if (!p.hidden) renderColPanel();
+  });
+  $("colList").addEventListener("change", function(e){
+    var chk = e.target;
+    if (!chk || chk.type !== "checkbox") return;
+    var j = parseInt(chk.getAttribute("data-col"), 10);
+    if (isNaN(j)) return;
+    if (chk.checked) delete state.hidden[j]; else state.hidden[j] = true;
+    state.page = 1; state.rev++;
+    renderPreview(); updateStats(); renderColPanel();
+  });
+  $("colAll").addEventListener("click", function(){
+    state.hidden = {}; state.page = 1; state.rev++;
+    renderColPanel(); renderPreview(); updateStats();
+  });
+  $("pgPrev").addEventListener("click", function(){ if (state.page > 1){ state.page--; state.rev++; renderPreview(); updateStats(); } });
+  $("pgNext").addEventListener("click", function(){ state.page++; state.rev++; renderPreview(); updateStats(); });
+
+  // output options
+  $("jsonShape").addEventListener("change", function(){ state.jsonShape = this.value; state.rev++; renderActive(); });
+  $("jsonIndent").addEventListener("change", function(){ state.jsonIndent = this.value; state.rev++; renderActive(); });
+  $("sqlTable").addEventListener("input", function(){ state.sqlTable = this.value; state.rev++; if (state.tab === "sql" || state.tab === "preview") renderActive(); else updateStats(computeOutput(state.tab)); });
+  $("csvDelim").addEventListener("change", function(){ state.csvDelim = this.value; state.rev++; renderActive(); });
+
+  $("btnCopy").addEventListener("click", function(){ copyText(activeCopyText(), this); });
+  $("btnDownload").addEventListener("click", downloadActive);
+
+  document.querySelectorAll(".langb").forEach(function(b){
+    b.addEventListener("click", function(){ setLang(b.getAttribute("data-lang")); });
+  });
+
+  /* ================= read-only inspection API (tests / debugging) ================= */
+  window.CSVT = {
+    version: "2.0",
+    getState: function(){
+      var hidden = [];
+      for (var k in state.hidden) if (state.hidden[k]) hidden.push(Number(k));
+      return {
+        lang: state.lang, tab: state.tab, delim: state.delim, hasHeader: state.hasHeader, skipEmpty: state.skipEmpty,
+        typeParse: state.typeParse, jsonShape: state.jsonShape, jsonIndent: state.jsonIndent, sqlTable: state.sqlTable, csvDelim: state.csvDelim,
+        search: state.search, sortCol: state.sortCol, sortDir: state.sortDir, hidden: hidden,
+        page: state.page, pageSize: state.pageSize,
+        kind: model ? model.kind : "csv", detected: model ? model.detected : ",", notice: model ? (model.notice || "") : "",
+        headers: model ? model.headers.slice() : [], rows: model ? model.rows.length : 0, cols: model ? model.colCount : 0,
+        filtered: model ? filteredIndices().length : 0, hasData: hasData(), rev: state.rev,
+        lastDownload: lastDownload
+      };
+    },
+    getOutput: function(tab){ return computeOutput(tab || state.tab); },
+    parseCSV: function(text, delim, skipEmpty){ return parseCSV(String(text), delim || ",", skipEmpty !== false); },
+    detectDelim: function(text){ return detectDelim(String(text)); },
+    convertCell: function(v){ return convertCell(String(v)); },
+    i18nKeys: function(){ return { ko: Object.keys(I18N.ko).sort(), en: Object.keys(I18N.en).sort() }; },
+    i18nDict: function(lang){ return I18N[lang] || null; }
+  };
+
+  /* ================= boot ================= */
+  (function boot(){
+    var saved = null;
+    try { saved = localStorage.getItem("csvt.lang"); } catch (e){}
+    if (saved === "ko" || saved === "en") state.lang = saved;
+    else state.lang = ((navigator.language || "ko").toLowerCase().indexOf("ko") === 0) ? "ko" : "en";
+    $("src").value = SAMPLE_ORDERS;
+    applyLang();
+    recompute();
+  })();
 })();
 </script>
 <!-- cwa:github-io --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ba8af2101e5f4355bcf58f8ac2e3f560"}'></script><!-- /cwa:github-io -->

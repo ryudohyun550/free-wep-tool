@@ -39,7 +39,7 @@
 | 쇼츠 자막 타임라인 계산기 | 20~30대 | `shorts-caption-timer/` |
 | 대출 원리금·이자 계산기 | 40~50대·20~30대 | `loan-repayment/` |
 | 영수증 A4 정리함 | 40~50대·20~30대 | `receipt-a4-organizer/` |
-| CSV → 표·JSON 변환기 | 40~50대·20~30대 | `csv-json-table/` |
+| CSV → 표·JSON 변환기 (표 정렬·검색·컬럼 숨김·JSON·Markdown·SQL·CSV·HTML·JSON→CSV 역변환·10,000행+) | 40~50대·20~30대 | `csv-json-table/` |
 | 만 나이·연금·복지 체크 (큰 글씨) | 60대+ | `senior-benefits/` |
 | 약 복용 시간표 (큰 글씨·인쇄) | 60대+ | `senior-med-schedule/` |
 
