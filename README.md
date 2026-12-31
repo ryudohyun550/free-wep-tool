@@ -35,7 +35,7 @@
 | 프리랜서 정산 계산기 (3.3%·부가세) | 20~30대·40~50대 | `freelance-quote-tax/` |
 | 평수·평당가 계산기 | 20~30대·40~50대 | `area-price-calc/` |
 | 블로그 글자수·SEO 점검기 | 20~30대 | `blog-seo-counter/` |
-| 이미지 크기·자르기 (블로그·SNS) | 20~30대 | `image-sns-resizer/` |
+| 이미지 크기·자르기 (30장 배치·WebP·JPG·PNG·AVIF·목표 KB 자동 압축·좌우 비교 슬라이더·ZIP 일괄 다운로드) | 20~30대 | `image-sns-resizer/` |
 | 쇼츠 자막 타임라인 계산기 | 20~30대 | `shorts-caption-timer/` |
 | 대출 원리금·이자 계산기 | 40~50대·20~30대 | `loan-repayment/` |
 | 영수증 A4 정리함 | 40~50대·20~30대 | `receipt-a4-organizer/` |
